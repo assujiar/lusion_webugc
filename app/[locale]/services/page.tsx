@@ -81,7 +81,7 @@ export default async function ServicesPage({ params }: PageProps) {
       </section>
 
       {/* Process Steps */}
-      <div className="bg-[var(--bg-subtle)]">
+      <div className="section-alt relative">
         <ProcessSteps
           title={t.process.title}
           subtitle={t.process.subtitle}

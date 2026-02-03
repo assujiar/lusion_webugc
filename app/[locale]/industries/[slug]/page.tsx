@@ -91,7 +91,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
         <div className="container-custom">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <h2 className="mb-6 font-display text-2xl font-bold sm:text-3xl">
+              <h2 className="mb-6 font-display text-2xl font-extrabold sm:text-3xl">
                 {locale === "id"
                   ? `Mengapa UGC untuk ${industryData.title}?`
                   : `Why UGC for ${industryData.title}?`}
@@ -145,9 +145,9 @@ export default async function IndustryDetailPage({ params }: PageProps) {
       </section>
 
       {/* Other Industries */}
-      <section className="bg-[var(--bg-subtle)] py-20 lg:py-28">
-        <div className="container-custom">
-          <h2 className="mb-8 font-display text-2xl font-bold sm:text-3xl">
+      <section className="section-alt relative py-20 lg:py-28">
+        <div className="container-custom relative z-10">
+          <h2 className="mb-8 font-display text-2xl font-extrabold sm:text-3xl">
             {locale === "id" ? "Industri Lainnya" : "Other Industries"}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

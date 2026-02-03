@@ -75,7 +75,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Features List */}
             <div>
-              <h2 className="mb-6 font-display text-2xl font-bold sm:text-3xl">
+              <h2 className="mb-6 font-display text-2xl font-extrabold sm:text-3xl">
                 {locale === "id" ? "Fitur Layanan" : "Service Features"}
               </h2>
               <ul className="space-y-4">
@@ -125,9 +125,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {/* Other Services */}
-      <section className="bg-[var(--bg-subtle)] py-20 lg:py-28">
-        <div className="container-custom">
-          <h2 className="mb-8 font-display text-2xl font-bold sm:text-3xl">
+      <section className="section-alt relative py-20 lg:py-28">
+        <div className="container-custom relative z-10">
+          <h2 className="mb-8 font-display text-2xl font-extrabold sm:text-3xl">
             {locale === "id" ? "Layanan Lainnya" : "Other Services"}
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -107,11 +107,11 @@ export default async function HomePage({ params }: PageProps) {
       <MetricsStrip metrics={metrics} />
 
       {/* Services Section */}
-      <section className="py-20 lg:py-28 bg-[var(--bg-subtle)]">
-        <div className="container-custom">
+      <section className="section-alt relative py-20 lg:py-28">
+        <div className="container-custom relative z-10">
           {/* Section Header */}
           <div className="mx-auto mb-16 max-w-2xl text-center">
-            <h2 className="mb-4 font-display text-3xl font-bold sm:text-4xl">
+            <h2 className="mb-4 font-display text-3xl font-extrabold sm:text-4xl">
               {t.services.title}
             </h2>
             <p className="text-lg text-[var(--text-muted)]">
@@ -146,7 +146,7 @@ export default async function HomePage({ params }: PageProps) {
       />
 
       {/* Case Study Teaser */}
-      <div className="bg-[var(--bg-subtle)]">
+      <div className="section-alt relative">
         <CaseStudyTeaser
           title={t.caseStudies.title}
           subtitle={t.caseStudies.subtitle}

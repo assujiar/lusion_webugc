@@ -61,7 +61,7 @@ export default async function ContactPage({ params }: PageProps) {
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Contact Form */}
             <div id="contact-form">
-              <h2 className="mb-6 font-display text-2xl font-bold sm:text-3xl">
+              <h2 className="mb-6 font-display text-2xl font-extrabold sm:text-3xl">
                 {t.contact.form.title}
               </h2>
               <form className="space-y-5">
@@ -142,7 +142,7 @@ export default async function ContactPage({ params }: PageProps) {
 
             {/* Contact Info */}
             <div>
-              <h2 className="mb-6 font-display text-2xl font-bold sm:text-3xl">
+              <h2 className="mb-6 font-display text-2xl font-extrabold sm:text-3xl">
                 {t.contact.info.title}
               </h2>
               <div className="space-y-4">

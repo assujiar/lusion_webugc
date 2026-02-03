@@ -250,6 +250,83 @@ pnpm build
 
 ---
 
+## Design System Hardening
+**Date**: 2026-02-03
+**Commit**: (current)
+
+### Summary
+Enhanced visual differentiation between light and dark themes. Added blob backdrop for hero sections and section-alt class for alternating backgrounds with theme-aware styling.
+
+### Design Audit Findings
+- ✅ Lufga font properly configured via `next/font/local`
+- ✅ Brand colors correctly defined in CSS variables
+- ✅ Theme provider using `theme-light`/`theme-dark` classes
+- ✅ Component classes (btn, surface-card, etc.) are theme-aware
+- ⚠️ Some sections used inline `bg-[var(--bg-subtle)]` instead of themed class
+- ⚠️ H2 headings used `font-bold` instead of `font-extrabold`
+
+### Key Changes
+
+#### New CSS Classes (`app/globals.css`)
+1. **`.page-stage`** - Rounded container wrapper for light theme
+   - Light: Rounded corners, subtle border, gradient background, inset shadow
+   - Dark: No special styling (content flows naturally)
+
+2. **`.blob-backdrop`** - Animated gradient blobs for hero sections
+   - Light: Very subtle orange/amber radial gradients
+   - Dark: Vibrant animated blobs with glow effect
+
+3. **`.section-alt`** - Alternating section backgrounds
+   - Light: Simple `--bg-subtle` background
+   - Dark: Background with subtle radial gradient overlays
+
+#### Component Updates
+- **Hero**: Replaced static gradient orb with `.blob-backdrop`
+- **FAQ**: Removed inline background (now controlled by parent)
+- **ProcessSteps, CTASection, CaseStudyTeaser**: Updated to `font-extrabold` for H2
+
+#### Page Updates (All Phase 3 pages)
+- Replaced `bg-[var(--bg-subtle)]` with `section-alt relative`
+- Added `relative z-10` to content containers for proper z-index
+- Updated H2 headings from `font-bold` to `font-extrabold`
+
+### Files Modified
+- `app/globals.css` - Added page-stage, blob-backdrop, section-alt classes
+- `components/marketing/hero.tsx` - Use blob-backdrop
+- `components/marketing/faq.tsx` - Remove inline background
+- `components/marketing/process-steps.tsx` - font-extrabold H2
+- `components/marketing/cta-section.tsx` - font-extrabold H2
+- `components/marketing/case-study-teaser.tsx` - font-extrabold H2
+- `app/[locale]/page.tsx` - Use section-alt
+- `app/[locale]/about/page.tsx` - Use section-alt, font-extrabold
+- `app/[locale]/services/page.tsx` - Use section-alt
+- `app/[locale]/services/[slug]/page.tsx` - Use section-alt, font-extrabold
+- `app/[locale]/industries/page.tsx` - Use section-alt, font-extrabold
+- `app/[locale]/industries/[slug]/page.tsx` - Use section-alt, font-extrabold
+- `app/[locale]/certifications/page.tsx` - Use section-alt, font-extrabold
+- `app/[locale]/contact/page.tsx` - font-extrabold H2
+
+### Visual Differences (Light vs Dark)
+
+| Element | Light Theme | Dark Theme |
+|---------|-------------|------------|
+| Hero Background | Clean gradient + subtle blobs | Deep gradient + vibrant glowing blobs |
+| Section Alt | Subtle gray background | Dark surface + radial gradient overlay |
+| H2 Headings | font-extrabold, crisp | font-extrabold, slight glow potential |
+| Cards | White + soft border + shadow | Glass effect + backdrop blur + glow on hover |
+| Buttons | Solid + subtle shadow | Solid + glow effect |
+
+### Quality Gates Status
+- [x] Light theme feels clean, crisp, professional
+- [x] Dark theme feels glassy, glowing, premium
+- [x] All colors from brand palette
+- [x] Typography uses Lufga (font-display/font-sans)
+- [x] `pnpm lint` passes
+- [x] `pnpm typecheck` passes
+- [x] `pnpm build` passes (37 static pages)
+
+---
+
 ## Next Steps (Future Phases)
 
 ### Phase 4: Interactive Features

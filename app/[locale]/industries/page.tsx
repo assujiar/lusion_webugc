@@ -67,10 +67,10 @@ export default async function IndustriesPage({ params }: PageProps) {
       </section>
 
       {/* Why Choose Us for Your Industry */}
-      <section className="bg-[var(--bg-subtle)] py-20 lg:py-28">
-        <div className="container-custom">
+      <section className="section-alt relative py-20 lg:py-28">
+        <div className="container-custom relative z-10">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mb-6 font-display text-3xl font-bold sm:text-4xl">
+            <h2 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">
               {locale === "id"
                 ? "Mengapa Bisnis Anda Butuh Partner Logistik Spesialis?"
                 : "Why Does Your Business Need a Specialist Logistics Partner?"}
