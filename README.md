@@ -86,6 +86,11 @@ Lihat `.env.example` untuk daftar lengkap.
 newugcweb/
 ├── app/
 │   ├── [locale]/           # Locale-specific pages
+│   │   ├── about/          # About page
+│   │   ├── services/       # Services index & detail pages
+│   │   ├── industries/     # Industries index & detail pages
+│   │   ├── certifications/ # Certifications page
+│   │   ├── contact/        # Contact page
 │   │   ├── layout.tsx      # Locale layout with Header/Footer
 │   │   └── page.tsx        # Home page
 │   ├── layout.tsx          # Root layout
@@ -101,6 +106,17 @@ newugcweb/
 │   │   ├── footer.tsx      # Global footer
 │   │   ├── theme-toggle.tsx
 │   │   └── language-switch.tsx
+│   ├── marketing/          # Marketing page components
+│   │   ├── hero.tsx        # Hero section
+│   │   ├── proof-bar.tsx   # Certification proof bar
+│   │   ├── metrics-strip.tsx # Key metrics display
+│   │   ├── service-card.tsx
+│   │   ├── industry-card.tsx
+│   │   ├── process-steps.tsx
+│   │   ├── faq.tsx
+│   │   ├── cta-section.tsx
+│   │   ├── case-study-teaser.tsx
+│   │   └── section-header.tsx
 │   ├── providers/          # React providers
 │   │   └── theme-provider.tsx
 │   ├── seo/                # SEO components
@@ -108,6 +124,9 @@ newugcweb/
 │   ├── ui/                 # shadcn/ui components
 │   └── shared/             # Shared components
 ├── lib/
+│   ├── data/               # Static data definitions
+│   │   ├── services.ts     # Service slugs & icons
+│   │   └── industries.ts   # Industry slugs & icons
 │   ├── i18n/               # Internationalization
 │   │   ├── config.ts       # i18n configuration
 │   │   ├── dictionaries.ts # Dictionary loader & translator
@@ -296,6 +315,68 @@ Weight mapping:
 | Bold       | 700    |
 | ExtraBold  | 800    |
 | Black      | 900    |
+
+## Marketing Components
+
+Reusable components untuk marketing pages (`/components/marketing/`):
+
+```tsx
+import {
+  Hero,
+  ProofBar,
+  MetricsStrip,
+  ServiceCard,
+  IndustryCard,
+  ProcessSteps,
+  FAQ,
+  CTASection,
+  CaseStudyTeaser,
+  SectionHeader,
+} from "@/components/marketing";
+
+// Hero section with badge and CTAs
+<Hero
+  badge={{ icon: TruckIcon, text: "Trusted Logistics" }}
+  title="Main Headline"
+  titleHighlight="Highlighted Text"
+  subtitle="Supporting description text"
+  primaryCta={{ text: "Get Quote", href: "/contact" }}
+  secondaryCta={{ text: "WhatsApp", href: "https://wa.me/...", isWhatsApp: true }}
+/>
+
+// Certification proof bar
+<ProofBar certifications={dict.proofBar.certifications} title={dict.proofBar.title} />
+
+// Key metrics display
+<MetricsStrip metrics={dict.metrics} />
+
+// Section headers
+<SectionHeader title="Our Services" subtitle="Description text" />
+
+// Service and industry cards
+<ServiceCard
+  title="Service Name"
+  description="Service description"
+  features={["Feature 1", "Feature 2"]}
+  icon={TruckIcon}
+  href="/services/domestic"
+/>
+
+// Process steps visualization
+<ProcessSteps steps={dict.process.steps} />
+
+// FAQ accordion
+<FAQ items={dict.faq.items} />
+
+// CTA section with gradient
+<CTASection
+  title="Ready to Ship?"
+  buttonText="Get Quote"
+  buttonHref="/contact"
+  whatsappText="WhatsApp"
+  whatsappHref="https://wa.me/..."
+/>
+```
 
 ## Branch Strategy
 

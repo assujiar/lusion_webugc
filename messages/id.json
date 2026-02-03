@@ -9,6 +9,8 @@
     "home": "Beranda",
     "about": "Tentang Kami",
     "services": "Layanan",
+    "industries": "Industri",
+    "certifications": "Sertifikasi",
     "tracking": "Lacak Kiriman",
     "contact": "Kontak",
     "requestQuote": "Minta Penawaran",
@@ -25,7 +27,10 @@
     "search": "Cari",
     "loading": "Memuat...",
     "error": "Terjadi kesalahan",
-    "retry": "Coba lagi"
+    "retry": "Coba lagi",
+    "viewAll": "Lihat Semua",
+    "readMore": "Baca Selengkapnya",
+    "backTo": "Kembali ke"
   },
   "nav": {
     "domestic": "Domestik",
@@ -34,31 +39,357 @@
     "consultation": "Konsultasi"
   },
   "hero": {
+    "badge": "Logistik Terpercaya",
     "title": "Solusi Logistik Terpercaya untuk Bisnis Anda",
-    "subtitle": "Pengiriman cepat, aman, dan tepat waktu ke seluruh Indonesia dan dunia",
+    "titleHighlight": "Solusi Logistik",
+    "subtitle": "Pengiriman cepat, aman, dan tepat waktu ke seluruh Indonesia dan dunia. Partner logistik pilihan 500+ perusahaan.",
     "cta": {
       "primary": "Minta Penawaran",
-      "secondary": "Lacak Kiriman"
+      "secondary": "Hubungi via WhatsApp"
     }
+  },
+  "proofBar": {
+    "title": "Dipercaya & Tersertifikasi",
+    "certifications": {
+      "iso9001": "ISO 9001:2015",
+      "iata": "IATA Certified",
+      "customs": "AEO Bea Cukai",
+      "insurance": "Asuransi Cargo"
+    }
+  },
+  "metrics": {
+    "shipments": "Pengiriman/Tahun",
+    "countries": "Negara Tujuan",
+    "clients": "Klien Aktif",
+    "onTime": "Tepat Waktu"
   },
   "services": {
     "title": "Layanan Kami",
-    "subtitle": "Solusi pengiriman lengkap untuk setiap kebutuhan",
+    "subtitle": "Solusi pengiriman lengkap untuk setiap kebutuhan bisnis Anda",
     "domestic": {
       "title": "Pengiriman Domestik",
-      "description": "Layanan pengiriman cepat dan aman ke seluruh wilayah Indonesia dengan berbagai pilihan paket."
+      "shortDesc": "Layanan pengiriman cepat dan aman ke seluruh wilayah Indonesia.",
+      "description": "Layanan pengiriman cepat dan aman ke seluruh wilayah Indonesia dengan berbagai pilihan paket. Jangkauan hingga ke pelosok dengan jaringan 500+ agen.",
+      "features": [
+        "Same-day delivery untuk kota besar",
+        "Door-to-door service",
+        "Real-time tracking",
+        "Asuransi hingga Rp 1 Miliar",
+        "Armada 24/7"
+      ]
     },
     "international": {
       "title": "Pengiriman Internasional",
-      "description": "Ekspor dan impor ke berbagai negara dengan jalur udara dan laut yang terpercaya."
+      "shortDesc": "Ekspor dan impor ke berbagai negara via udara dan laut.",
+      "description": "Ekspor dan impor ke berbagai negara dengan jalur udara dan laut yang terpercaya. Pengurusan dokumen dan customs clearance lengkap.",
+      "features": [
+        "Air freight express 2-5 hari",
+        "Sea freight ekonomis",
+        "Door-to-port & door-to-door",
+        "Customs clearance",
+        "Dokumentasi ekspor/impor"
+      ]
     },
     "warehouse": {
       "title": "Logistik & Gudang",
-      "description": "Solusi penyimpanan dan manajemen inventaris untuk efisiensi supply chain Anda."
+      "shortDesc": "Solusi penyimpanan dan manajemen inventaris modern.",
+      "description": "Solusi penyimpanan dan manajemen inventaris untuk efisiensi supply chain Anda. Gudang modern dengan sistem WMS terintegrasi.",
+      "features": [
+        "Gudang berstandar internasional",
+        "Warehouse Management System",
+        "Pick & pack service",
+        "Cross-docking",
+        "Inventory reporting real-time"
+      ]
     },
     "consultation": {
-      "title": "Konsultasi",
-      "description": "Konsultasi gratis untuk menemukan solusi logistik terbaik sesuai kebutuhan bisnis Anda."
+      "title": "Konsultasi Logistik",
+      "shortDesc": "Konsultasi gratis untuk optimasi supply chain bisnis Anda.",
+      "description": "Konsultasi gratis untuk menemukan solusi logistik terbaik sesuai kebutuhan bisnis Anda. Tim ahli dengan pengalaman 15+ tahun.",
+      "features": [
+        "Analisis kebutuhan logistik",
+        "Desain supply chain",
+        "Cost optimization",
+        "Risk assessment",
+        "Implementasi & monitoring"
+      ]
+    }
+  },
+  "industries": {
+    "title": "Industri yang Kami Layani",
+    "subtitle": "Pengalaman mendalam di berbagai sektor industri",
+    "ecommerce": {
+      "title": "E-Commerce & Retail",
+      "shortDesc": "Fulfillment dan last-mile delivery untuk marketplace dan online store.",
+      "description": "Solusi fulfillment lengkap untuk e-commerce, mulai dari penyimpanan, pick-pack, hingga last-mile delivery. Integrasi dengan Tokopedia, Shopee, Lazada."
+    },
+    "manufacturing": {
+      "title": "Manufaktur",
+      "shortDesc": "Supply chain management untuk industri manufaktur.",
+      "description": "Pengelolaan supply chain end-to-end untuk industri manufaktur. Raw material sourcing hingga distribusi produk jadi."
+    },
+    "fmcg": {
+      "title": "FMCG & Consumer Goods",
+      "shortDesc": "Distribusi cepat untuk produk konsumen dengan cold chain.",
+      "description": "Distribusi nasional untuk produk FMCG dengan fasilitas cold chain untuk produk yang memerlukan kontrol suhu."
+    },
+    "healthcare": {
+      "title": "Farmasi & Healthcare",
+      "shortDesc": "Pengiriman terkontrol untuk produk farmasi dan alat kesehatan.",
+      "description": "Pengiriman khusus untuk produk farmasi dan alat kesehatan dengan standar GDP dan temperatur terkontrol."
+    },
+    "automotive": {
+      "title": "Otomotif & Spare Parts",
+      "shortDesc": "Distribusi suku cadang dan komponen otomotif.",
+      "description": "Distribusi spare parts dan komponen otomotif dengan jaringan luas dan sistem tracking terintegrasi."
+    },
+    "construction": {
+      "title": "Konstruksi & Material",
+      "shortDesc": "Pengiriman material berat dan alat konstruksi.",
+      "description": "Pengiriman material konstruksi dan heavy equipment dengan armada khusus dan tim berpengalaman."
+    }
+  },
+  "process": {
+    "title": "Cara Kerja Kami",
+    "subtitle": "Proses sederhana untuk pengiriman tanpa hambatan",
+    "steps": {
+      "request": {
+        "title": "Request Penawaran",
+        "description": "Hubungi tim kami untuk konsultasi dan penawaran harga terbaik."
+      },
+      "pickup": {
+        "title": "Penjemputan",
+        "description": "Tim kami menjemput barang di lokasi Anda sesuai jadwal."
+      },
+      "process": {
+        "title": "Proses & Tracking",
+        "description": "Barang diproses dengan aman dan bisa dilacak real-time."
+      },
+      "delivery": {
+        "title": "Pengiriman",
+        "description": "Barang dikirim tepat waktu ke tujuan dengan aman."
+      },
+      "confirm": {
+        "title": "Konfirmasi",
+        "description": "Konfirmasi penerimaan dan bukti serah terima digital."
+      }
+    }
+  },
+  "caseStudies": {
+    "title": "Kisah Sukses Klien",
+    "subtitle": "Bagaimana kami membantu bisnis berkembang",
+    "viewAll": "Lihat Semua Studi Kasus",
+    "items": {
+      "retailClient": {
+        "company": "PT Retail Nusantara",
+        "industry": "E-Commerce & Retail",
+        "quote": "Biaya logistik kami turun 30% dan kecepatan pengiriman meningkat drastis sejak bermitra dengan UGC.",
+        "result": "Penghematan 30% biaya logistik"
+      },
+      "manufacturingClient": {
+        "company": "PT Industri Maju",
+        "industry": "Manufaktur",
+        "quote": "Supply chain kami jadi lebih efisien. Downtime produksi berkurang signifikan.",
+        "result": "Zero downtime 6 bulan berturut-turut"
+      },
+      "healthcareClient": {
+        "company": "PT Pharma Sehat",
+        "industry": "Farmasi & Healthcare",
+        "quote": "Pengiriman obat dan alat kesehatan kami selalu tepat waktu dengan kontrol suhu yang terjamin.",
+        "result": "100% compliance cold chain"
+      }
+    }
+  },
+  "faq": {
+    "title": "Pertanyaan Umum",
+    "subtitle": "Jawaban untuk pertanyaan yang sering diajukan",
+    "items": {
+      "coverage": {
+        "question": "Ke mana saja area jangkauan pengiriman?",
+        "answer": "Kami melayani pengiriman ke seluruh Indonesia (34 provinsi, 500+ kota) dan 150+ negara untuk pengiriman internasional via udara dan laut."
+      },
+      "tracking": {
+        "question": "Bagaimana cara melacak kiriman saya?",
+        "answer": "Anda dapat melacak kiriman melalui website kami dengan memasukkan nomor resi, atau melalui WhatsApp dengan format 'LACAK [nomor resi]'."
+      },
+      "insurance": {
+        "question": "Apakah barang diasuransikan?",
+        "answer": "Ya, semua pengiriman sudah termasuk asuransi dasar. Untuk nilai barang tinggi, tersedia opsi asuransi premium dengan coverage hingga Rp 10 Miliar."
+      },
+      "pricing": {
+        "question": "Bagaimana sistem penghitungan biaya?",
+        "answer": "Biaya dihitung berdasarkan berat aktual atau volume (mana yang lebih besar), jarak pengiriman, dan jenis layanan yang dipilih. Hubungi kami untuk penawaran khusus."
+      },
+      "time": {
+        "question": "Berapa lama estimasi waktu pengiriman?",
+        "answer": "Domestik: 1-7 hari (tergantung tujuan). Same-day available untuk kota besar. Internasional: 2-5 hari (air), 14-30 hari (sea)."
+      },
+      "documents": {
+        "question": "Dokumen apa saja yang diperlukan untuk ekspor/impor?",
+        "answer": "Untuk ekspor: Invoice, packing list, surat jalan. Untuk impor: Invoice, packing list, B/L atau AWB, dan dokumen izin sesuai jenis barang. Tim kami akan membantu pengurusan dokumen."
+      }
+    }
+  },
+  "cta": {
+    "readyToShip": "Siap Mengirim?",
+    "getQuoteNow": "Dapatkan penawaran gratis hari ini dan rasakan layanan logistik berkualitas dari partner terpercaya.",
+    "contactViaWhatsapp": "Hubungi via WhatsApp",
+    "consultation": {
+      "title": "Butuh Konsultasi?",
+      "description": "Tim ahli kami siap membantu menganalisis kebutuhan logistik bisnis Anda tanpa biaya."
+    }
+  },
+  "about": {
+    "metadata": {
+      "title": "Tentang Kami",
+      "description": "Utama Globalindo Cargo adalah perusahaan logistik terpercaya dengan pengalaman 15+ tahun melayani bisnis Indonesia."
+    },
+    "hero": {
+      "badge": "Tentang Kami",
+      "title": "Partner Logistik Terpercaya Sejak 2008",
+      "subtitle": "Kami berkomitmen memberikan solusi logistik terbaik untuk pertumbuhan bisnis Anda dengan integritas dan profesionalisme."
+    },
+    "story": {
+      "title": "Cerita Kami",
+      "content": "Utama Globalindo Cargo didirikan pada tahun 2008 dengan visi menjadi partner logistik terpercaya untuk bisnis Indonesia. Berawal dari kantor kecil di Jakarta dengan 5 orang tim, kini kami telah berkembang menjadi perusahaan logistik nasional dengan 500+ karyawan dan jaringan di seluruh Indonesia.",
+      "content2": "Selama lebih dari 15 tahun, kami telah melayani ribuan perusahaan dari berbagai industri. Komitmen kami pada kualitas layanan dan kepuasan pelanggan telah menjadikan kami pilihan utama untuk solusi logistik terintegrasi."
+    },
+    "vision": {
+      "title": "Visi",
+      "content": "Menjadi perusahaan logistik terdepan di Indonesia yang memberikan solusi supply chain terintegrasi dengan standar internasional."
+    },
+    "mission": {
+      "title": "Misi",
+      "items": [
+        "Menyediakan layanan logistik berkualitas tinggi dengan harga kompetitif",
+        "Mengembangkan teknologi untuk efisiensi dan transparansi",
+        "Membangun kemitraan jangka panjang dengan pelanggan",
+        "Berkontribusi pada pertumbuhan ekonomi Indonesia"
+      ]
+    },
+    "values": {
+      "title": "Nilai-Nilai Kami",
+      "integrity": {
+        "title": "Integritas",
+        "description": "Jujur dan transparan dalam setiap aspek bisnis"
+      },
+      "excellence": {
+        "title": "Keunggulan",
+        "description": "Standar tinggi dalam kualitas layanan"
+      },
+      "innovation": {
+        "title": "Inovasi",
+        "description": "Terus berkembang dengan teknologi terkini"
+      },
+      "partnership": {
+        "title": "Kemitraan",
+        "description": "Membangun hubungan saling menguntungkan"
+      }
+    }
+  },
+  "certifications": {
+    "metadata": {
+      "title": "Sertifikasi & Standar",
+      "description": "Sertifikasi dan standar kualitas yang menjamin layanan logistik terbaik dari Utama Globalindo Cargo."
+    },
+    "hero": {
+      "badge": "Kualitas Terjamin",
+      "title": "Tersertifikasi & Memenuhi Standar Internasional",
+      "subtitle": "Komitmen kami pada kualitas dibuktikan dengan berbagai sertifikasi dari lembaga nasional dan internasional."
+    },
+    "items": {
+      "iso9001": {
+        "name": "ISO 9001:2015",
+        "issuer": "TUV Rheinland",
+        "description": "Sistem manajemen mutu untuk memastikan konsistensi dan peningkatan berkelanjutan dalam layanan kami."
+      },
+      "iso14001": {
+        "name": "ISO 14001:2015",
+        "issuer": "TUV Rheinland",
+        "description": "Sistem manajemen lingkungan untuk operasi yang ramah lingkungan dan berkelanjutan."
+      },
+      "iata": {
+        "name": "IATA Cargo Agent",
+        "issuer": "IATA",
+        "description": "Sertifikasi agen kargo udara resmi dari International Air Transport Association."
+      },
+      "aeo": {
+        "name": "AEO (Authorized Economic Operator)",
+        "issuer": "Dirjen Bea Cukai",
+        "description": "Status operator ekonomi terautentikasi untuk kemudahan proses kepabeanan."
+      },
+      "gdp": {
+        "name": "GDP Compliance",
+        "issuer": "BPOM",
+        "description": "Kepatuhan Good Distribution Practice untuk distribusi produk farmasi."
+      }
+    },
+    "commitment": {
+      "title": "Komitmen Kami",
+      "description": "Sertifikasi bukan sekadar dokumen bagi kami, melainkan bukti nyata komitmen untuk memberikan layanan terbaik. Kami secara rutin menjalani audit dan peningkatan berkelanjutan."
+    }
+  },
+  "contact": {
+    "metadata": {
+      "title": "Hubungi Kami",
+      "description": "Hubungi tim Utama Globalindo Cargo untuk konsultasi dan penawaran layanan logistik."
+    },
+    "hero": {
+      "badge": "Hubungi Kami",
+      "title": "Mari Bicara Tentang Kebutuhan Logistik Anda",
+      "subtitle": "Tim kami siap membantu Anda menemukan solusi logistik terbaik. Hubungi kami kapan saja."
+    },
+    "form": {
+      "title": "Kirim Pesan",
+      "name": "Nama Lengkap",
+      "email": "Email",
+      "phone": "Nomor Telepon",
+      "company": "Nama Perusahaan",
+      "subject": "Subjek",
+      "message": "Pesan",
+      "submit": "Kirim Pesan",
+      "subjects": {
+        "quote": "Permintaan Penawaran",
+        "support": "Dukungan Pelanggan",
+        "partnership": "Kemitraan Bisnis",
+        "careers": "Karir",
+        "other": "Lainnya"
+      },
+      "success": "Pesan Anda telah terkirim. Tim kami akan menghubungi Anda segera.",
+      "error": "Terjadi kesalahan. Silakan coba lagi."
+    },
+    "info": {
+      "title": "Informasi Kontak",
+      "address": {
+        "label": "Alamat Kantor",
+        "value": "Jl. Raya Industri No. 123, Kawasan Industri Pulogadung, Jakarta Timur 13920"
+      },
+      "phone": {
+        "label": "Telepon",
+        "value": "+62 21 1234 5678"
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "value": "+62 812 3456 7890"
+      },
+      "email": {
+        "label": "Email",
+        "value": "info@ugcargo.co.id"
+      },
+      "hours": {
+        "label": "Jam Operasional",
+        "value": "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 12:00 WIB"
+      }
+    },
+    "branches": {
+      "title": "Cabang Kami",
+      "items": {
+        "jakarta": "Jakarta (Kantor Pusat)",
+        "surabaya": "Surabaya",
+        "medan": "Medan",
+        "makassar": "Makassar",
+        "balikpapan": "Balikpapan"
+      }
     }
   },
   "footer": {
@@ -72,10 +403,5 @@
     "copyright": "© {year} Utama Globalindo Cargo. Hak cipta dilindungi.",
     "privacyPolicy": "Kebijakan Privasi",
     "termsOfService": "Syarat & Ketentuan"
-  },
-  "cta": {
-    "readyToShip": "Siap Mengirim?",
-    "getQuoteNow": "Dapatkan penawaran gratis hari ini dan rasakan layanan logistik berkualitas.",
-    "contactViaWhatsapp": "Hubungi via WhatsApp"
   }
 }

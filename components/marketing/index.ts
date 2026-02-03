@@ -1,0 +1,10 @@
+export { Hero } from "./hero";
+export { ProofBar } from "./proof-bar";
+export { MetricsStrip } from "./metrics-strip";
+export { ServiceCard } from "./service-card";
+export { IndustryCard } from "./industry-card";
+export { ProcessSteps } from "./process-steps";
+export { FAQ } from "./faq";
+export { CTASection } from "./cta-section";
+export { CaseStudyTeaser } from "./case-study-teaser";
+export { SectionHeader } from "./section-header";
