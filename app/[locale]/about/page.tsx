@@ -67,7 +67,7 @@ export default async function AboutPage({ params }: PageProps) {
         <div className="container-custom">
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <h2 className="mb-6 font-display text-3xl font-bold sm:text-4xl">
+              <h2 className="mb-6 font-display text-3xl font-extrabold sm:text-4xl">
                 {t.about.story.title}
               </h2>
               <p className="mb-4 text-[var(--text-secondary)] leading-relaxed">
@@ -113,10 +113,10 @@ export default async function AboutPage({ params }: PageProps) {
       </section>
 
       {/* Values */}
-      <section className="bg-[var(--bg-subtle)] py-20 lg:py-28">
-        <div className="container-custom">
+      <section className="section-alt relative py-20 lg:py-28">
+        <div className="container-custom relative z-10">
           <div className="mx-auto mb-12 max-w-2xl text-center">
-            <h2 className="mb-4 font-display text-3xl font-bold sm:text-4xl">
+            <h2 className="mb-4 font-display text-3xl font-extrabold sm:text-4xl">
               {t.about.values.title}
             </h2>
           </div>

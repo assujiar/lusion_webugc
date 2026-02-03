@@ -30,7 +30,7 @@ export function CaseStudyTeaser({
       <div className="container-custom">
         {/* Section Header */}
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="mb-4 font-display text-3xl font-bold sm:text-4xl">
+          <h2 className="mb-4 font-display text-3xl font-extrabold sm:text-4xl">
             {title}
           </h2>
           {subtitle && (

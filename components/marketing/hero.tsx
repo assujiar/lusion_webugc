@@ -93,10 +93,8 @@ export function Hero({
         </div>
       </div>
 
-      {/* Decorative gradient orb */}
-      <div className="absolute left-1/2 top-0 -z-10 h-[500px] w-[800px] -translate-x-1/2 opacity-30 pointer-events-none">
-        <div className="h-full w-full rounded-full bg-gradient-to-b from-[var(--brand-primary)]/20 to-transparent blur-3xl" />
-      </div>
+      {/* Blob Backdrop - theme-aware gradient blobs */}
+      <div className="blob-backdrop" aria-hidden="true" />
     </section>
   );
 }

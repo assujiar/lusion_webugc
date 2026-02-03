@@ -204,10 +204,41 @@ Loaded via `next/font/local` untuk optimal performance.
 | Class          | Usage                          |
 |----------------|--------------------------------|
 | `.hero-section`| Full-width hero container      |
+| `.blob-backdrop`| Animated gradient blobs       |
 
 **Theme Behavior**:
-- Light: Clean gradient, subtle pattern
-- Dark: Deep gradient with radial orange glow overlay
+- Light: Clean gradient, subtle pattern, very subtle blobs
+- Dark: Deep gradient with radial orange glow overlay, vibrant animated blobs
+
+```html
+<section class="hero-section">
+  <div class="blob-backdrop" aria-hidden="true" />
+  <!-- Hero content -->
+</section>
+```
+
+### Section Backgrounds
+
+| Class          | Usage                          |
+|----------------|--------------------------------|
+| `.section-alt` | Alternating section background |
+| `.page-stage`  | Rounded page container (light) |
+
+**Theme Behavior**:
+- `.section-alt`:
+  - Light: Simple `--bg-subtle` background
+  - Dark: Background with subtle radial gradient overlays
+- `.page-stage`:
+  - Light: Rounded corners, gradient background, inset shadow
+  - Dark: No special styling (content flows naturally)
+
+```html
+<section class="section-alt relative py-20">
+  <div class="container-custom relative z-10">
+    <!-- Content -->
+  </div>
+</section>
+```
 
 ---
 
