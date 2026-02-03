@@ -9,6 +9,8 @@
     "home": "Home",
     "about": "About Us",
     "services": "Services",
+    "industries": "Industries",
+    "certifications": "Certifications",
     "tracking": "Track Shipment",
     "contact": "Contact",
     "requestQuote": "Request Quote",
@@ -25,7 +27,10 @@
     "search": "Search",
     "loading": "Loading...",
     "error": "An error occurred",
-    "retry": "Retry"
+    "retry": "Retry",
+    "viewAll": "View All",
+    "readMore": "Read More",
+    "backTo": "Back to"
   },
   "nav": {
     "domestic": "Domestic",
@@ -34,31 +39,357 @@
     "consultation": "Consultation"
   },
   "hero": {
+    "badge": "Trusted Logistics",
     "title": "Trusted Logistics Solutions for Your Business",
-    "subtitle": "Fast, secure, and timely delivery across Indonesia and worldwide",
+    "titleHighlight": "Trusted Logistics",
+    "subtitle": "Fast, secure, and timely delivery across Indonesia and worldwide. Logistics partner of choice for 500+ companies.",
     "cta": {
       "primary": "Request Quote",
-      "secondary": "Track Shipment"
+      "secondary": "Contact via WhatsApp"
     }
+  },
+  "proofBar": {
+    "title": "Trusted & Certified",
+    "certifications": {
+      "iso9001": "ISO 9001:2015",
+      "iata": "IATA Certified",
+      "customs": "Customs AEO",
+      "insurance": "Cargo Insurance"
+    }
+  },
+  "metrics": {
+    "shipments": "Shipments/Year",
+    "countries": "Destination Countries",
+    "clients": "Active Clients",
+    "onTime": "On-Time Delivery"
   },
   "services": {
     "title": "Our Services",
-    "subtitle": "Complete shipping solutions for every need",
+    "subtitle": "Complete shipping solutions for every business need",
     "domestic": {
       "title": "Domestic Shipping",
-      "description": "Fast and secure delivery services across Indonesia with various package options."
+      "shortDesc": "Fast and secure delivery services across Indonesia.",
+      "description": "Fast and secure delivery services across Indonesia with various package options. Coverage to remote areas with 500+ agent network.",
+      "features": [
+        "Same-day delivery for major cities",
+        "Door-to-door service",
+        "Real-time tracking",
+        "Insurance up to IDR 1 Billion",
+        "24/7 fleet availability"
+      ]
     },
     "international": {
       "title": "International Shipping",
-      "description": "Export and import to various countries via trusted air and sea routes."
+      "shortDesc": "Export and import to various countries via air and sea.",
+      "description": "Export and import to various countries via trusted air and sea routes. Complete document processing and customs clearance.",
+      "features": [
+        "Air freight express 2-5 days",
+        "Economical sea freight",
+        "Door-to-port & door-to-door",
+        "Customs clearance",
+        "Export/import documentation"
+      ]
     },
     "warehouse": {
       "title": "Logistics & Warehouse",
-      "description": "Storage and inventory management solutions for your supply chain efficiency."
+      "shortDesc": "Modern storage and inventory management solutions.",
+      "description": "Storage and inventory management solutions for your supply chain efficiency. Modern warehouse with integrated WMS system.",
+      "features": [
+        "International standard warehouse",
+        "Warehouse Management System",
+        "Pick & pack service",
+        "Cross-docking",
+        "Real-time inventory reporting"
+      ]
     },
     "consultation": {
-      "title": "Consultation",
-      "description": "Free consultation to find the best logistics solutions tailored to your business needs."
+      "title": "Logistics Consultation",
+      "shortDesc": "Free consultation to optimize your business supply chain.",
+      "description": "Free consultation to find the best logistics solutions tailored to your business needs. Expert team with 15+ years experience.",
+      "features": [
+        "Logistics needs analysis",
+        "Supply chain design",
+        "Cost optimization",
+        "Risk assessment",
+        "Implementation & monitoring"
+      ]
+    }
+  },
+  "industries": {
+    "title": "Industries We Serve",
+    "subtitle": "Deep expertise across various industry sectors",
+    "ecommerce": {
+      "title": "E-Commerce & Retail",
+      "shortDesc": "Fulfillment and last-mile delivery for marketplaces and online stores.",
+      "description": "Complete fulfillment solutions for e-commerce, from storage, pick-pack, to last-mile delivery. Integration with Tokopedia, Shopee, Lazada."
+    },
+    "manufacturing": {
+      "title": "Manufacturing",
+      "shortDesc": "Supply chain management for manufacturing industry.",
+      "description": "End-to-end supply chain management for manufacturing industry. Raw material sourcing to finished product distribution."
+    },
+    "fmcg": {
+      "title": "FMCG & Consumer Goods",
+      "shortDesc": "Fast distribution for consumer products with cold chain.",
+      "description": "National distribution for FMCG products with cold chain facilities for temperature-sensitive products."
+    },
+    "healthcare": {
+      "title": "Pharma & Healthcare",
+      "shortDesc": "Controlled delivery for pharmaceutical and medical devices.",
+      "description": "Specialized delivery for pharmaceutical and medical devices with GDP standards and temperature control."
+    },
+    "automotive": {
+      "title": "Automotive & Spare Parts",
+      "shortDesc": "Distribution of automotive parts and components.",
+      "description": "Spare parts and automotive component distribution with extensive network and integrated tracking system."
+    },
+    "construction": {
+      "title": "Construction & Materials",
+      "shortDesc": "Heavy material and construction equipment delivery.",
+      "description": "Construction material and heavy equipment delivery with specialized fleet and experienced team."
+    }
+  },
+  "process": {
+    "title": "How We Work",
+    "subtitle": "Simple process for seamless shipping",
+    "steps": {
+      "request": {
+        "title": "Request Quote",
+        "description": "Contact our team for consultation and best price quote."
+      },
+      "pickup": {
+        "title": "Pickup",
+        "description": "Our team picks up your goods at your location as scheduled."
+      },
+      "process": {
+        "title": "Process & Tracking",
+        "description": "Goods are processed safely and can be tracked in real-time."
+      },
+      "delivery": {
+        "title": "Delivery",
+        "description": "Goods are delivered on time to destination safely."
+      },
+      "confirm": {
+        "title": "Confirmation",
+        "description": "Receipt confirmation and digital proof of delivery."
+      }
+    }
+  },
+  "caseStudies": {
+    "title": "Client Success Stories",
+    "subtitle": "How we help businesses grow",
+    "viewAll": "View All Case Studies",
+    "items": {
+      "retailClient": {
+        "company": "PT Retail Nusantara",
+        "industry": "E-Commerce & Retail",
+        "quote": "Our logistics costs dropped 30% and delivery speed improved dramatically since partnering with UGC.",
+        "result": "30% logistics cost savings"
+      },
+      "manufacturingClient": {
+        "company": "PT Industri Maju",
+        "industry": "Manufacturing",
+        "quote": "Our supply chain became more efficient. Production downtime reduced significantly.",
+        "result": "Zero downtime for 6 consecutive months"
+      },
+      "healthcareClient": {
+        "company": "PT Pharma Sehat",
+        "industry": "Pharma & Healthcare",
+        "quote": "Our medicine and medical device deliveries are always on time with guaranteed temperature control.",
+        "result": "100% cold chain compliance"
+      }
+    }
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Answers to commonly asked questions",
+    "items": {
+      "coverage": {
+        "question": "What is your delivery coverage area?",
+        "answer": "We serve deliveries across Indonesia (34 provinces, 500+ cities) and 150+ countries for international shipping via air and sea."
+      },
+      "tracking": {
+        "question": "How can I track my shipment?",
+        "answer": "You can track shipments through our website by entering your tracking number, or via WhatsApp with format 'TRACK [tracking number]'."
+      },
+      "insurance": {
+        "question": "Are goods insured?",
+        "answer": "Yes, all shipments include basic insurance. For high-value goods, premium insurance option is available with coverage up to IDR 10 Billion."
+      },
+      "pricing": {
+        "question": "How is the shipping cost calculated?",
+        "answer": "Cost is calculated based on actual weight or volume (whichever is greater), shipping distance, and selected service type. Contact us for special quotes."
+      },
+      "time": {
+        "question": "What is the estimated delivery time?",
+        "answer": "Domestic: 1-7 days (depending on destination). Same-day available for major cities. International: 2-5 days (air), 14-30 days (sea)."
+      },
+      "documents": {
+        "question": "What documents are required for export/import?",
+        "answer": "For export: Invoice, packing list, delivery note. For import: Invoice, packing list, B/L or AWB, and permit documents based on goods type. Our team will assist with documentation."
+      }
+    }
+  },
+  "cta": {
+    "readyToShip": "Ready to Ship?",
+    "getQuoteNow": "Get a free quote today and experience quality logistics service from a trusted partner.",
+    "contactViaWhatsapp": "Contact via WhatsApp",
+    "consultation": {
+      "title": "Need Consultation?",
+      "description": "Our expert team is ready to analyze your business logistics needs at no cost."
+    }
+  },
+  "about": {
+    "metadata": {
+      "title": "About Us",
+      "description": "Utama Globalindo Cargo is a trusted logistics company with 15+ years of experience serving Indonesian businesses."
+    },
+    "hero": {
+      "badge": "About Us",
+      "title": "Trusted Logistics Partner Since 2008",
+      "subtitle": "We are committed to providing the best logistics solutions for your business growth with integrity and professionalism."
+    },
+    "story": {
+      "title": "Our Story",
+      "content": "Utama Globalindo Cargo was founded in 2008 with the vision of becoming a trusted logistics partner for Indonesian businesses. Starting from a small office in Jakarta with a 5-person team, we have now grown into a national logistics company with 500+ employees and a network across Indonesia.",
+      "content2": "For over 15 years, we have served thousands of companies from various industries. Our commitment to service quality and customer satisfaction has made us the top choice for integrated logistics solutions."
+    },
+    "vision": {
+      "title": "Vision",
+      "content": "To become the leading logistics company in Indonesia providing integrated supply chain solutions with international standards."
+    },
+    "mission": {
+      "title": "Mission",
+      "items": [
+        "Provide high-quality logistics services at competitive prices",
+        "Develop technology for efficiency and transparency",
+        "Build long-term partnerships with customers",
+        "Contribute to Indonesia's economic growth"
+      ]
+    },
+    "values": {
+      "title": "Our Values",
+      "integrity": {
+        "title": "Integrity",
+        "description": "Honest and transparent in every aspect of business"
+      },
+      "excellence": {
+        "title": "Excellence",
+        "description": "High standards in service quality"
+      },
+      "innovation": {
+        "title": "Innovation",
+        "description": "Continuously evolving with latest technology"
+      },
+      "partnership": {
+        "title": "Partnership",
+        "description": "Building mutually beneficial relationships"
+      }
+    }
+  },
+  "certifications": {
+    "metadata": {
+      "title": "Certifications & Standards",
+      "description": "Certifications and quality standards that guarantee the best logistics service from Utama Globalindo Cargo."
+    },
+    "hero": {
+      "badge": "Quality Assured",
+      "title": "Certified & Meeting International Standards",
+      "subtitle": "Our commitment to quality is proven through various certifications from national and international bodies."
+    },
+    "items": {
+      "iso9001": {
+        "name": "ISO 9001:2015",
+        "issuer": "TUV Rheinland",
+        "description": "Quality management system to ensure consistency and continuous improvement in our services."
+      },
+      "iso14001": {
+        "name": "ISO 14001:2015",
+        "issuer": "TUV Rheinland",
+        "description": "Environmental management system for environmentally friendly and sustainable operations."
+      },
+      "iata": {
+        "name": "IATA Cargo Agent",
+        "issuer": "IATA",
+        "description": "Official air cargo agent certification from International Air Transport Association."
+      },
+      "aeo": {
+        "name": "AEO (Authorized Economic Operator)",
+        "issuer": "Customs Authority",
+        "description": "Authenticated economic operator status for streamlined customs processes."
+      },
+      "gdp": {
+        "name": "GDP Compliance",
+        "issuer": "BPOM",
+        "description": "Good Distribution Practice compliance for pharmaceutical product distribution."
+      }
+    },
+    "commitment": {
+      "title": "Our Commitment",
+      "description": "Certifications are not just documents for us, but real proof of commitment to providing the best service. We regularly undergo audits and continuous improvement."
+    }
+  },
+  "contact": {
+    "metadata": {
+      "title": "Contact Us",
+      "description": "Contact Utama Globalindo Cargo team for consultation and logistics service quotes."
+    },
+    "hero": {
+      "badge": "Contact Us",
+      "title": "Let's Talk About Your Logistics Needs",
+      "subtitle": "Our team is ready to help you find the best logistics solutions. Contact us anytime."
+    },
+    "form": {
+      "title": "Send Message",
+      "name": "Full Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "company": "Company Name",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send Message",
+      "subjects": {
+        "quote": "Quote Request",
+        "support": "Customer Support",
+        "partnership": "Business Partnership",
+        "careers": "Careers",
+        "other": "Other"
+      },
+      "success": "Your message has been sent. Our team will contact you soon.",
+      "error": "An error occurred. Please try again."
+    },
+    "info": {
+      "title": "Contact Information",
+      "address": {
+        "label": "Office Address",
+        "value": "Jl. Raya Industri No. 123, Pulogadung Industrial Estate, East Jakarta 13920"
+      },
+      "phone": {
+        "label": "Phone",
+        "value": "+62 21 1234 5678"
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "value": "+62 812 3456 7890"
+      },
+      "email": {
+        "label": "Email",
+        "value": "info@ugcargo.co.id"
+      },
+      "hours": {
+        "label": "Operating Hours",
+        "value": "Monday - Friday: 08:00 - 17:00 WIB\nSaturday: 08:00 - 12:00 WIB"
+      }
+    },
+    "branches": {
+      "title": "Our Branches",
+      "items": {
+        "jakarta": "Jakarta (Head Office)",
+        "surabaya": "Surabaya",
+        "medan": "Medan",
+        "makassar": "Makassar",
+        "balikpapan": "Balikpapan"
+      }
     }
   },
   "footer": {
@@ -72,10 +403,5 @@
     "copyright": "© {year} Utama Globalindo Cargo. All rights reserved.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service"
-  },
-  "cta": {
-    "readyToShip": "Ready to Ship?",
-    "getQuoteNow": "Get a free quote today and experience quality logistics service.",
-    "contactViaWhatsapp": "Contact via WhatsApp"
   }
 }

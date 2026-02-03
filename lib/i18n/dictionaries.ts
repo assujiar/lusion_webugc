@@ -1,5 +1,33 @@
 import type { Locale } from "./config";
 
+// Service data type
+interface ServiceData {
+  title: string;
+  shortDesc: string;
+  description: string;
+  features: string[];
+}
+
+// Industry data type
+interface IndustryData {
+  title: string;
+  shortDesc: string;
+  description: string;
+}
+
+// FAQ item type
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+// Certification item type
+interface CertificationItem {
+  name: string;
+  issuer: string;
+  description: string;
+}
+
 // Dictionary type - matches the structure of our JSON files
 export interface Dictionary {
   metadata: {
@@ -12,6 +40,8 @@ export interface Dictionary {
     home: string;
     about: string;
     services: string;
+    industries: string;
+    certifications: string;
     tracking: string;
     contact: string;
     requestQuote: string;
@@ -29,6 +59,9 @@ export interface Dictionary {
     loading: string;
     error: string;
     retry: string;
+    viewAll: string;
+    readMore: string;
+    backTo: string;
   };
   nav: {
     domestic: string;
@@ -37,31 +70,204 @@ export interface Dictionary {
     consultation: string;
   };
   hero: {
+    badge: string;
     title: string;
+    titleHighlight: string;
     subtitle: string;
     cta: {
       primary: string;
       secondary: string;
     };
   };
+  proofBar: {
+    title: string;
+    certifications: {
+      iso9001: string;
+      iata: string;
+      customs: string;
+      insurance: string;
+    };
+  };
+  metrics: {
+    shipments: string;
+    countries: string;
+    clients: string;
+    onTime: string;
+  };
   services: {
     title: string;
     subtitle: string;
-    domestic: {
-      title: string;
-      description: string;
+    domestic: ServiceData;
+    international: ServiceData;
+    warehouse: ServiceData;
+    consultation: ServiceData;
+  };
+  industries: {
+    title: string;
+    subtitle: string;
+    ecommerce: IndustryData;
+    manufacturing: IndustryData;
+    fmcg: IndustryData;
+    healthcare: IndustryData;
+    automotive: IndustryData;
+    construction: IndustryData;
+  };
+  process: {
+    title: string;
+    subtitle: string;
+    steps: {
+      request: { title: string; description: string };
+      pickup: { title: string; description: string };
+      process: { title: string; description: string };
+      delivery: { title: string; description: string };
+      confirm: { title: string; description: string };
     };
-    international: {
-      title: string;
-      description: string;
+  };
+  caseStudies: {
+    title: string;
+    subtitle: string;
+    viewAll: string;
+    items: {
+      retailClient: {
+        company: string;
+        industry: string;
+        quote: string;
+        result: string;
+      };
+      manufacturingClient: {
+        company: string;
+        industry: string;
+        quote: string;
+        result: string;
+      };
+      healthcareClient: {
+        company: string;
+        industry: string;
+        quote: string;
+        result: string;
+      };
     };
-    warehouse: {
-      title: string;
-      description: string;
+  };
+  faq: {
+    title: string;
+    subtitle: string;
+    items: {
+      coverage: FAQItem;
+      tracking: FAQItem;
+      insurance: FAQItem;
+      pricing: FAQItem;
+      time: FAQItem;
+      documents: FAQItem;
     };
+  };
+  cta: {
+    readyToShip: string;
+    getQuoteNow: string;
+    contactViaWhatsapp: string;
     consultation: {
       title: string;
       description: string;
+    };
+  };
+  about: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+    };
+    story: {
+      title: string;
+      content: string;
+      content2: string;
+    };
+    vision: {
+      title: string;
+      content: string;
+    };
+    mission: {
+      title: string;
+      items: string[];
+    };
+    values: {
+      title: string;
+      integrity: { title: string; description: string };
+      excellence: { title: string; description: string };
+      innovation: { title: string; description: string };
+      partnership: { title: string; description: string };
+    };
+  };
+  certifications: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+    };
+    items: {
+      iso9001: CertificationItem;
+      iso14001: CertificationItem;
+      iata: CertificationItem;
+      aeo: CertificationItem;
+      gdp: CertificationItem;
+    };
+    commitment: {
+      title: string;
+      description: string;
+    };
+  };
+  contact: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+    };
+    form: {
+      title: string;
+      name: string;
+      email: string;
+      phone: string;
+      company: string;
+      subject: string;
+      message: string;
+      submit: string;
+      subjects: {
+        quote: string;
+        support: string;
+        partnership: string;
+        careers: string;
+        other: string;
+      };
+      success: string;
+      error: string;
+    };
+    info: {
+      title: string;
+      address: { label: string; value: string };
+      phone: { label: string; value: string };
+      whatsapp: { label: string; value: string };
+      email: { label: string; value: string };
+      hours: { label: string; value: string };
+    };
+    branches: {
+      title: string;
+      items: {
+        jakarta: string;
+        surabaya: string;
+        medan: string;
+        makassar: string;
+        balikpapan: string;
+      };
     };
   };
   footer: {
@@ -76,17 +282,12 @@ export interface Dictionary {
     privacyPolicy: string;
     termsOfService: string;
   };
-  cta: {
-    readyToShip: string;
-    getQuoteNow: string;
-    contactViaWhatsapp: string;
-  };
 }
 
 // Dictionary cache
 const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
-  id: () => import("@/messages/id.json").then((module) => module.default),
-  en: () => import("@/messages/en.json").then((module) => module.default),
+  id: () => import("@/messages/id.json").then((module) => module.default as Dictionary),
+  en: () => import("@/messages/en.json").then((module) => module.default as Dictionary),
 };
 
 /**
