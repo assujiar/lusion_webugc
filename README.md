@@ -10,6 +10,9 @@ Website resmi Utama Globalindo Cargo - jasa pengiriman dan logistik terpercaya.
 - **UI Components**: shadcn/ui + Radix UI
 - **Icons**: Lucide React
 - **Validation**: Zod
+- **i18n**: Custom implementation with subpath routing (`/id`, `/en`)
+- **Theme**: next-themes with dual design system
+- **Font**: Lufga (local font via next/font/local)
 - **Package Manager**: pnpm
 
 ## Getting Started
@@ -48,7 +51,7 @@ Website resmi Utama Globalindo Cargo - jasa pengiriman dan logistik terpercaya.
    pnpm dev
    ```
 
-5. Buka [http://localhost:3000](http://localhost:3000)
+5. Buka [http://localhost:3000](http://localhost:3000) - akan redirect ke `/id`
 
 ## Available Scripts
 
@@ -81,20 +84,218 @@ Lihat `.env.example` untuk daftar lengkap.
 
 ```
 newugcweb/
-├── app/                    # Next.js App Router pages
+├── app/
+│   ├── [locale]/           # Locale-specific pages
+│   │   ├── layout.tsx      # Locale layout with Header/Footer
+│   │   └── page.tsx        # Home page
+│   ├── layout.tsx          # Root layout
+│   ├── globals.css         # Global styles & theme tokens
+│   ├── robots.ts           # robots.txt generation
+│   └── sitemap.ts          # sitemap.xml generation
 ├── components/
-│   ├── ui/                # shadcn/ui components
-│   ├── layout/            # Layout components (header, footer, etc)
-│   └── shared/            # Shared/reusable components
+│   ├── fonts/              # Lufga font files & module
+│   │   ├── lufga.ts        # Font configuration
+│   │   └── *.ttf           # Font files
+│   ├── layout/             # Layout components
+│   │   ├── header.tsx      # Global header
+│   │   ├── footer.tsx      # Global footer
+│   │   ├── theme-toggle.tsx
+│   │   └── language-switch.tsx
+│   ├── providers/          # React providers
+│   │   └── theme-provider.tsx
+│   ├── seo/                # SEO components
+│   │   └── json-ld.tsx     # Structured data
+│   ├── ui/                 # shadcn/ui components
+│   └── shared/             # Shared components
 ├── lib/
-│   ├── utils.ts           # Utility functions
-│   ├── env.ts             # Environment validation
-│   └── validations/       # Zod schemas
-├── styles/                # Additional styles
-├── content/               # MDX content (for future use)
-├── public/                # Static assets
-└── .github/workflows/     # CI/CD workflows
+│   ├── i18n/               # Internationalization
+│   │   ├── config.ts       # i18n configuration
+│   │   ├── dictionaries.ts # Dictionary loader & translator
+│   │   └── index.ts        # Exports
+│   ├── utils.ts            # Utility functions
+│   ├── env.ts              # Environment validation
+│   └── validations/        # Zod schemas
+├── messages/               # Translation dictionaries
+│   ├── id.json             # Indonesian translations
+│   └── en.json             # English translations
+├── middleware.ts           # i18n routing middleware
+├── public/                 # Static assets
+└── .github/workflows/      # CI/CD workflows
 ```
+
+## i18n Routing
+
+Website menggunakan subpath routing untuk internationalization:
+
+- `/id/*` - Indonesian (default)
+- `/en/*` - English
+
+### Middleware Behavior
+
+1. Request tanpa locale prefix akan redirect ke locale berdasarkan `Accept-Language` header
+2. Default fallback: `/id`
+
+### Menambah String Baru
+
+1. Tambahkan key di `messages/id.json` dan `messages/en.json`:
+
+   ```json
+   {
+     "mySection": {
+       "title": "Judul Baru",
+       "description": "Deskripsi baru"
+     }
+   }
+   ```
+
+2. Update type di `lib/i18n/dictionaries.ts` jika perlu:
+
+   ```typescript
+   export interface Dictionary {
+     // ... existing types
+     mySection: {
+       title: string;
+       description: string;
+     };
+   }
+   ```
+
+3. Gunakan di komponen:
+
+   ```tsx
+   const dictionary = await getDictionary(locale);
+   return <h1>{dictionary.mySection.title}</h1>;
+   ```
+
+## Theme System
+
+Website menggunakan dual-theme design system (bukan hanya color swap):
+
+- **Light Theme**: Clean, crisp, professional dengan subtle shadows
+- **Dark Theme**: Glassy, glowing, premium dengan glass effects dan glow
+
+### CSS Classes Theme-Aware
+
+Gunakan CSS classes yang sudah theme-aware:
+
+```tsx
+// Buttons
+<button className="btn btn-primary btn-md">Primary</button>
+<button className="btn btn-secondary btn-sm">Secondary</button>
+<button className="btn btn-ghost btn-lg">Ghost</button>
+
+// Cards
+<div className="surface-card p-6">Card content</div>
+<div className="surface-glass p-6">Glass surface</div>
+
+// Inputs
+<input className="input-field" placeholder="Input" />
+
+// Chips/Badges
+<span className="chip">Default Chip</span>
+<span className="chip chip-primary">Primary</span>
+<span className="chip chip-accent">Accent</span>
+
+// Links
+<a className="link">Primary Link</a>
+<a className="link-subtle">Subtle Link</a>
+
+// Dividers
+<hr className="divider" />
+<hr className="divider-gradient" />
+
+// Containers
+<div className="container-custom">Max-width container</div>
+```
+
+### Menambah Komponen Theme-Aware
+
+1. Definisikan CSS variables di `globals.css` untuk kedua theme:
+
+   ```css
+   .theme-light {
+     --my-component-bg: #ffffff;
+     --my-component-border: #e9ecef;
+   }
+
+   .theme-dark {
+     --my-component-bg: rgba(15, 26, 45, 0.6);
+     --my-component-border: rgba(255, 255, 255, 0.1);
+   }
+   ```
+
+2. Gunakan CSS classes dengan theme prefix untuk styling berbeda:
+
+   ```css
+   .my-component {
+     background: var(--my-component-bg);
+     border: 1px solid var(--my-component-border);
+   }
+
+   .theme-light .my-component {
+     border-radius: 0.5rem;
+     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+   }
+
+   .theme-dark .my-component {
+     border-radius: 0.75rem;
+     backdrop-filter: blur(12px);
+     box-shadow: 0 0 20px rgba(255, 70, 0, 0.1);
+   }
+   ```
+
+## Color Palette
+
+Brand colors (HEX values, tidak boleh diubah):
+
+| Name            | HEX       | Usage                          |
+| --------------- | --------- | ------------------------------ |
+| Red-Orange      | `#FF4600` | Primary action                 |
+| Sinopia         | `#DC2F02` | Danger/critical                |
+| Amber           | `#F58220` | Secondary highlight            |
+| Vivid Amber     | `#FF9F1C` | Hover/secondary CTA            |
+| Cinnabar        | `#E35935` | Warm accent/alert              |
+| Vivid Tangerine | `#FF6B33` | Gradient pair/warm CTA         |
+| Space Black     | `#0B1220` | Dark base                      |
+| Midnight Navy   | `#0F1A2D` | Dark surface                   |
+| White           | `#FFFFFF` | Light base                     |
+
+CSS Variables tersedia:
+- `var(--brand-red-orange)`
+- `var(--brand-sinopia)`
+- `var(--brand-amber)`
+- `var(--brand-vivid-amber)`
+- `var(--brand-cinnabar)`
+- `var(--brand-vivid-tangerine)`
+- `var(--brand-space-black)`
+- `var(--brand-midnight-navy)`
+
+## Font System
+
+Menggunakan Lufga font (local, bukan Google Fonts):
+
+- **Font Sans** (`font-sans`): Body text, UI elements (weight 400-600)
+- **Font Display** (`font-display`): Headings, hero text (weight 700-900)
+
+Tailwind classes:
+```html
+<p class="font-sans font-normal">Body text</p>
+<h1 class="font-display font-bold">Heading</h1>
+<span class="font-sans font-medium tracking-wide text-sm">Caption</span>
+```
+
+Weight mapping:
+| Style      | Weight |
+| ---------- | ------ |
+| Thin       | 100    |
+| ExtraLight | 200    |
+| Light      | 300    |
+| Regular    | 400    |
+| Medium     | 500    |
+| SemiBold   | 600    |
+| Bold       | 700    |
+| ExtraBold  | 800    |
+| Black      | 900    |
 
 ## Branch Strategy
 

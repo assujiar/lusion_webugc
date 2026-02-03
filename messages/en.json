@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "title": "Utama Globalindo Cargo - Trusted Shipping & Logistics Services",
+    "titleTemplate": "%s | Utama Globalindo Cargo",
+    "description": "Utama Globalindo Cargo provides trusted shipping and logistics services for your business and personal needs across Indonesia and internationally.",
+    "keywords": "cargo, shipping, logistics, expedition, Indonesia, delivery service, freight forwarding"
+  },
+  "common": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "tracking": "Track Shipment",
+    "contact": "Contact",
+    "requestQuote": "Request Quote",
+    "whatsapp": "WhatsApp",
+    "learnMore": "Learn More",
+    "getStarted": "Get Started",
+    "callUs": "Call Us",
+    "language": "Language",
+    "theme": "Theme",
+    "lightMode": "Light Mode",
+    "darkMode": "Dark Mode",
+    "close": "Close",
+    "menu": "Menu",
+    "search": "Search",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry"
+  },
+  "nav": {
+    "domestic": "Domestic",
+    "international": "International",
+    "warehouse": "Warehouse",
+    "consultation": "Consultation"
+  },
+  "hero": {
+    "title": "Trusted Logistics Solutions for Your Business",
+    "subtitle": "Fast, secure, and timely delivery across Indonesia and worldwide",
+    "cta": {
+      "primary": "Request Quote",
+      "secondary": "Track Shipment"
+    }
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Complete shipping solutions for every need",
+    "domestic": {
+      "title": "Domestic Shipping",
+      "description": "Fast and secure delivery services across Indonesia with various package options."
+    },
+    "international": {
+      "title": "International Shipping",
+      "description": "Export and import to various countries via trusted air and sea routes."
+    },
+    "warehouse": {
+      "title": "Logistics & Warehouse",
+      "description": "Storage and inventory management solutions for your supply chain efficiency."
+    },
+    "consultation": {
+      "title": "Consultation",
+      "description": "Free consultation to find the best logistics solutions tailored to your business needs."
+    }
+  },
+  "footer": {
+    "description": "Utama Globalindo Cargo is your trusted logistics partner for domestic and international shipping.",
+    "quickLinks": "Quick Links",
+    "contactUs": "Contact Us",
+    "followUs": "Follow Us",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "copyright": "© {year} Utama Globalindo Cargo. All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
+  },
+  "cta": {
+    "readyToShip": "Ready to Ship?",
+    "getQuoteNow": "Get a free quote today and experience quality logistics service.",
+    "contactViaWhatsapp": "Contact via WhatsApp"
+  }
+}

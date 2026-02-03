@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "title": "Utama Globalindo Cargo - Jasa Pengiriman & Logistik Terpercaya",
+    "titleTemplate": "%s | Utama Globalindo Cargo",
+    "description": "Utama Globalindo Cargo menyediakan layanan pengiriman dan logistik terpercaya untuk kebutuhan bisnis dan personal Anda di seluruh Indonesia dan internasional.",
+    "keywords": "cargo, pengiriman, logistik, ekspedisi, Indonesia, jasa kirim, freight forwarding"
+  },
+  "common": {
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "services": "Layanan",
+    "tracking": "Lacak Kiriman",
+    "contact": "Kontak",
+    "requestQuote": "Minta Penawaran",
+    "whatsapp": "WhatsApp",
+    "learnMore": "Pelajari Lebih Lanjut",
+    "getStarted": "Mulai Sekarang",
+    "callUs": "Hubungi Kami",
+    "language": "Bahasa",
+    "theme": "Tema",
+    "lightMode": "Mode Terang",
+    "darkMode": "Mode Gelap",
+    "close": "Tutup",
+    "menu": "Menu",
+    "search": "Cari",
+    "loading": "Memuat...",
+    "error": "Terjadi kesalahan",
+    "retry": "Coba lagi"
+  },
+  "nav": {
+    "domestic": "Domestik",
+    "international": "Internasional",
+    "warehouse": "Gudang",
+    "consultation": "Konsultasi"
+  },
+  "hero": {
+    "title": "Solusi Logistik Terpercaya untuk Bisnis Anda",
+    "subtitle": "Pengiriman cepat, aman, dan tepat waktu ke seluruh Indonesia dan dunia",
+    "cta": {
+      "primary": "Minta Penawaran",
+      "secondary": "Lacak Kiriman"
+    }
+  },
+  "services": {
+    "title": "Layanan Kami",
+    "subtitle": "Solusi pengiriman lengkap untuk setiap kebutuhan",
+    "domestic": {
+      "title": "Pengiriman Domestik",
+      "description": "Layanan pengiriman cepat dan aman ke seluruh wilayah Indonesia dengan berbagai pilihan paket."
+    },
+    "international": {
+      "title": "Pengiriman Internasional",
+      "description": "Ekspor dan impor ke berbagai negara dengan jalur udara dan laut yang terpercaya."
+    },
+    "warehouse": {
+      "title": "Logistik & Gudang",
+      "description": "Solusi penyimpanan dan manajemen inventaris untuk efisiensi supply chain Anda."
+    },
+    "consultation": {
+      "title": "Konsultasi",
+      "description": "Konsultasi gratis untuk menemukan solusi logistik terbaik sesuai kebutuhan bisnis Anda."
+    }
+  },
+  "footer": {
+    "description": "Utama Globalindo Cargo adalah mitra logistik terpercaya Anda untuk pengiriman domestik dan internasional.",
+    "quickLinks": "Tautan Cepat",
+    "contactUs": "Hubungi Kami",
+    "followUs": "Ikuti Kami",
+    "address": "Alamat",
+    "phone": "Telepon",
+    "email": "Email",
+    "copyright": "© {year} Utama Globalindo Cargo. Hak cipta dilindungi.",
+    "privacyPolicy": "Kebijakan Privasi",
+    "termsOfService": "Syarat & Ketentuan"
+  },
+  "cta": {
+    "readyToShip": "Siap Mengirim?",
+    "getQuoteNow": "Dapatkan penawaran gratis hari ini dan rasakan layanan logistik berkualitas.",
+    "contactViaWhatsapp": "Hubungi via WhatsApp"
+  }
+}

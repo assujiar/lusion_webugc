@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import { fontVariables } from "@/components/fonts/lufga";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Utama Globalindo Cargo - Jasa Pengiriman & Logistik Terpercaya",
+  title: {
+    default: "Utama Globalindo Cargo",
+    template: "%s | Utama Globalindo Cargo",
+  },
   description:
-    "Utama Globalindo Cargo menyediakan layanan pengiriman dan logistik terpercaya untuk kebutuhan bisnis dan personal Anda.",
-  keywords: ["cargo", "pengiriman", "logistik", "ekspedisi", "Indonesia"],
+    "Jasa pengiriman dan logistik terpercaya untuk kebutuhan bisnis dan personal Anda.",
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -14,8 +21,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <body className="font-sans antialiased">{children}</body>
+    <html suppressHydrationWarning>
+      <body className={`${fontVariables} font-sans antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }
