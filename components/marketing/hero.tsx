@@ -20,6 +20,8 @@ interface HeroProps {
     isWhatsApp?: boolean;
   };
   align?: "center" | "left";
+  /** Render slot for custom background (e.g., HeroGlobeBg) */
+  backgroundSlot?: React.ReactNode;
 }
 
 export function Hero({
@@ -30,12 +32,16 @@ export function Hero({
   primaryCta,
   secondaryCta,
   align = "center",
+  backgroundSlot,
 }: HeroProps) {
   const alignClass = align === "center" ? "text-center mx-auto" : "text-left";
   const containerAlign = align === "center" ? "items-center justify-center" : "items-start";
 
   return (
-    <section className="hero-section">
+    <section className="relative overflow-hidden hero-section">
+      {/* Background slot for custom backgrounds like globe */}
+      {backgroundSlot}
+
       <div className="container-custom relative z-10 py-20 lg:py-32">
         <div className={`max-w-4xl ${alignClass}`}>
           {/* Badge */}
@@ -72,8 +78,8 @@ export function Hero({
               {primaryCta.text}
               <ArrowRight className="h-5 w-5" />
             </Link>
-            {secondaryCta && (
-              secondaryCta.isWhatsApp ? (
+            {secondaryCta &&
+              (secondaryCta.isWhatsApp ? (
                 <a
                   href={secondaryCta.href}
                   target="_blank"
@@ -84,17 +90,19 @@ export function Hero({
                   {secondaryCta.text}
                 </a>
               ) : (
-                <Link href={secondaryCta.href} className="btn btn-secondary btn-lg w-full sm:w-auto">
+                <Link
+                  href={secondaryCta.href}
+                  className="btn btn-secondary btn-lg w-full sm:w-auto"
+                >
                   {secondaryCta.text}
                 </Link>
-              )
-            )}
+              ))}
           </div>
         </div>
       </div>
 
-      {/* Blob Backdrop - theme-aware gradient blobs */}
-      <div className="blob-backdrop" aria-hidden="true" />
+      {/* Blob Backdrop - theme-aware gradient blobs (hidden when background slot is provided) */}
+      {!backgroundSlot && <div className="blob-backdrop" aria-hidden="true" />}
     </section>
   );
 }
