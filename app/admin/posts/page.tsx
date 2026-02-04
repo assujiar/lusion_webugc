@@ -303,7 +303,7 @@ export default function AdminPostsPage() {
           )}
         </div>
 
-        {/* Pagination placeholder */}
+        {/* Pagination controls */}
         {filteredPosts.length > 0 && (
           <div className="flex items-center justify-between">
             <p className="text-sm text-[var(--text-muted)]">

@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "Utama Globalindo Cargo - Trusted Shipping & Logistics Services Indonesia",
-    "titleTemplate": "%s | Utama Globalindo Cargo",
-    "description": "Utama Globalindo Cargo provides trusted B2B and retail shipping, warehousing, and international freight forwarding services across Indonesia and 150+ countries. ISO 9001 certified with 98% on-time delivery.",
-    "keywords": "cargo shipping Indonesia, logistics company Jakarta, freight forwarding Indonesia, international shipping service, warehouse fulfillment Indonesia, same day delivery Jakarta, B2B logistics solutions, cold chain logistics, e-commerce fulfillment, supply chain management Indonesia, customs clearance service, air freight Indonesia, sea freight forwarding, last mile delivery, express cargo service, manufacturing logistics, pharmaceutical logistics, FMCG distribution Indonesia, cross-border shipping, bonded warehouse Jakarta"
+    "title": "Cargo & Freight Forwarding in Indonesia | UGC Logistics",
+    "titleTemplate": "%s | UGC Logistics",
+    "description": "Domestic and international cargo, forwarding, and warehousing for B2B. Request a quote, track shipments, and get clean execution with clear updates.",
+    "keywords": "cargo shipping Indonesia, freight forwarding Indonesia, logistics Jakarta, domestic shipping, international shipping, sea freight Indonesia, air freight Indonesia, customs clearance, warehouse fulfillment, B2B logistics, Indonesia forwarder"
   },
   "common": {
     "home": "Home",
@@ -40,22 +40,23 @@
     "consultation": "Consultation"
   },
   "hero": {
-    "badge": "Trusted Logistics",
-    "title": "Trusted Logistics Solutions for Your Business",
-    "titleHighlight": "Trusted Logistics",
-    "subtitle": "Fast, secure, and timely delivery across Indonesia and worldwide. Logistics partner of choice for 500+ companies.",
+    "badge": "Freight Command Center",
+    "title": "Cargo & Forwarding with Updates You Can Trust",
+    "titleHighlight": "Cargo & Forwarding",
+    "subtitle": "Not just shipping. We clean up the flow from pickup to delivery: clear PIC, clear status, clear docs.",
     "cta": {
       "primary": "Request Quote",
-      "secondary": "Contact via WhatsApp"
-    }
+      "secondary": "Chat on WhatsApp"
+    },
+    "micro": "Need a fast answer? Chat on WhatsApp now."
   },
   "proofBar": {
-    "title": "Trusted & Certified",
+    "title": "Built for ops teams that need certainty",
     "certifications": {
-      "iso9001": "ISO 9001:2015",
-      "iata": "IATA Certified",
-      "customs": "Customs AEO",
-      "insurance": "Cargo Insurance"
+      "iso9001": "One PIC per shipment",
+      "iata": "Structured status updates",
+      "customs": "Clean documentation",
+      "insurance": "Clear escalation path"
     }
   },
   "metrics": {
@@ -64,115 +65,136 @@
     "clients": "Active Clients",
     "onTime": "On-Time Delivery"
   },
+  "trustIndicators": {
+    "title": "Why Ops Teams Choose Us",
+    "items": {
+      "pic": {
+        "title": "One PIC per Shipment",
+        "description": "No need to search for who to contact"
+      },
+      "status": {
+        "title": "Structured Status Updates",
+        "description": "Not random chat, but clear checkpoints"
+      },
+      "docs": {
+        "title": "Docs Don't Lag Behind",
+        "description": "All documents ready before delivery"
+      },
+      "escalation": {
+        "title": "Clear Escalation Path",
+        "description": "When issues happen, there's a clear process"
+      }
+    }
+  },
   "services": {
-    "title": "Our Services",
-    "subtitle": "Complete shipping solutions for every business need",
+    "title": "Pick the right lane. We'll keep the execution clean.",
+    "subtitle": "Cargo and forwarding services for businesses that need control",
     "domestic": {
-      "title": "Domestic Shipping",
-      "shortDesc": "Fast and secure delivery services across Indonesia.",
-      "description": "Fast and secure delivery services across Indonesia with various package options. Coverage to remote areas with 500+ agent network.",
+      "title": "Domestic Distribution",
+      "shortDesc": "FTL/LTL for intercity distribution, repeat shipments, or warehouse transfers.",
+      "description": "FTL/LTL as needed. Scheduled pickup, controlled lead time, and structured status updates for every domestic shipment.",
       "features": [
-        "Same-day delivery for major cities",
-        "Door-to-door service",
+        "FTL & LTL as needed",
+        "Scheduled pickup",
+        "Controlled lead time",
         "Real-time tracking",
-        "Insurance up to IDR 1 Billion",
-        "24/7 fleet availability"
+        "Door-to-door service"
       ]
     },
     "international": {
-      "title": "International Shipping",
-      "shortDesc": "Export and import to various countries via air and sea.",
-      "description": "Export and import to various countries via trusted air and sea routes. Complete document processing and customs clearance.",
+      "title": "Sea & Air Freight",
+      "shortDesc": "Sea/Air with disciplined docs and timeline control.",
+      "description": "FCL/LCL for sea freight, express for air freight. Document control, vessel/flight timeline, and customs clearance.",
       "features": [
-        "Air freight express 2-5 days",
-        "Economical sea freight",
-        "Door-to-port & door-to-door",
+        "FCL/LCL sea freight",
+        "Air freight express",
         "Customs clearance",
-        "Export/import documentation"
+        "Export/import documentation",
+        "Door-to-port & door-to-door"
       ]
     },
     "warehouse": {
-      "title": "Logistics & Warehouse",
-      "shortDesc": "Modern storage and inventory management solutions.",
-      "description": "Storage and inventory management solutions for your supply chain efficiency. Modern warehouse with integrated WMS system.",
+      "title": "Warehousing",
+      "shortDesc": "Storage + outbound for controlled supply chains.",
+      "description": "Inbound, storage, picking, outbound. Auditable process, real-time inventory, and integration with your systems.",
       "features": [
-        "International standard warehouse",
-        "Warehouse Management System",
+        "Inbound & outbound processing",
         "Pick & pack service",
+        "Real-time inventory",
         "Cross-docking",
-        "Real-time inventory reporting"
+        "Auditable process"
       ]
     },
     "consultation": {
-      "title": "Logistics Consultation",
-      "shortDesc": "Free consultation to optimize your business supply chain.",
-      "description": "Free consultation to find the best logistics solutions tailored to your business needs. Expert team with 15+ years experience.",
+      "title": "Customs & Forwarding",
+      "shortDesc": "Review lanes, cost drivers, and improvement options.",
+      "description": "Document flow, clearance, end-to-end coordination. Plus consultation for lane and cost optimization.",
       "features": [
-        "Logistics needs analysis",
-        "Supply chain design",
-        "Cost optimization",
-        "Risk assessment",
-        "Implementation & monitoring"
+        "Lane & cost driver analysis",
+        "Customs clearance support",
+        "Multi-party coordination",
+        "Improvement options",
+        "Complete documentation"
       ]
     }
   },
   "industries": {
-    "title": "Industries We Serve",
-    "subtitle": "Deep expertise across various industry sectors",
+    "title": "For businesses that can't afford delays",
+    "subtitle": "Special handling? Put it in the form so we set expectations upfront.",
     "ecommerce": {
       "title": "E-Commerce & Retail",
-      "shortDesc": "Fulfillment and last-mile delivery for marketplaces and online stores.",
-      "description": "Complete fulfillment solutions for e-commerce, from storage, pick-pack, to last-mile delivery. Integration with Tokopedia, Shopee, Lazada."
+      "shortDesc": "B2B fulfillment for marketplaces and retail distribution.",
+      "description": "Storage, pick-pack, and distribution for B2B e-commerce. Documented process and controlled timeline."
     },
     "manufacturing": {
       "title": "Manufacturing",
-      "shortDesc": "Supply chain management for manufacturing industry.",
-      "description": "End-to-end supply chain management for manufacturing industry. Raw material sourcing to finished product distribution."
+      "shortDesc": "Supply chain for production that needs timeline certainty.",
+      "description": "Raw material and finished goods distribution with schedules you can count on. Suitable for JIT delivery."
     },
     "fmcg": {
       "title": "FMCG & Consumer Goods",
-      "shortDesc": "Fast distribution for consumer products with cold chain.",
-      "description": "National distribution for FMCG products with cold chain facilities for temperature-sensitive products."
+      "shortDesc": "Fast distribution with temperature control when needed.",
+      "description": "National distribution for FMCG products. Cold chain available for temperature-sensitive items."
     },
     "healthcare": {
       "title": "Pharma & Healthcare",
-      "shortDesc": "Controlled delivery for pharmaceutical and medical devices.",
-      "description": "Specialized delivery for pharmaceutical and medical devices with GDP standards and temperature control."
+      "shortDesc": "SOP-compliant handling for sensitive products.",
+      "description": "Pharma and medical device shipping with strict handling SOPs and complete documentation."
     },
     "automotive": {
       "title": "Automotive & Spare Parts",
-      "shortDesc": "Distribution of automotive parts and components.",
-      "description": "Spare parts and automotive component distribution with extensive network and integrated tracking system."
+      "shortDesc": "Component distribution with integrated tracking.",
+      "description": "Spare parts and automotive component distribution. Integrated tracking and clean delivery documentation."
     },
     "construction": {
       "title": "Construction & Materials",
-      "shortDesc": "Heavy material and construction equipment delivery.",
-      "description": "Construction material and heavy equipment delivery with specialized fleet and experienced team."
+      "shortDesc": "Heavy material delivery with specialized fleet.",
+      "description": "Construction material and heavy equipment delivery. Experienced team for heavy handling."
     }
   },
   "process": {
-    "title": "How We Work",
-    "subtitle": "Simple process for seamless shipping",
+    "title": "An ops-friendly flow",
+    "subtitle": "From brief to close, every step is clear",
     "steps": {
       "request": {
-        "title": "Request Quote",
-        "description": "Contact our team for consultation and best price quote."
+        "title": "Brief",
+        "description": "Lane, dimensions, timeline, handling. You send the data, we analyze."
       },
       "pickup": {
-        "title": "Pickup",
-        "description": "Our team picks up your goods at your location as scheduled."
+        "title": "Quote",
+        "description": "Cost options + lead time options (when available). You pick what fits."
       },
       "process": {
-        "title": "Process & Tracking",
-        "description": "Goods are processed safely and can be tracked in real-time."
+        "title": "Execution",
+        "description": "Pickup/booking, docs, monitoring. All according to agreed timeline."
       },
       "delivery": {
-        "title": "Delivery",
-        "description": "Goods are delivered on time to destination safely."
+        "title": "Updates",
+        "description": "Structured updates, not random chat. You know cargo position anytime."
       },
       "confirm": {
-        "title": "Confirmation",
-        "description": "Receipt confirmation and digital proof of delivery."
+        "title": "Close",
+        "description": "POD/confirmation, evaluation. Ready for the next shipment."
       }
     }
   },
@@ -206,86 +228,90 @@
     "subtitle": "Answers to commonly asked questions",
     "items": {
       "coverage": {
-        "question": "What is your delivery coverage area?",
-        "answer": "We serve deliveries across Indonesia (34 provinces, 500+ cities) and 150+ countries for international shipping via air and sea."
+        "question": "Forwarder vs carrier — what's the difference?",
+        "answer": "A forwarder coordinates end-to-end (booking, documentation, and clearance when needed). A carrier focuses on transport. If you need multi-party coordination, a forwarder is often the better fit."
       },
       "tracking": {
-        "question": "How can I track my shipment?",
-        "answer": "You can track shipments through our website by entering your tracking number, or via WhatsApp with format 'TRACK [tracking number]'."
+        "question": "How do I track my shipment?",
+        "answer": "Go to Track Shipment and enter your tracking number. If the format is wrong, you'll get a clear message. If you don't have one, ask your PIC."
       },
       "insurance": {
-        "question": "Are goods insured?",
-        "answer": "Yes, all shipments include basic insurance. For high-value goods, premium insurance option is available with coverage up to IDR 10 Billion."
+        "question": "Can I get a quick quote?",
+        "answer": "Yes. Use Request Quote with the minimum details (origin, destination, weight/dimensions, timeline). If key fields are missing, we'll follow up."
       },
       "pricing": {
         "question": "How is the shipping cost calculated?",
-        "answer": "Cost is calculated based on actual weight or volume (whichever is greater), shipping distance, and selected service type. Contact us for special quotes."
+        "answer": "Cost is calculated based on actual weight or volume (whichever is greater), lane, and service type. Contact us with complete data for an accurate quote."
       },
       "time": {
         "question": "What is the estimated delivery time?",
-        "answer": "Domestic: 1-7 days (depending on destination). Same-day available for major cities. International: 2-5 days (air), 14-30 days (sea)."
+        "answer": "Depends on lane and mode. Fill the form with destination and timeline needs, we'll give you sensible options for your situation."
       },
       "documents": {
         "question": "What documents are required for export/import?",
-        "answer": "For export: Invoice, packing list, delivery note. For import: Invoice, packing list, B/L or AWB, and permit documents based on goods type. Our team will assist with documentation."
+        "answer": "For export: Invoice, packing list, delivery note. For import: Invoice, packing list, B/L or AWB, and permit documents based on goods type. Our team helps with documentation."
       }
     }
   },
   "cta": {
-    "readyToShip": "Ready to Ship?",
-    "getQuoteNow": "Get a free quote today and experience quality logistics service from a trusted partner.",
-    "contactViaWhatsapp": "Contact via WhatsApp",
+    "readyToShip": "Ship it. Keep the operations clean.",
+    "getQuoteNow": "Share the shipment details. We'll reply with sensible options.",
+    "contactViaWhatsapp": "Chat on WhatsApp",
     "consultation": {
       "title": "Need Consultation?",
-      "description": "Our expert team is ready to analyze your business logistics needs at no cost."
+      "description": "Our team is ready to help analyze lanes, cost drivers, and improvement options for your shipments."
     }
   },
   "about": {
     "metadata": {
-      "title": "About Us",
-      "description": "Utama Globalindo Cargo is a trusted logistics company with 15+ years of experience serving Indonesian businesses."
+      "title": "About UGC Logistics | Cargo & Freight Forwarding",
+      "description": "How UGC Logistics operates: execution standards, communication, and B2B shipment focus."
     },
     "hero": {
       "badge": "About Us",
-      "title": "Trusted Logistics Partner Since 2008",
-      "subtitle": "We are committed to providing the best logistics solutions for your business growth with integrity and professionalism."
+      "title": "We make shipments feel controlled",
+      "subtitle": "Many vendors can move freight. Fewer keep communication, docs, and escalation disciplined. That's our edge."
     },
     "story": {
-      "title": "Our Story",
-      "content": "Utama Globalindo Cargo was founded in 2008 with the vision of becoming a trusted logistics partner for Indonesian businesses. Starting from a small office in Jakarta with a 5-person team, we have now grown into a national logistics company with 500+ employees and a network across Indonesia.",
-      "content2": "For over 15 years, we have served thousands of companies from various industries. Our commitment to service quality and customer satisfaction has made us the top choice for integrated logistics solutions."
+      "title": "How we operate",
+      "content": "We standardize what usually drains ops teams: upfront brief, status checkpoints, update format, and shipment closing.",
+      "content2": "Result: faster decisions, fewer miscomms, clearer timelines. Not promises, but a process you can count on."
     },
     "vision": {
-      "title": "Vision",
-      "content": "To become the leading logistics company in Indonesia providing integrated supply chain solutions with international standards."
+      "title": "What sets us apart",
+      "content": "Clear PIC per shipment. Structured status updates. Docs don't lag behind. Clear escalation path when issues happen. Options when timelines shift."
     },
     "mission": {
-      "title": "Mission",
+      "title": "Our Operating Standards",
       "items": [
-        "Provide high-quality logistics services at competitive prices",
-        "Develop technology for efficiency and transparency",
-        "Build long-term partnerships with customers",
-        "Contribute to Indonesia's economic growth"
+        "One PIC per shipment - no searching for who to contact",
+        "Structured status updates - not random chat",
+        "Docs ready before delivery - no lag",
+        "Clear escalation path - a definite process when issues arise"
       ]
     },
     "values": {
       "title": "Our Values",
       "integrity": {
-        "title": "Integrity",
-        "description": "Honest and transparent in every aspect of business"
+        "title": "Transparency",
+        "description": "Clear status, nothing hidden"
       },
       "excellence": {
-        "title": "Excellence",
-        "description": "High standards in service quality"
+        "title": "Execution",
+        "description": "Focus on delivery, not promises"
       },
       "innovation": {
-        "title": "Innovation",
-        "description": "Continuously evolving with latest technology"
+        "title": "Consistency",
+        "description": "Same process for every shipment"
       },
       "partnership": {
-        "title": "Partnership",
-        "description": "Building mutually beneficial relationships"
+        "title": "Communication",
+        "description": "Structured updates, not random chat"
       }
+    },
+    "compliance": {
+      "title": "Licensing & Compliance",
+      "description": "[FILL: verified list]"
     }
   },
   "certifications": {
@@ -332,54 +358,65 @@
   },
   "contact": {
     "metadata": {
-      "title": "Contact Us",
-      "description": "Contact Utama Globalindo Cargo team for consultation and logistics service quotes."
+      "title": "Contact & Request a Cargo Quote | UGC Logistics",
+      "description": "Contact UGC Logistics for domestic/international cargo, forwarding, or warehousing. Fill the form and we'll follow up."
     },
     "hero": {
       "badge": "Contact Us",
-      "title": "Let's Talk About Your Logistics Needs",
-      "subtitle": "Our team is ready to help you find the best logistics solutions. Contact us anytime."
+      "title": "Give us the brief. We'll respond precisely.",
+      "subtitle": "Share what you have. If it's incomplete, we'll follow up to fill the gaps."
     },
     "form": {
       "title": "Send Message",
       "name": "Full Name",
+      "nameHelper": "PIC we can contact",
       "email": "Email",
-      "phone": "Phone Number",
+      "emailHelper": "So we can send a written quote",
+      "phone": "WhatsApp Number",
+      "phoneHelper": "For quick clarification",
       "company": "Company Name",
-      "subject": "Subject",
+      "companyHelper": "Company / business name",
+      "subject": "Need",
       "message": "Message",
-      "submit": "Send Message",
+      "messageHelper": "Add origin, destination, weight/dimensions, timeline, special handling.",
+      "submit": "Send",
       "subjects": {
-        "quote": "Quote Request",
-        "support": "Customer Support",
-        "partnership": "Business Partnership",
-        "careers": "Careers",
-        "other": "Other"
+        "quote": "Domestic Shipping",
+        "support": "Sea Freight",
+        "partnership": "Air Freight",
+        "careers": "Warehouse",
+        "other": "Customs / Other"
       },
-      "success": "Your message has been sent. Our team will contact you soon.",
-      "error": "An error occurred. Please try again."
+      "success": "Sent.",
+      "successBody": "We'll follow up within business hours.",
+      "error": "Failed to send. Try again or chat WhatsApp.",
+      "validation": {
+        "required": "This field is required.",
+        "emailInvalid": "Invalid email.",
+        "phoneInvalid": "Invalid number."
+      }
     },
     "info": {
       "title": "Contact Information",
       "address": {
         "label": "Office Address",
-        "value": "Jl. Raya Industri No. 123, Pulogadung Industrial Estate, East Jakarta 13920"
+        "value": "[FILL: office address]"
       },
       "phone": {
         "label": "Phone",
-        "value": "+62 21 1234 5678"
+        "value": "[FILL: phone number]"
       },
       "whatsapp": {
         "label": "WhatsApp",
-        "value": "+62 812 3456 7890"
+        "value": "[FILL: WhatsApp number]"
       },
       "email": {
         "label": "Email",
-        "value": "info@ugcargo.co.id"
+        "value": "[FILL: email]"
       },
       "hours": {
         "label": "Operating Hours",
-        "value": "Monday - Friday: 08:00 - 17:00 WIB\nSaturday: 08:00 - 12:00 WIB"
+        "value": "[FILL: operating hours]"
       }
     },
     "branches": {
@@ -581,15 +618,152 @@
     }
   },
   "footer": {
-    "description": "Utama Globalindo Cargo is your trusted logistics partner for domestic and international shipping.",
+    "headline": "Freight without operational chaos.",
+    "description": "Clear brief. Clean execution. Updates you can rely on.",
     "quickLinks": "Quick Links",
     "contactUs": "Contact Us",
     "followUs": "Follow Us",
     "address": "Address",
     "phone": "Phone",
     "email": "Email",
-    "copyright": "© {year} Utama Globalindo Cargo. All rights reserved.",
+    "copyright": "© {year} UGC Logistics. All rights reserved.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service"
+  },
+  "tracking": {
+    "metadata": {
+      "title": "Track Cargo Shipment | UGC Logistics",
+      "description": "Track your cargo shipment quickly. Enter your tracking number to view shipment status."
+    },
+    "hero": {
+      "title": "Track Without Chasing Updates",
+      "subtitle": "Enter the tracking number. If the format is wrong, you'll get a clear message."
+    },
+    "search": {
+      "placeholder": "Enter tracking number...",
+      "helperText": "Example format: UGC-XXXX-XXXX",
+      "button": "Track"
+    },
+    "states": {
+      "empty": {
+        "title": "No status to show yet",
+        "body": "Enter a tracking number to view movement history."
+      },
+      "loading": {
+        "title": "Searching...",
+        "body": "Please wait a moment."
+      },
+      "notFound": {
+        "title": "Tracking number not found",
+        "body": "If it's newly issued, wait a few minutes and try again."
+      },
+      "error": {
+        "title": "System error",
+        "body": "Try again, or chat WhatsApp for help."
+      }
+    },
+    "validation": {
+      "required": "Tracking number is required.",
+      "invalidFormat": "Tracking format doesn't look right. Please check and retry."
+    },
+    "timeline": {
+      "trackingNumber": "Tracking Number",
+      "estimatedDelivery": "Estimated Delivery",
+      "origin": "Origin",
+      "destination": "Destination",
+      "carrier": "Carrier",
+      "progress": "Shipping Progress"
+    },
+    "statuses": {
+      "orderReceived": "Order Received",
+      "orderReceivedDesc": "Your order has been received and is being processed",
+      "pickedUp": "Package Picked Up",
+      "pickedUpDesc": "Package has been picked up from sender",
+      "inTransit": "In Transit",
+      "inTransitDesc": "Package is on the way to destination",
+      "atHub": "At Transit Hub",
+      "atHubDesc": "Package has arrived at transit hub for processing",
+      "outForDelivery": "Out for Delivery",
+      "outForDeliveryDesc": "Package is being delivered to the destination address",
+      "delivered": "Delivered",
+      "deliveredDesc": "Package has been delivered to the destination"
+    }
+  },
+  "quote": {
+    "metadata": {
+      "title": "Request a Cargo Quote | UGC Logistics",
+      "description": "Request a quote without the back-and-forth. We ask for the minimum, you get clear options."
+    },
+    "hero": {
+      "title": "Request a Quote Without the Back-and-Forth",
+      "subtitle": "We ask for the minimum. You get clear options."
+    },
+    "steps": {
+      "shipment": "Shipment Details",
+      "timeline": "Timeline",
+      "contact": "Contact"
+    },
+    "fields": {
+      "origin": {
+        "label": "Origin",
+        "placeholder": "Origin city/area",
+        "helper": "e.g., Jakarta, Indonesia"
+      },
+      "destination": {
+        "label": "Destination",
+        "placeholder": "Destination city/area",
+        "helper": "e.g., Singapore"
+      },
+      "mode": {
+        "label": "Mode",
+        "options": {
+          "land": "Land",
+          "sea": "Sea",
+          "air": "Air"
+        }
+      },
+      "cargoType": {
+        "label": "Cargo Type",
+        "options": {
+          "general": "General",
+          "fragile": "Fragile",
+          "liquid": "Liquid",
+          "other": "Other"
+        }
+      },
+      "weight": {
+        "label": "Weight",
+        "placeholder": "0",
+        "unit": "kg"
+      },
+      "dimensions": {
+        "label": "Dimensions",
+        "placeholder": "l x w x h (cm)"
+      },
+      "quantity": {
+        "label": "Quantity",
+        "placeholder": "Pieces/boxes/pallets"
+      },
+      "notes": {
+        "label": "Notes",
+        "placeholder": "Special handling, docs, pickup schedule"
+      }
+    },
+    "buttons": {
+      "next": "Next",
+      "back": "Back",
+      "submit": "Submit Request",
+      "submitting": "Submitting..."
+    },
+    "success": {
+      "title": "Request Submitted!",
+      "message": "Our team will review your request and contact you within business hours.",
+      "cta": "Back to Home"
+    },
+    "error": {
+      "title": "Error Occurred",
+      "message": "Please try again or contact us directly.",
+      "retry": "Try Again"
+    }
   }
 }

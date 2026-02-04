@@ -79,6 +79,7 @@ export interface Dictionary {
       primary: string;
       secondary: string;
     };
+    micro?: string;
   };
   proofBar: {
     title: string;
@@ -94,6 +95,15 @@ export interface Dictionary {
     countries: string;
     clients: string;
     onTime: string;
+  };
+  trustIndicators?: {
+    title: string;
+    items: {
+      pic: { title: string; description: string };
+      status: { title: string; description: string };
+      docs: { title: string; description: string };
+      escalation: { title: string; description: string };
+    };
   };
   services: {
     title: string;
@@ -200,6 +210,10 @@ export interface Dictionary {
       innovation: { title: string; description: string };
       partnership: { title: string; description: string };
     };
+    compliance?: {
+      title: string;
+      description: string;
+    };
   };
   certifications: {
     metadata: {
@@ -236,11 +250,16 @@ export interface Dictionary {
     form: {
       title: string;
       name: string;
+      nameHelper?: string;
       email: string;
+      emailHelper?: string;
       phone: string;
+      phoneHelper?: string;
       company: string;
+      companyHelper?: string;
       subject: string;
       message: string;
+      messageHelper?: string;
       submit: string;
       subjects: {
         quote: string;
@@ -250,7 +269,13 @@ export interface Dictionary {
         other: string;
       };
       success: string;
+      successBody?: string;
       error: string;
+      validation?: {
+        required: string;
+        emailInvalid: string;
+        phoneInvalid: string;
+      };
     };
     info: {
       title: string;
@@ -355,6 +380,7 @@ export interface Dictionary {
     };
   };
   footer: {
+    headline?: string;
     description: string;
     quickLinks: string;
     contactUs: string;
@@ -365,6 +391,100 @@ export interface Dictionary {
     copyright: string;
     privacyPolicy: string;
     termsOfService: string;
+  };
+  tracking?: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    hero: {
+      title: string;
+      subtitle: string;
+    };
+    search: {
+      placeholder: string;
+      helperText: string;
+      button: string;
+    };
+    states: {
+      empty: { title: string; body: string };
+      loading: { title: string; body: string };
+      notFound: { title: string; body: string };
+      error: { title: string; body: string };
+    };
+    validation: {
+      required: string;
+      invalidFormat: string;
+    };
+    timeline: {
+      trackingNumber: string;
+      estimatedDelivery: string;
+      origin: string;
+      destination: string;
+      carrier: string;
+      progress: string;
+    };
+    statuses: {
+      orderReceived: string;
+      orderReceivedDesc: string;
+      pickedUp: string;
+      pickedUpDesc: string;
+      inTransit: string;
+      inTransitDesc: string;
+      atHub: string;
+      atHubDesc: string;
+      outForDelivery: string;
+      outForDeliveryDesc: string;
+      delivered: string;
+      deliveredDesc: string;
+    };
+  };
+  quote?: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    hero: {
+      title: string;
+      subtitle: string;
+    };
+    steps: {
+      shipment: string;
+      timeline: string;
+      contact: string;
+    };
+    fields: {
+      origin: { label: string; placeholder: string; helper: string };
+      destination: { label: string; placeholder: string; helper: string };
+      mode: {
+        label: string;
+        options: { land: string; sea: string; air: string };
+      };
+      cargoType: {
+        label: string;
+        options: { general: string; fragile: string; liquid: string; other: string };
+      };
+      weight: { label: string; placeholder: string; unit: string };
+      dimensions: { label: string; placeholder: string };
+      quantity: { label: string; placeholder: string };
+      notes: { label: string; placeholder: string };
+    };
+    buttons: {
+      next: string;
+      back: string;
+      submit: string;
+      submitting: string;
+    };
+    success: {
+      title: string;
+      message: string;
+      cta: string;
+    };
+    error: {
+      title: string;
+      message: string;
+      retry: string;
+    };
   };
 }
 
