@@ -327,13 +327,180 @@ Enhanced visual differentiation between light and dark themes. Added blob backdr
 
 ---
 
-## Next Steps (Future Phases)
+## Phase 4: Smart Quote Wizard + Lead Capture
+**Date**: 2026-02-03
+**Commit**: (current)
 
-### Phase 4: Interactive Features
-- Quote request form with validation
-- Shipment tracking page with mock data
-- Contact form submission (server action)
-- WhatsApp integration
+### Summary
+Implemented multi-step Quote Wizard for capturing qualified B2B leads. Features include UTM tracking end-to-end, email notifications via Resend, anti-spam measures (honeypot + rate limiting), and Supabase database storage.
+
+### Database Schema (`public.leads`)
+
+```sql
+CREATE TABLE public.leads (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  company_name text NOT NULL,
+  contact_name text,
+  contact_email text NOT NULL,
+  contact_phone text,
+  service_interest text NOT NULL,
+  cargo_data jsonb DEFAULT '{}',
+  route_data jsonb DEFAULT '{}',
+  status text NOT NULL DEFAULT 'new',
+  utm jsonb DEFAULT '{}',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Indexes
+CREATE INDEX idx_leads_created_at ON public.leads (created_at DESC);
+CREATE INDEX idx_leads_status ON public.leads (status);
+CREATE INDEX idx_leads_service_interest ON public.leads (service_interest);
+CREATE INDEX idx_leads_email ON public.leads (contact_email);
+```
+
+### Quote Wizard Flow
+
+```
+Step 1: Service Selection
+├── International Shipping
+├── Domestic Shipping
+├── Project / Special Cargo
+├── Hazardous Materials (B3)
+└── Medical / Pharmaceutical
+
+Step 2: Route Information
+├── Origin (city/location)
+├── Destination (city/location)
+├── Estimated shipping date
+└── Recurring shipment option
+
+Step 3: Cargo Details
+├── Description (required)
+├── Weight & dimensions
+├── Quantity
+├── Estimated value
+├── Special requirements (chips)
+└── Service-specific fields (B3, Medical)
+
+Step 4: Contact + Estimate
+├── Company name (required)
+├── Contact person
+├── Email (required)
+├── Phone
+├── Preferred contact method
+├── Estimate display (rule-based)
+└── Submit
+```
+
+### Estimate Calculation Rules (Dummy)
+
+| Service Type | Min (IDR) | Max (IDR) |
+|--------------|-----------|-----------|
+| International | 5,000,000 | 50,000,000 |
+| Domestic | 500,000 | 10,000,000 |
+| Project/Special | 10,000,000 | 100,000,000 |
+| B3 (Hazardous) | 8,000,000 | 80,000,000 |
+| Medical | 3,000,000 | 30,000,000 |
+
+*Note: These are placeholder values. Actual quotes require review by sales team.*
+
+### UTM Tracking
+
+**Captured Parameters:**
+- `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`
+- `gclid` (Google Ads), `fbclid` (Facebook Ads)
+
+**Behavior:**
+- Captured on page load via URL parameters
+- Persisted in localStorage for 30 days
+- URL params override stored params
+- Submitted with lead data to Supabase
+
+### Anti-Spam Measures
+
+1. **Honeypot Field**: Hidden `website` field that bots fill automatically
+2. **Rate Limiting**: 5 submissions per minute per IP address
+
+### Email Notifications (Resend)
+
+1. **User Confirmation**: Sent to lead's email with request summary
+2. **Internal Notification**: Sent to sales/marketing team
+
+*Note: If Resend is not configured, lead is still saved. Emails are logged as warnings.*
+
+### Environment Variables
+
+```env
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+
+# Resend
+RESEND_API_KEY=re_your_api_key
+EMAIL_FROM_ADDRESS=noreply@ugcargo.co.id
+INTERNAL_NOTIFICATION_EMAIL=sales@ugcargo.co.id,marketing@ugcargo.co.id
+```
+
+### Files Created
+
+**Core Infrastructure:**
+- `supabase/migrations/20260203_create_leads_table.sql` - Database migration
+- `lib/supabase/server.ts` - Server-side Supabase client
+- `lib/supabase/index.ts` - Exports
+- `lib/email/index.ts` - Resend email service
+- `lib/rate-limit.ts` - Rate limiting utility
+- `lib/utm/index.ts` - UTM capture utility
+- `lib/validations/quote.ts` - Zod schemas
+
+**Components:**
+- `components/providers/utm-provider.tsx` - UTM capture provider
+- `components/quote/quote-wizard.tsx` - Main wizard component
+- `components/quote/quote-success.tsx` - Success screen
+- `components/quote/steps/step1-service.tsx` - Service selection
+- `components/quote/steps/step2-route.tsx` - Route info
+- `components/quote/steps/step3-cargo.tsx` - Cargo details
+- `components/quote/steps/step4-contact.tsx` - Contact + estimate
+
+**Pages:**
+- `app/[locale]/quote/page.tsx` - Quote page
+- `app/[locale]/quote/actions.ts` - Server action
+
+### How to Test
+
+```bash
+# 1. Set up Supabase
+# - Create project at supabase.com
+# - Run migration: supabase db push (or apply via SQL editor)
+# - Copy URL and service role key to .env.local
+
+# 2. Set up Resend (optional)
+# - Create account at resend.com
+# - Get API key
+# - Add to .env.local
+
+# 3. Test the wizard
+# Visit: http://localhost:3000/en/quote?utm_source=test&utm_campaign=demo
+
+# 4. Check database
+# - Go to Supabase Table Editor > leads
+# - Verify UTM data is captured
+```
+
+### Quality Gates Status
+- [x] Quote wizard end-to-end (submit → Supabase)
+- [x] UTM parameters captured and stored
+- [x] Service role key not exposed to client
+- [x] Honeypot anti-spam implemented
+- [x] Rate limiting implemented
+- [x] Email notifications (graceful degradation)
+- [x] `pnpm lint` passes
+- [x] `pnpm typecheck` passes
+- [x] `pnpm build` passes
+
+---
+
+## Next Steps (Future Phases)
 
 ### Phase 5: CMS Integration
 - Content management setup
