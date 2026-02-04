@@ -4,6 +4,7 @@ import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
 import { routes } from "@/lib/data/routes";
 import { Hero } from "@/components/marketing";
 import { HeroGlobeWrapper } from "@/components/hero/HeroGlobeWrapper";
+import { RouteSearch } from "@/components/routes";
 import { RoutesGrid } from "./routes-grid";
 
 interface PageProps {
@@ -75,6 +76,23 @@ export default async function RoutesPage({ params }: PageProps) {
         }}
         backgroundSlot={<HeroGlobeWrapper />}
       />
+
+      {/* Search Section */}
+      <section className="py-8 lg:py-12 border-b border-[var(--border-default)]">
+        <div className="container-custom">
+          <RouteSearch
+            routes={routesWithTranslations}
+            locale={locale}
+            placeholder={
+              locale === "id"
+                ? "Cari rute berdasarkan kota atau negara..."
+                : "Search routes by city or country..."
+            }
+            noResultsText={locale === "id" ? "Tidak ada rute ditemukan" : "No routes found"}
+            popularRoutesText={t.routes.labels.popular}
+          />
+        </div>
+      </section>
 
       {/* Routes Grid with Filters */}
       <section className="py-16 lg:py-24">

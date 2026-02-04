@@ -3,10 +3,22 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { Plane, Ship, Truck, ArrowRight, Clock, Calendar, Star, Filter, X } from "lucide-react";
+import {
+  Plane,
+  Ship,
+  Truck,
+  ArrowRight,
+  Clock,
+  Calendar,
+  Star,
+  Filter,
+  X,
+  Map,
+} from "lucide-react";
 import type { Route, TransportMode } from "@/lib/data/routes";
 import { routeRegions } from "@/lib/data/routes";
 import { useUIStore } from "@/lib/stores/ui-store";
+import { RouteMiniMap, RouteSkeleton, FilterSkeleton } from "@/components/routes";
 import { cn } from "@/lib/utils";
 
 interface RouteWithTranslation extends Route {
@@ -213,8 +225,17 @@ export function RoutesGrid({
   const [selectedMode, setSelectedMode] = useState("all");
   const [displayCount, setDisplayCount] = useState(ITEMS_PER_PAGE);
   const [showFilters, setShowFilters] = useState(false);
+  const [showMap, setShowMap] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const isLoadMoreInView = useInView(loadMoreRef, { margin: "200px" });
+  const { isDesktop } = useUIStore();
+
+  // Simulate initial load
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 400);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Handler to change region filter and reset pagination
   const handleRegionChange = (region: string) => {
@@ -272,23 +293,58 @@ export function RoutesGrid({
 
   const activeFiltersCount = (selectedRegion !== "all" ? 1 : 0) + (selectedMode !== "all" ? 1 : 0);
 
+  // Loading skeleton
+  if (isLoading) {
+    return (
+      <div>
+        <FilterSkeleton />
+        <div className="my-6">
+          <div className="h-4 w-32 bg-[var(--surface-muted)] rounded animate-pulse" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <RouteSkeleton key={i} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div>
       {/* Filter Section */}
       <div className="mb-8">
         {/* Mobile filter toggle */}
-        <button
-          onClick={() => setShowFilters(!showFilters)}
-          className="lg:hidden flex items-center gap-2 px-4 py-2 mb-4 bg-[var(--surface)] rounded-lg border border-[var(--border-default)]"
-        >
-          <Filter className="h-4 w-4" />
-          <span className="font-medium">{labels.transportMode}</span>
-          {activeFiltersCount > 0 && (
-            <span className="ml-auto px-2 py-0.5 text-xs font-bold rounded-full bg-[var(--brand-primary)] text-white">
-              {activeFiltersCount}
-            </span>
+        <div className="flex items-center gap-2 mb-4">
+          <button
+            onClick={() => setShowFilters(!showFilters)}
+            className="lg:hidden flex items-center gap-2 px-4 py-2 bg-[var(--surface)] rounded-lg border border-[var(--border-default)]"
+          >
+            <Filter className="h-4 w-4" />
+            <span className="font-medium">{labels.transportMode}</span>
+            {activeFiltersCount > 0 && (
+              <span className="ml-auto px-2 py-0.5 text-xs font-bold rounded-full bg-[var(--brand-primary)] text-white">
+                {activeFiltersCount}
+              </span>
+            )}
+          </button>
+
+          {/* Map toggle (desktop only) */}
+          {isDesktop && (
+            <button
+              onClick={() => setShowMap(!showMap)}
+              className={cn(
+                "ml-auto flex items-center gap-2 px-4 py-2 rounded-lg border transition-colors",
+                showMap
+                  ? "bg-[var(--brand-primary)]/10 border-[var(--brand-primary)]/30 text-[var(--brand-primary)]"
+                  : "bg-[var(--surface)] border-[var(--border-default)] text-[var(--text-muted)]"
+              )}
+            >
+              <Map className="h-4 w-4" />
+              <span className="text-sm font-medium">Map View</span>
+            </button>
           )}
-        </button>
+        </div>
 
         {/* Filter panels */}
         <div className={cn("space-y-4", !showFilters && "hidden lg:block")}>
@@ -348,6 +404,17 @@ export function RoutesGrid({
           )}
         </div>
       </div>
+
+      {/* Interactive Mini Map */}
+      {showMap && isDesktop && (
+        <RouteMiniMap
+          routes={routes}
+          locale={locale}
+          selectedRegion={selectedRegion}
+          selectedMode={selectedMode}
+          viewDetailsLabel={labels.viewDetails}
+        />
+      )}
 
       {/* Results count */}
       <div className="mb-6">
