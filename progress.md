@@ -1227,3 +1227,143 @@ pnpm build
 - [x] TypeScript types correct
 
 ---
+
+## Content & SEO Implementation (Execution-Focused Copywriting)
+
+**Date**: 2026-02-04
+**Commits**:
+
+- `d6fa1f2` - content(i18n): update bilingual copywriting ID/EN - execution-focused
+- `4a275a6` - types(i18n): extend Dictionary with tracking/quote/form fields
+- `30b37fb` - chore(admin): clean up TODO/placeholder comments
+
+### Summary
+
+Implemented execution-focused bilingual copywriting (ID/EN) and SEO improvements across all pages. Replaced generic "trusted/professional" messaging with process-focused copy that speaks to operations teams. Removed unverified numeric claims and replaced with `[FILL: ...]` placeholders.
+
+### Design Philosophy
+
+- **Execution over Promises**: Focus on what actually happens (PIC, status updates, docs, escalation)
+- **No Fake Numbers**: Replaced unverified metrics with process-focused messaging
+- **Ops Team Focus**: Copy speaks to people who need certainty in their logistics
+- **Clear Placeholders**: `[FILL: ...]` markers for data that needs verification
+
+### Content Updates
+
+#### Hero Section
+
+- Badge: "Freight Command Center"
+- Title: "Cargo & Forwarding yang Bisa Kamu Pegang Update-nya" / "Cargo & Forwarding with Updates You Can Trust"
+- Subtitle: Process-focused (PIC jelas, status jelas, dokumen jelas)
+
+#### ProofBar (Now Trust Indicators)
+
+- Changed from certification-focused to process-focused
+- Items: One PIC per shipment, Structured status updates, Clean documentation, Clear escalation path
+
+#### Services
+
+- Domestic → "Distribusi Domestik" with FTL/LTL focus
+- International → "Sea & Air Freight" with timeline/doc control
+- Warehouse → "Warehousing" with auditable process focus
+- Consultation → "Customs & Forwarding" with lane/cost optimization
+
+#### Industries
+
+- Title: "Cocok untuk bisnis yang nggak bisa telat" / "For businesses that can't afford delays"
+- Each industry has handling context and timeline focus
+
+#### Process Steps
+
+- Renamed: Request → Brief → Quote → Execution → Updates → Close
+- Clear what happens at each step
+
+#### FAQ
+
+- Practical Q&A format (forwarder vs carrier, quick quote, tracking)
+- Action-oriented answers
+
+#### About Page
+
+- Focus on operating standards instead of company history
+- Vision: "What sets us apart" with process differentiators
+- Mission: Operating standards list
+- Added `compliance` section with `[FILL: ...]` placeholder
+
+#### Contact Page
+
+- Form helpers added for each field
+- Validation messages added
+- Contact info replaced with `[FILL: ...]` placeholders
+
+#### Tracking Page (New Content)
+
+- Full states: empty, loading, notFound, error
+- Timeline labels and status descriptions
+- Validation messages
+
+#### Quote Page (New Content)
+
+- Step names: Shipment Details, Timeline, Contact
+- Field labels with helpers and placeholders
+- Success/error messages
+
+### Dictionary Type Updates
+
+Extended `lib/i18n/dictionaries.ts`:
+
+- `hero.micro` (optional)
+- `trustIndicators` section
+- `about.compliance` section
+- Extended `contact.form` with helpers and validation
+- `footer.headline` (optional)
+- Full `tracking` section
+- Full `quote` section
+
+### Admin Cleanup
+
+- Removed TODO comment in `app/admin/login/page.tsx`
+- Renamed placeholder comment to "controls" in `app/admin/posts/page.tsx`
+
+### Placeholders Remaining
+
+These `[FILL: ...]` markers need verified data:
+
+| Location                       | Placeholder                        |
+| ------------------------------ | ---------------------------------- |
+| `about.compliance.description` | Daftar izin/sertifikasi yang benar |
+| `contact.info.address.value`   | Alamat kantor                      |
+| `contact.info.phone.value`     | Nomor telepon                      |
+| `contact.info.whatsapp.value`  | Nomor WhatsApp                     |
+| `contact.info.email.value`     | Email                              |
+| `contact.info.hours.value`     | Jam operasional                    |
+
+### SEO Metadata Updates
+
+| Page     | ID Title                                  | EN Title                                |
+| -------- | ----------------------------------------- | --------------------------------------- |
+| Root     | Jasa Cargo & Freight Forwarding Indonesia | Cargo & Freight Forwarding in Indonesia |
+| About    | Tentang UGC Logistics                     | About UGC Logistics                     |
+| Contact  | Kontak & Minta Penawaran Cargo            | Contact & Request a Cargo Quote         |
+| Tracking | Cek Resi Cargo & Lacak Kiriman            | Track Cargo Shipment                    |
+| Quote    | Minta Penawaran Cargo                     | Request a Cargo Quote                   |
+
+### Files Modified
+
+- `messages/id.json` - Comprehensive Indonesian copywriting update
+- `messages/en.json` - Comprehensive English copywriting update
+- `lib/i18n/dictionaries.ts` - Extended Dictionary type
+- `app/admin/login/page.tsx` - Removed TODO comment
+- `app/admin/posts/page.tsx` - Renamed placeholder comment
+
+### Quality Gates Status
+
+- [x] All pages have bilingual content (ID/EN parity)
+- [x] No unverified numeric claims (replaced with process messaging or `[FILL]`)
+- [x] No TODO/TBD/lorem in user-facing content
+- [x] All pages have SEO metadata per locale
+- [x] `pnpm typecheck` passes
+- [x] `pnpm build` passes (105 static pages)
+- [x] Commits follow conventional commit format
+
+---
