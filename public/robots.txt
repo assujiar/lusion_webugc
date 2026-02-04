@@ -1,0 +1,15 @@
+# Robots.txt for UG Cargo
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://utaglobalindocargo.com/sitemap.xml
+
+# Disallow admin and API routes
+Disallow: /admin
+Disallow: /api
+Disallow: /_next
+
+# Crawl delay
+Crawl-delay: 1
