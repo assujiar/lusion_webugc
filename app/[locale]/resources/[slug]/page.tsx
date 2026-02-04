@@ -1,8 +1,95 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { notFound } from "next/navigation";
 import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
 import { articles, getArticleBySlug, articleCategories } from "@/lib/data/articles";
 import { ArticleDetail } from "./article-detail";
+
+// Generate JSON-LD structured data for article
+function generateArticleJsonLd({
+  title,
+  excerpt,
+  publishedAt,
+  modifiedAt,
+  image,
+  slug,
+  locale,
+  authorName = "UG Cargo Team",
+}: {
+  title: string;
+  excerpt: string;
+  publishedAt: string;
+  modifiedAt?: string;
+  image?: string;
+  slug: string;
+  locale: string;
+  authorName?: string;
+}) {
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://ugcargo.co.id";
+  const articleUrl = `${baseUrl}/${locale}/resources/${slug}`;
+
+  // Article schema
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description: excerpt,
+    image: image ? [image] : undefined,
+    datePublished: publishedAt,
+    dateModified: modifiedAt || publishedAt,
+    author: {
+      "@type": "Organization",
+      name: authorName,
+      url: baseUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "UG Cargo",
+      url: baseUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}/logo.png`,
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
+    inLanguage: locale === "id" ? "id-ID" : "en-US",
+  };
+
+  // Breadcrumb schema for navigation context
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: locale === "id" ? "Beranda" : "Home",
+        item: `${baseUrl}/${locale}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: locale === "id" ? "Sumber Daya" : "Resources",
+        item: `${baseUrl}/${locale}/resources`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: title,
+        item: articleUrl,
+      },
+    ],
+  };
+
+  // Return combined schema graph
+  return {
+    "@context": "https://schema.org",
+    "@graph": [articleSchema, breadcrumbSchema],
+  };
+}
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -27,15 +114,32 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const dict = await getDictionary(locale as Locale);
   const articleData = dict.resources.articles[article.dictionaryKey];
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://ugcargo.co.id";
 
   return {
-    title: articleData?.title || article.slug,
+    title: `${articleData?.title || article.slug} | UG Cargo Resources`,
     description: articleData?.excerpt || "",
+    alternates: {
+      canonical: `${baseUrl}/${locale}/resources/${slug}`,
+      languages: {
+        id: `${baseUrl}/id/resources/${slug}`,
+        en: `${baseUrl}/en/resources/${slug}`,
+      },
+    },
     openGraph: {
       title: articleData?.title,
       description: articleData?.excerpt,
       type: "article",
       publishedTime: article.publishedAt,
+      url: `${baseUrl}/${locale}/resources/${slug}`,
+      siteName: "UG Cargo",
+      locale: locale === "id" ? "id_ID" : "en_US",
+      images: article.image ? [{ url: article.image, alt: articleData?.title }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: articleData?.title,
+      description: articleData?.excerpt,
       images: article.image ? [article.image] : [],
     },
   };
@@ -74,30 +178,49 @@ export default async function ArticlePage({ params }: PageProps) {
   // Generate sample content sections based on article type
   const contentSections = generateArticleContent(article, articleData, locale);
 
+  // Generate JSON-LD structured data
+  const jsonLd = generateArticleJsonLd({
+    title: articleData?.title || article.slug,
+    excerpt: articleData?.excerpt || "",
+    publishedAt: article.publishedAt,
+    image: article.image,
+    slug: article.slug,
+    locale,
+  });
+
   return (
-    <ArticleDetail
-      article={article}
-      title={articleData?.title || article.slug}
-      excerpt={articleData?.excerpt || ""}
-      categoryLabel={t.resources.categories[categoryLabelKey]}
-      categoryIconName={categoryInfo?.iconName || "FileText"}
-      readTimeLabel={t.resources.readTime.replace("{minutes}", article.readTime.toString())}
-      publishedLabel={
-        locale === "id"
-          ? `Dipublikasikan ${formatDate(article.publishedAt, "id")}`
-          : `Published ${formatDate(article.publishedAt, "en")}`
-      }
-      locale={locale}
-      contentSections={contentSections}
-      relatedArticles={relatedArticles}
-      translations={{
-        shareArticle: locale === "id" ? "Bagikan Artikel" : "Share Article",
-        tableOfContents: locale === "id" ? "Daftar Isi" : "Table of Contents",
-        relatedArticles: locale === "id" ? "Artikel Terkait" : "Related Articles",
-        backToResources: locale === "id" ? "Kembali ke Resources" : "Back to Resources",
-        readMore: locale === "id" ? "Baca Selengkapnya" : "Read More",
-      }}
-    />
+    <>
+      {/* JSON-LD Structured Data */}
+      <Script
+        id="article-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <ArticleDetail
+        article={article}
+        title={articleData?.title || article.slug}
+        excerpt={articleData?.excerpt || ""}
+        categoryLabel={t.resources.categories[categoryLabelKey]}
+        categoryIconName={categoryInfo?.iconName || "FileText"}
+        readTimeLabel={t.resources.readTime.replace("{minutes}", article.readTime.toString())}
+        publishedLabel={
+          locale === "id"
+            ? `Dipublikasikan ${formatDate(article.publishedAt, "id")}`
+            : `Published ${formatDate(article.publishedAt, "en")}`
+        }
+        locale={locale}
+        contentSections={contentSections}
+        relatedArticles={relatedArticles}
+        translations={{
+          shareArticle: locale === "id" ? "Bagikan Artikel" : "Share Article",
+          tableOfContents: locale === "id" ? "Daftar Isi" : "Table of Contents",
+          relatedArticles: locale === "id" ? "Artikel Terkait" : "Related Articles",
+          backToResources: locale === "id" ? "Kembali ke Resources" : "Back to Resources",
+          readMore: locale === "id" ? "Baca Selengkapnya" : "Read More",
+        }}
+      />
+    </>
   );
 }
 

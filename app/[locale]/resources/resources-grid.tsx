@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Article, ArticleCategory } from "@/lib/data/articles";
-import { ArticleCard, CategoryFilter } from "@/components/resources";
+import { ArticleCard, CategoryFilter, ArticleSkeleton } from "@/components/resources";
 import { useUIStore } from "@/lib/stores/ui-store";
 
 interface ArticleWithTranslation extends Article {
@@ -21,6 +21,10 @@ interface ResourcesGridProps {
   readTimeTemplate: string;
 }
 
+// Number of articles to load initially and per batch
+const INITIAL_LOAD = 6;
+const LOAD_MORE_COUNT = 6;
+
 export function ResourcesGrid({
   locale,
   articles,
@@ -28,7 +32,22 @@ export function ResourcesGrid({
   readTimeTemplate,
 }: ResourcesGridProps) {
   const [activeCategory, setActiveCategory] = useState<ArticleCategory | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_LOAD);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
   const { prefersReducedMotion } = useUIStore();
+
+  // Simulate initial load delay for skeleton effect
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 300);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Reset visible count when category changes
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setVisibleCount(INITIAL_LOAD));
+    return () => cancelAnimationFrame(frame);
+  }, [activeCategory]);
 
   // Filter articles based on selected category
   const filteredArticles = useMemo(() => {
@@ -39,6 +58,37 @@ export function ResourcesGrid({
   // Separate featured and regular articles
   const featuredArticles = filteredArticles.filter((a) => a.featured);
   const regularArticles = filteredArticles.filter((a) => !a.featured);
+
+  // Get visible articles for lazy loading
+  const visibleRegularArticles = useMemo(() => {
+    return regularArticles.slice(0, visibleCount);
+  }, [regularArticles, visibleCount]);
+
+  const hasMoreArticles = visibleCount < regularArticles.length;
+
+  // Intersection observer for infinite scroll
+  const loadMore = useCallback(() => {
+    if (hasMoreArticles) {
+      setVisibleCount((prev) => Math.min(prev + LOAD_MORE_COUNT, regularArticles.length));
+    }
+  }, [hasMoreArticles, regularArticles.length]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          loadMore();
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    if (loadMoreRef.current) {
+      observer.observe(loadMoreRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [loadMore]);
 
   // Format read time
   const formatReadTime = (minutes: number) => {
@@ -56,6 +106,44 @@ export function ResourcesGrid({
     };
     return categoryLabels[categoryKeyMap[category]] || category;
   };
+
+  // Loading skeletons
+  if (isLoading) {
+    return (
+      <div className="space-y-10">
+        {/* Category Filter skeleton */}
+        <div className="flex justify-center">
+          <div className="flex gap-2">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-10 w-24 rounded-full bg-[var(--surface-muted)] animate-pulse"
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Featured skeletons */}
+        <div className="space-y-6">
+          <div className="h-8 w-32 bg-[var(--surface-muted)] rounded animate-pulse" />
+          <div className="grid gap-6 md:grid-cols-2">
+            <ArticleSkeleton featured />
+            <ArticleSkeleton featured />
+          </div>
+        </div>
+
+        {/* Grid skeletons */}
+        <div className="space-y-6">
+          <div className="h-8 w-40 bg-[var(--surface-muted)] rounded animate-pulse" />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <ArticleSkeleton key={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-10">
@@ -110,12 +198,12 @@ export function ResourcesGrid({
             transition={{ duration: 0.3 }}
             className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {(activeCategory ? filteredArticles : regularArticles).map((article, index) => (
+            {(activeCategory ? filteredArticles : visibleRegularArticles).map((article, index) => (
               <motion.div
                 key={article.slug}
                 initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
                 layout
               >
                 <ArticleCard
@@ -130,6 +218,17 @@ export function ResourcesGrid({
             ))}
           </motion.div>
         </AnimatePresence>
+
+        {/* Load more trigger for infinite scroll */}
+        {hasMoreArticles && !activeCategory && (
+          <div ref={loadMoreRef} className="py-8 flex justify-center">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 w-full">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <ArticleSkeleton key={`loading-${i}`} />
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Empty State */}
         {filteredArticles.length === 0 && (
