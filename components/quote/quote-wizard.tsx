@@ -4,7 +4,8 @@ import { useState, useTransition } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Check, ChevronRight, ChevronLeft, Loader2, Package, MapPin, Box, User } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronRight, ChevronLeft, Loader2, Package, MapPin, Box, User } from "lucide-react";
 import { getUTMForSubmission } from "@/lib/utm";
 import { submitQuote } from "@/app/[locale]/quote/actions";
 import { Step1Service } from "./steps/step1-service";
@@ -12,6 +13,9 @@ import { Step2Route } from "./steps/step2-route";
 import { Step3Cargo } from "./steps/step3-cargo";
 import { Step4Contact } from "./steps/step4-contact";
 import { QuoteSuccess } from "./quote-success";
+import { AnimatedProgressBar, QuoteSuccessEnhanced } from "./gamified";
+import { useGamificationEnabled } from "@/lib/stores/quote-gamification-store";
+import { useUIStore } from "@/lib/stores/ui-store";
 import {
   step1Schema,
   step2Schema,
@@ -92,6 +96,10 @@ export function QuoteWizard({ locale, dictionary }: QuoteWizardProps) {
 
   const t = dictionary.quote;
   const stepLabels = [t.steps.service, t.steps.route, t.steps.cargo, t.steps.contact];
+
+  // Gamification settings
+  const gamification = useGamificationEnabled();
+  const { prefersReducedMotion } = useUIStore();
 
   const methods = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -233,80 +241,132 @@ export function QuoteWizard({ locale, dictionary }: QuoteWizardProps) {
   });
 
   if (isSuccess) {
+    // Use enhanced success screen if gamification is enabled
+    if (gamification.gamification) {
+      return <QuoteSuccessEnhanced locale={locale} dictionary={dictionary} />;
+    }
     return <QuoteSuccess locale={locale} dictionary={dictionary} />;
   }
 
+  // Step transition animation variants
+  const stepVariants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? 20 : -20,
+      opacity: 0,
+    }),
+    center: {
+      x: 0,
+      opacity: 1,
+    },
+    exit: (direction: number) => ({
+      x: direction < 0 ? 20 : -20,
+      opacity: 0,
+    }),
+  };
+
   return (
     <div className="w-full">
-      {/* Progress Stepper */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between">
-          {stepLabels.map((label, index) => {
-            const stepNumber = index + 1;
-            const isActive = stepNumber === currentStep;
-            const isCompleted = stepNumber < currentStep;
-            const Icon = stepIcons[index];
+      {/* Animated Progress Bar (gamified) or default stepper */}
+      {gamification.gamification ? (
+        <AnimatedProgressBar
+          currentStep={currentStep}
+          totalSteps={TOTAL_STEPS}
+          labels={stepLabels}
+          locale={locale}
+        />
+      ) : (
+        <div className="mb-8">
+          <div className="flex items-center justify-between">
+            {stepLabels.map((label, index) => {
+              const stepNumber = index + 1;
+              const isActive = stepNumber === currentStep;
+              const isCompleted = stepNumber < currentStep;
+              const Icon = stepIcons[index];
 
-            return (
-              <div key={index} className="flex flex-1 items-center">
-                {/* Step Circle */}
-                <div className="flex flex-col items-center">
-                  <div
-                    className={`
-                      relative flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300
-                      ${
-                        isCompleted
-                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
-                          : isActive
-                          ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]"
-                          : "border-[var(--border-default)] bg-[var(--bg)] text-[var(--text-muted)]"
-                      }
-                    `}
-                  >
-                    {isCompleted ? (
-                      <Check className="h-5 w-5" />
-                    ) : (
-                      <Icon className="h-5 w-5" />
-                    )}
+              return (
+                <div key={index} className="flex flex-1 items-center">
+                  <div className="flex flex-col items-center">
+                    <div
+                      className={`
+                        relative flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300
+                        ${
+                          isCompleted
+                            ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
+                            : isActive
+                              ? "border-[var(--brand-primary)] bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]"
+                              : "border-[var(--border-default)] bg-[var(--bg)] text-[var(--text-muted)]"
+                        }
+                      `}
+                    >
+                      {isCompleted ? (
+                        <svg
+                          className="h-5 w-5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      ) : (
+                        <Icon className="h-5 w-5" />
+                      )}
+                    </div>
+                    <span
+                      className={`
+                        mt-2 text-xs font-medium
+                        ${isActive ? "text-[var(--brand-primary)]" : "text-[var(--text-muted)]"}
+                      `}
+                    >
+                      <span className="hidden sm:inline">{label}</span>
+                      <span className="sm:hidden">{stepNumber}</span>
+                    </span>
                   </div>
-                  <span
-                    className={`
-                      mt-2 text-xs font-medium
-                      ${isActive ? "text-[var(--brand-primary)]" : "text-[var(--text-muted)]"}
-                    `}
-                  >
-                    <span className="hidden sm:inline">{label}</span>
-                    <span className="sm:hidden">{stepNumber}</span>
-                  </span>
-                </div>
 
-                {/* Connector Line */}
-                {index < stepLabels.length - 1 && (
-                  <div
-                    className={`
-                      mx-2 h-0.5 flex-1 transition-all duration-300
-                      ${isCompleted ? "bg-[var(--brand-primary)]" : "bg-[var(--border-default)]"}
-                    `}
-                  />
-                )}
-              </div>
-            );
-          })}
+                  {index < stepLabels.length - 1 && (
+                    <div
+                      className={`
+                        mx-2 h-0.5 flex-1 transition-all duration-300
+                        ${isCompleted ? "bg-[var(--brand-primary)]" : "bg-[var(--border-default)]"}
+                      `}
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Form Container */}
       <FormProvider {...methods}>
         <form onSubmit={onSubmit}>
           <div className="surface-card p-6 sm:p-8">
-            {/* Step Content */}
-            <div className="min-h-[300px]">
-              {currentStep === 1 && <Step1Service locale={locale} />}
-              {currentStep === 2 && <Step2Route locale={locale} />}
-              {currentStep === 3 && <Step3Cargo locale={locale} serviceType={serviceType} />}
-              {currentStep === 4 && (
-                <Step4Contact locale={locale} serviceType={serviceType} />
-              )}
+            {/* Step Content with Animation */}
+            <div className="min-h-[300px] overflow-hidden">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={currentStep}
+                  variants={!prefersReducedMotion ? stepVariants : undefined}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  custom={1}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.2,
+                    ease: "easeInOut",
+                  }}
+                >
+                  {currentStep === 1 && <Step1Service locale={locale} />}
+                  {currentStep === 2 && <Step2Route locale={locale} />}
+                  {currentStep === 3 && <Step3Cargo locale={locale} serviceType={serviceType} />}
+                  {currentStep === 4 && <Step4Contact locale={locale} serviceType={serviceType} />}
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             {/* Error Message */}
@@ -319,7 +379,7 @@ export function QuoteWizard({ locale, dictionary }: QuoteWizardProps) {
 
             {/* Navigation Buttons */}
             <div className="mt-8 flex items-center justify-between border-t border-[var(--border-default)] pt-6">
-              <button
+              <motion.button
                 type="button"
                 onClick={handleBack}
                 disabled={currentStep === 1}
@@ -327,25 +387,31 @@ export function QuoteWizard({ locale, dictionary }: QuoteWizardProps) {
                   btn btn-secondary btn-md
                   ${currentStep === 1 ? "invisible" : ""}
                 `}
+                whileHover={!prefersReducedMotion ? { scale: 1.02 } : undefined}
+                whileTap={!prefersReducedMotion ? { scale: 0.98 } : undefined}
               >
                 <ChevronLeft className="h-4 w-4" />
                 {t.buttons.back}
-              </button>
+              </motion.button>
 
               {currentStep < TOTAL_STEPS ? (
-                <button
+                <motion.button
                   type="button"
                   onClick={handleNext}
                   className="btn btn-primary btn-md"
+                  whileHover={!prefersReducedMotion ? { scale: 1.02 } : undefined}
+                  whileTap={!prefersReducedMotion ? { scale: 0.98 } : undefined}
                 >
                   {t.buttons.next}
                   <ChevronRight className="h-4 w-4" />
-                </button>
+                </motion.button>
               ) : (
-                <button
+                <motion.button
                   type="submit"
                   disabled={isPending}
                   className="btn btn-primary btn-md"
+                  whileHover={!prefersReducedMotion && !isPending ? { scale: 1.02 } : undefined}
+                  whileTap={!prefersReducedMotion && !isPending ? { scale: 0.98 } : undefined}
                 >
                   {isPending ? (
                     <>
@@ -355,7 +421,7 @@ export function QuoteWizard({ locale, dictionary }: QuoteWizardProps) {
                   ) : (
                     t.buttons.submit
                   )}
-                </button>
+                </motion.button>
               )}
             </div>
           </div>
