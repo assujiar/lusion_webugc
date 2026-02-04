@@ -1746,3 +1746,279 @@ html.lenis body {
 .bobbing:nth-child(5) {
   animation-delay: -2s;
 }
+
+/* ==========================================================================
+   SCROLLYTELLING UTILITIES - Phase 3 Enhancement
+   ========================================================================== */
+
+/* Heat haze effect for industrial atmosphere */
+.heat-haze {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heat-haze::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 70, 0, 0.01) 3px,
+    transparent 4px
+  );
+  animation: heatWave 3s ease-in-out infinite;
+  filter: blur(0.5px);
+}
+
+@keyframes heatWave {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2px) scaleY(1.01);
+  }
+}
+
+/* Backface hidden utility */
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area padding for mobile */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Journey timeline specific */
+.journey-timeline {
+  position: relative;
+}
+
+.journey-step {
+  position: relative;
+}
+
+.journey-step::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border-default);
+  transform: translateX(-50%);
+}
+
+/* Flip card 3D */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.25, 0.4, 0.25, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Carousel snap */
+.carousel-snap {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-snap > * {
+  scroll-snap-align: center;
+}
+
+/* Kinetic text utilities */
+.kinetic-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.kinetic-char {
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+/* Progress line animation */
+.progress-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: var(--gradient-primary);
+  transition: width 0.3s ease-out;
+}
+
+/* Sticky CTA styles */
+.sticky-cta {
+  position: fixed;
+  z-index: 40;
+  transition:
+    transform 0.3s cubic-bezier(0.25, 0.4, 0.25, 1),
+    opacity 0.3s ease-out;
+}
+
+.sticky-cta--hidden {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Gamified metrics pulse */
+.metric-pulse {
+  animation: metricPulse 2s ease-in-out;
+}
+
+@keyframes metricPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* 3D tilt card base */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+}
+
+.tilt-card-content {
+  transform: translateZ(20px);
+}
+
+/* Exploration mode enhanced */
+.exploration-active {
+  overflow: hidden;
+}
+
+.exploration-item {
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.exploration-item--active {
+  z-index: 50;
+}
+
+/* Dust particle container */
+.dust-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dust-particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--brand-primary);
+  opacity: 0.3;
+  border-radius: 50%;
+}
+
+/* Globe visualization base */
+.globe-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.globe-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--brand-primary);
+  opacity: 0.2;
+}
+
+/* Mini chart bars */
+.mini-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 100%;
+}
+
+.mini-chart-bar {
+  width: 4px;
+  background: var(--gradient-primary);
+  border-radius: 2px 2px 0 0;
+  transition: height 0.3s ease-out;
+}
+
+/* Carousel navigation */
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+}
+
+.carousel-nav--prev {
+  left: 1rem;
+}
+
+.carousel-nav--next {
+  right: 1rem;
+}
+
+/* Reduced motion overrides for scrollytelling */
+@media (prefers-reduced-motion: reduce) {
+  .heat-haze::before,
+  .dust-particle,
+  .metric-pulse,
+  .kinetic-char,
+  .flip-card-inner {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .tilt-card {
+    transform: none !important;
+  }
+}

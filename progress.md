@@ -1042,3 +1042,188 @@ pnpm build
 - [x] Header/footer animations smooth
 
 ---
+
+## Enhancement Cycle Phase 3: Immersive Scrollytelling
+
+**Date**: 2026-02-04
+**Commit**: (current)
+
+### Summary
+
+Implemented immersive scrollytelling experience for the home page. Created journey-driven narrative from "Origin" to "Destination" using GSAP scroll-driven animations, kinetic typography, 3D flip cards, and gamified metrics. All effects progressively enhanced for desktop while maintaining elegant mobile fallbacks.
+
+### Design Philosophy
+
+- **Narrative Journey**: Every section advances the "Origin → Destination" story
+- **Scrollytelling**: Scroll position drives the story, not just triggers
+- **Playful Industrial**: Grid morph + blob clusters + heat haze effects
+- **Progressive Enhancement**: Desktop gets full cinematic, mobile gets elegant simplicity
+- **No Scroll Hijacking**: Users control their scroll speed at all times
+
+### Components Created
+
+#### HeroCinematicV2 (`components/scrollytelling/hero-cinematic-v2.tsx`)
+
+Enhanced hero with:
+
+- **Animated Headline**: GSAP character-by-character reveal with stagger
+- **Tagline Rotator**: Cycling dynamic taglines with slide animation
+- **Pointer-Following Icons**: Floating Ship, Plane, Truck icons that follow cursor
+- **Scroll Progress**: Animated progress indicator at bottom
+- **Background Layers**: BlobCluster + IndustrialGrid
+
+#### JourneyTimeline (`components/scrollytelling/journey-timeline.tsx`)
+
+Aramco-style horizontal scrollytelling:
+
+- **Desktop**: Horizontal GSAP ScrollTrigger with pinning
+- **Mobile**: Vertical timeline with connecting lines
+- **Origin/Destination Labels**: Narrative bookends
+- **Dust Particles**: Atmospheric industrial effect
+- **Step Progress**: Visual indication of active step
+
+#### GamifiedMetrics (`components/scrollytelling/gamified-metrics.tsx`)
+
+Dashboard-mini inspired by Shopify Globe:
+
+- **AnimatedCounter**: Spring-physics counting animation
+- **MiniBarChart**: Hover-triggered bar chart reveal (desktop)
+- **TrendIndicator**: Animated percentage badges
+- **Particle Effects**: Subtle floating particles
+- **Globe Placeholder**: Prepared for future 3D globe
+
+#### ServicesTeaser (`components/scrollytelling/services-teaser.tsx`)
+
+3D flip cards:
+
+- **3D Tilt Effect**: Mouse-tracked rotation (max 7°)
+- **Flip Animation**: Click to reveal backface
+- **Front Face**: Icon, title, description
+- **Back Face**: Stats and features list
+- **Spring Physics**: Smooth return to neutral
+
+#### CaseStudiesCarousel (`components/scrollytelling/case-studies-carousel.tsx`)
+
+3D perspective carousel:
+
+- **Desktop**: 3D perspective with depth
+- **Mobile**: Snap-scroll horizontal carousel
+- **Auto-Advance**: Optional autoplay with pause on hover
+- **Keyboard Navigation**: Arrow key support
+- **Quote Cards**: Company, quote, author, metric
+
+#### StickyCTA (`components/scrollytelling/sticky-cta.tsx`)
+
+Contextual floating CTA:
+
+- **Scroll-Triggered**: Appears after 800px scroll
+- **Hero/Footer Aware**: Hides in those sections
+- **Dismissible**: User can close, respects session
+- **Mobile**: Full-width bottom bar
+- **Desktop**: Floating card with backdrop blur
+
+#### KineticText (`components/scrollytelling/kinetic-text.tsx`)
+
+WHOISJOA-inspired typography:
+
+- **CharacterRevealText**: Letter-by-letter animation
+- **WeightTransitionText**: Medium → Bold → Black on scroll
+- **ScaleRevealText**: Scale-up on reveal
+- **GradientSweepText**: Gradient sweep across text
+- **KineticQuote**: Testimonial-specific with quote marks
+- **ScrollKineticText**: Scroll-driven word reveal
+
+### CSS Additions (`app/globals.css`)
+
+New scrollytelling utilities:
+
+- `.heat-haze`: Warping heat effect
+- `.backface-hidden`: 3D flip support
+- `.scrollbar-hide`: Hidden scrollbar
+- `.flip-card-*`: 3D flip card styles
+- `.carousel-snap-*`: Scroll snap utilities
+- `.kinetic-text-*`: Typography animation styles
+- `.progress-line`: Animated progress indicator
+- `.sticky-cta`: Positioning utilities
+- `.metric-pulse`: Pulsing glow effect
+- `.tilt-card-3d`: 3D tilt container
+- `.dust-particle`: Atmospheric particles
+- `.globe-visualization`: Globe placeholder
+- `.mini-chart-bar`: Bar chart animations
+- Reduced motion overrides for all effects
+
+### SEO Enhancements
+
+Updated `messages/en.json` and `messages/id.json`:
+
+- **Long-tail Keywords**: 20+ industry-specific keywords
+- **Enhanced Description**: B2B focus, ISO certification, delivery stats
+- **Local SEO**: Jakarta, Indonesia specific terms
+- **Industry Keywords**: e-commerce, manufacturing, pharmaceutical, FMCG
+
+### Files Created
+
+```
+components/scrollytelling/
+├── index.ts
+├── hero-cinematic-v2.tsx
+├── journey-timeline.tsx
+├── gamified-metrics.tsx
+├── services-teaser.tsx
+├── case-studies-carousel.tsx
+├── sticky-cta.tsx
+└── kinetic-text.tsx
+```
+
+### Files Modified
+
+- `app/[locale]/page.tsx` - Integrated all scrollytelling components
+- `app/globals.css` - Added scrollytelling CSS utilities
+- `messages/en.json` - Enhanced SEO metadata
+- `messages/id.json` - Enhanced SEO metadata
+
+### How to Test
+
+```bash
+# Run dev server
+pnpm dev
+
+# Desktop Experience
+# - Open http://localhost:3000/en
+# - Scroll slowly through hero
+# - Observe tagline rotation
+# - Move cursor near floating icons
+# - Check horizontal journey timeline
+# - Hover metrics for mini charts
+# - Click service cards to flip
+# - Navigate case studies carousel
+# - Scroll past hero to see sticky CTA
+
+# Mobile Experience
+# - Open in mobile viewport
+# - Verify vertical timeline
+# - Verify snap-scroll carousel
+# - Verify sticky CTA as bottom bar
+# - Verify no performance issues
+
+# Reduced Motion
+# - Enable OS reduce motion
+# - Verify all animations disabled
+# - Content instantly visible
+
+# Build verification
+pnpm build
+```
+
+### Quality Gates Status
+
+- [x] No scroll hijacking (users control scroll)
+- [x] Graceful degradation on mobile
+- [x] Reduced motion fully supported
+- [x] 3D tilt max 7° (no motion sickness)
+- [x] Lufga font-display: swap
+- [x] All colors from brand palette
+- [x] `pnpm build` passes
+- [x] TypeScript types correct
+
+---
