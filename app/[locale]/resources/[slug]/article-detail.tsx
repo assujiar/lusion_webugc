@@ -73,7 +73,7 @@ function ReadingProgress() {
   );
 }
 
-// Kinetic typography headline
+// Kinetic typography headline - words stay together
 function KineticHeadline({ text, className }: { text: string; className?: string }) {
   const { prefersReducedMotion } = useUIStore();
   const ref = useRef<HTMLHeadingElement>(null);
@@ -86,7 +86,7 @@ function KineticHeadline({ text, className }: { text: string; className?: string
       {words.map((word, i) => (
         <motion.span
           key={i}
-          className="inline-block mr-[0.25em]"
+          className="inline-block whitespace-nowrap mr-[0.25em]"
           initial={prefersReducedMotion ? {} : { opacity: 0, y: 50, rotateX: -90 }}
           animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
           transition={{

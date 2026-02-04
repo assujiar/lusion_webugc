@@ -44,7 +44,7 @@ export default async function CertificationsPage({ params }: PageProps) {
         subtitle={t.certifications.hero.subtitle}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.hero.cta.secondary,
@@ -64,9 +64,7 @@ export default async function CertificationsPage({ params }: PageProps) {
                   <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">
                     <Icon className="h-7 w-7" />
                   </div>
-                  <h3 className="mb-1 font-display text-xl font-bold">
-                    {certData.name}
-                  </h3>
+                  <h3 className="mb-1 font-display text-xl font-bold">{certData.name}</h3>
                   <p className="mb-3 text-sm text-[var(--brand-primary)] font-medium">
                     {certData.issuer}
                   </p>
@@ -100,7 +98,7 @@ export default async function CertificationsPage({ params }: PageProps) {
         description={t.cta.getQuoteNow}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.cta.contactViaWhatsapp,
