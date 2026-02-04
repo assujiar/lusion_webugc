@@ -298,6 +298,62 @@ export interface Dictionary {
       };
     };
   };
+  routes: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+    };
+    filters: {
+      all: string;
+      domestic: string;
+      asia: string;
+      europe: string;
+      americas: string;
+      middleEast: string;
+      transportMode: string;
+      air: string;
+      sea: string;
+      land: string;
+    };
+    labels: {
+      transitTime: string;
+      frequency: string;
+      express: string;
+      standard: string;
+      economy: string;
+      featured: string;
+      popular: string;
+      viewDetails: string;
+      requestQuote: string;
+      from: string;
+      to: string;
+      via: string;
+    };
+    detail: {
+      overview: string;
+      transitTimes: string;
+      transportModes: string;
+      serviceLevels: string;
+      portInfo: string;
+      originPort: string;
+      destinationPort: string;
+      originAirport: string;
+      destinationAirport: string;
+      relatedRoutes: string;
+      backToRoutes: string;
+    };
+    items: {
+      [key: string]: {
+        title: string;
+        description: string;
+      };
+    };
+  };
   footer: {
     description: string;
     quickLinks: string;
