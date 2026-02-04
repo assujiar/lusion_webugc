@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useCallback } from "react";
-import { gsap } from "gsap";
+import { useEffect, useRef, useCallback, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useUIPlayfulStore } from "@/lib/stores/ui-playful-store";
 import { useUIStore } from "@/lib/stores/ui-store";
-import { cn } from "@/lib/utils";
 
 interface PreloaderProps {
   onComplete?: () => void;
@@ -13,24 +12,16 @@ interface PreloaderProps {
 /**
  * Preloader Component
  *
- * Cinematic preloader with GSAP animation inspired by Cartier/Aramco.
- * Logo transforms into logistics lines that spread across the screen.
+ * Clean, professional preloader with simple logo animation.
  * Only shows once per session (controlled by Zustand store).
  */
 export function Preloader({ onComplete }: PreloaderProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<SVGSVGElement>(null);
-  const linesRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [isExiting, setIsExiting] = useState(false);
+  const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  const {
-    showPreloader,
-    preloaderProgress,
-    hasSeenPreloader,
-    setPreloaderProgress,
-    completePreloader,
-  } = useUIPlayfulStore();
+  const { showPreloader, hasSeenPreloader, setPreloaderProgress, completePreloader } =
+    useUIPlayfulStore();
 
   const { prefersReducedMotion } = useUIStore();
 
@@ -46,100 +37,33 @@ export function Preloader({ onComplete }: PreloaderProps) {
       return;
     }
 
-    if (!containerRef.current || !logoRef.current || !linesRef.current) return;
+    // Simulate loading progress
+    let currentProgress = 0;
+    progressIntervalRef.current = setInterval(() => {
+      currentProgress += Math.random() * 15 + 5;
+      if (currentProgress >= 100) {
+        currentProgress = 100;
+        if (progressIntervalRef.current) {
+          clearInterval(progressIntervalRef.current);
+        }
+        setProgress(100);
+        setPreloaderProgress(100);
 
-    const container = containerRef.current;
-    const logo = logoRef.current;
-    const linesContainer = linesRef.current;
-
-    // Create logistics lines
-    const lineCount = 8;
-    const lines: HTMLDivElement[] = [];
-
-    for (let i = 0; i < lineCount; i++) {
-      const line = document.createElement("div");
-      line.className = "preloader-line";
-      line.style.cssText = `
-        top: ${20 + Math.random() * 60}%;
-        left: 50%;
-        width: 0;
-        transform: translateX(-50%) rotate(${-30 + Math.random() * 60}deg);
-      `;
-      linesContainer.appendChild(line);
-      lines.push(line);
-    }
-
-    // Create GSAP timeline
-    const tl = gsap.timeline({
-      onUpdate: () => {
-        const progress = Math.round(tl.progress() * 100);
-        setPreloaderProgress(progress);
-      },
-      onComplete: handleComplete,
-    });
-
-    timelineRef.current = tl;
-
-    // Animation sequence
-    tl
-      // 1. Fade in logo
-      .fromTo(
-        logo,
-        { opacity: 0, scale: 0.8 },
-        { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }
-      )
-      // 2. Logo pulse
-      .to(logo, {
-        scale: 1.05,
-        duration: 0.3,
-        ease: "power2.inOut",
-        yoyo: true,
-        repeat: 1,
-      })
-      // 3. Transform logo to lines - logo fades
-      .to(logo, {
-        opacity: 0,
-        scale: 0.9,
-        duration: 0.4,
-        ease: "power3.in",
-      })
-      // 4. Lines expand from center
-      .to(
-        lines,
-        {
-          width: () => `${150 + Math.random() * 200}px`,
-          duration: 0.6,
-          stagger: {
-            each: 0.05,
-            from: "random",
-          },
-          ease: "power3.out",
-        },
-        "-=0.2"
-      )
-      // 5. Lines spread to edges
-      .to(lines, {
-        left: (i) => (i % 2 === 0 ? "-20%" : "120%"),
-        width: "300px",
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.03,
-        ease: "power3.in",
-      })
-      // 6. Container exits
-      .to(
-        container,
-        {
-          opacity: 0,
-          duration: 0.4,
-          ease: "power2.out",
-        },
-        "-=0.2"
-      );
+        // Start exit animation after progress completes
+        setTimeout(() => {
+          setIsExiting(true);
+          setTimeout(handleComplete, 400);
+        }, 300);
+      } else {
+        setProgress(Math.round(currentProgress));
+        setPreloaderProgress(Math.round(currentProgress));
+      }
+    }, 100);
 
     return () => {
-      tl.kill();
-      lines.forEach((line) => line.remove());
+      if (progressIntervalRef.current) {
+        clearInterval(progressIntervalRef.current);
+      }
     };
   }, [hasSeenPreloader, prefersReducedMotion, setPreloaderProgress, handleComplete]);
 
@@ -154,84 +78,117 @@ export function Preloader({ onComplete }: PreloaderProps) {
   }
 
   return (
-    <div
-      ref={containerRef}
-      className={cn("preloader", !showPreloader && "preloader--exiting")}
-      aria-hidden="true"
-      role="presentation"
-    >
-      <div className="preloader-logo">
-        {/* UGC Logo SVG */}
-        <svg
-          ref={logoRef}
-          viewBox="0 0 120 60"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-32 h-auto"
+    <AnimatePresence>
+      {!isExiting && (
+        <motion.div
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[var(--bg)]"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          aria-hidden="true"
+          role="presentation"
         >
-          {/* Package/Box Icon */}
-          <g className="logo-icon">
-            <path
-              d="M20 20L30 15L40 20L40 35L30 40L20 35Z"
-              stroke="currentColor"
-              strokeWidth="2"
-              fill="none"
-              className="text-[var(--brand-primary)]"
-            />
-            <path
-              d="M30 15L30 30L40 35"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="text-[var(--brand-primary)]"
-            />
-            <path
-              d="M20 20L30 25L40 20"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="text-[var(--brand-primary)]"
-            />
-            <path
-              d="M30 25L30 40"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="text-[var(--brand-primary)]"
-            />
-          </g>
-
-          {/* UGC Text */}
-          <g className="logo-text">
-            <text
-              x="50"
-              y="32"
-              className="font-display font-bold text-[18px]"
-              fill="url(#preloader-gradient)"
+          <div className="flex flex-col items-center">
+            {/* Logo */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              UGC
-            </text>
-          </g>
+              <svg
+                viewBox="0 0 120 60"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-28 h-auto sm:w-32"
+              >
+                {/* Package/Box Icon */}
+                <g>
+                  <motion.path
+                    d="M20 20L30 15L40 20L40 35L30 40L20 35Z"
+                    stroke="var(--brand-primary)"
+                    strokeWidth="2"
+                    fill="none"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                  />
+                  <motion.path
+                    d="M30 15L30 30L40 35"
+                    stroke="var(--brand-primary)"
+                    strokeWidth="2"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.6, delay: 0.2, ease: "easeInOut" }}
+                  />
+                  <motion.path
+                    d="M20 20L30 25L40 20"
+                    stroke="var(--brand-primary)"
+                    strokeWidth="2"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.4, delay: 0.3, ease: "easeInOut" }}
+                  />
+                  <motion.path
+                    d="M30 25L30 40"
+                    stroke="var(--brand-primary)"
+                    strokeWidth="2"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.3, delay: 0.4, ease: "easeInOut" }}
+                  />
+                </g>
 
-          {/* Gradient definition */}
-          <defs>
-            <linearGradient id="preloader-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="var(--brand-red-orange)" />
-              <stop offset="100%" stopColor="var(--brand-vivid-tangerine)" />
-            </linearGradient>
-          </defs>
-        </svg>
+                {/* UGC Text */}
+                <motion.text
+                  x="50"
+                  y="32"
+                  className="font-display font-bold text-[18px]"
+                  fill="url(#preloader-gradient)"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.5 }}
+                >
+                  UGC
+                </motion.text>
 
-        {/* Lines container for transformation effect */}
-        <div ref={linesRef} className="preloader-lines" />
+                {/* Gradient definition */}
+                <defs>
+                  <linearGradient id="preloader-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="var(--brand-primary)" />
+                    <stop offset="100%" stopColor="var(--brand-accent)" />
+                  </linearGradient>
+                </defs>
+              </svg>
+            </motion.div>
 
-        {/* Progress bar */}
-        <div className="preloader-progress">
-          <div
-            ref={progressRef}
-            className="preloader-progress-bar"
-            style={{ width: `${preloaderProgress}%` }}
-          />
-        </div>
-      </div>
-    </div>
+            {/* Progress bar */}
+            <motion.div
+              className="mt-8 w-24 sm:w-32 h-1 bg-[var(--border-default)] rounded-full overflow-hidden"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.3 }}
+            >
+              <motion.div
+                className="h-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] rounded-full"
+                initial={{ width: 0 }}
+                animate={{ width: `${progress}%` }}
+                transition={{ duration: 0.1, ease: "linear" }}
+              />
+            </motion.div>
+
+            {/* Loading text */}
+            <motion.p
+              className="mt-4 text-xs text-[var(--text-muted)]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.5 }}
+            >
+              Loading...
+            </motion.p>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
 
