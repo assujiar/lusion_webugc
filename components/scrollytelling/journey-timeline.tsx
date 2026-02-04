@@ -1,10 +1,135 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import { motion, useInView } from "framer-motion";
 import * as LucideIcons from "lucide-react";
-import { useUIStore } from "@/lib/stores/ui-store";
+import { useUIStore, useShouldEnhance } from "@/lib/stores/ui-store";
 import { cn } from "@/lib/utils";
+
+// Particle dust effect component for industrial atmosphere
+function DustParticles({ isActive }: { isActive: boolean }) {
+  const { prefersReducedMotion, isDesktop } = useUIStore();
+
+  // Generate deterministic particle positions
+  const particles = useMemo(
+    () =>
+      Array.from({ length: 25 }, (_, i) => ({
+        id: i,
+        x: (i * 37 + 10) % 100, // Deterministic distribution
+        y: 70 + ((i * 13) % 30), // Start from bottom area
+        size: 1 + (i % 3),
+        delay: (i * 0.15) % 4,
+        duration: 4 + (i % 3),
+      })),
+    []
+  );
+
+  if (prefersReducedMotion || !isDesktop) return null;
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {particles.map((particle) => (
+        <motion.div
+          key={particle.id}
+          className="absolute rounded-full"
+          style={{
+            left: `${particle.x}%`,
+            top: `${particle.y}%`,
+            width: particle.size,
+            height: particle.size,
+            background:
+              particle.id % 3 === 0
+                ? "var(--brand-primary)"
+                : particle.id % 3 === 1
+                  ? "var(--brand-accent)"
+                  : "var(--text-muted)",
+          }}
+          initial={{ opacity: 0, y: 0 }}
+          animate={
+            isActive
+              ? {
+                  opacity: [0, 0.5, 0.3, 0],
+                  y: [0, -40, -80, -120],
+                  x: [0, particle.id % 2 === 0 ? 15 : -15, particle.id % 2 === 0 ? -5 : 5],
+                }
+              : { opacity: 0 }
+          }
+          transition={{
+            duration: particle.duration,
+            delay: particle.delay,
+            repeat: Infinity,
+            ease: "easeOut",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+// Heat haze effect component for industrial feel
+function HeatHazeEffect({ intensity = 0.5 }: { intensity?: number }) {
+  const { prefersReducedMotion, isDesktop } = useUIStore();
+
+  if (prefersReducedMotion || !isDesktop) return null;
+
+  return (
+    <div className="absolute inset-0 pointer-events-none" style={{ opacity: intensity * 0.6 }}>
+      <motion.div
+        className="absolute inset-x-0 bottom-0 h-1/3"
+        style={{
+          background: `repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(255, 70, 0, 0.015) 4px,
+            transparent 5px
+          )`,
+          filter: "blur(1px)",
+        }}
+        animate={{
+          y: [0, -3, 0],
+          scaleY: [1, 1.02, 1],
+        }}
+        transition={{
+          duration: 4,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+    </div>
+  );
+}
+
+// Animated decorative line elements
+function DecorativeLines({ isActive }: { isActive: boolean }) {
+  const { prefersReducedMotion, isDesktop } = useUIStore();
+
+  if (prefersReducedMotion || !isDesktop) return null;
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {/* Horizontal decorative lines */}
+      {[0, 1, 2].map((i) => (
+        <motion.div
+          key={i}
+          className="absolute h-px bg-gradient-to-r from-transparent via-[var(--brand-primary)]/20 to-transparent"
+          style={{
+            top: `${30 + i * 25}%`,
+            left: 0,
+            right: 0,
+          }}
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={isActive ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
+          transition={{
+            duration: 1.5,
+            delay: i * 0.3,
+            ease: [0.25, 0.4, 0.25, 1],
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 // Dynamic icon component
 function DynamicIcon({ name, className }: { name: string; className?: string }) {
@@ -389,13 +514,38 @@ export function JourneyTimeline({
   const containerRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const titleInView = useInView(titleRef, { once: true, margin: "-100px" });
-  const { prefersReducedMotion } = useUIStore();
+  const sectionInView = useInView(containerRef, { once: false, margin: "-20%" });
+  const { prefersReducedMotion, isDesktop } = useUIStore();
+  const shouldEnhance = useShouldEnhance();
 
   return (
     <section ref={containerRef} className="relative py-16 md:py-24 lg:py-32 overflow-hidden">
+      {/* Industrial atmospheric effects - only on desktop with enhanced mode */}
+      {shouldEnhance && isDesktop && (
+        <>
+          <DustParticles isActive={sectionInView} />
+          <HeatHazeEffect intensity={0.4} />
+          <DecorativeLines isActive={sectionInView} />
+        </>
+      )}
+
       {/* Subtle background gradient */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--brand-primary)]/5 rounded-full blur-3xl" />
+
+        {/* Industrial grid pattern overlay */}
+        {shouldEnhance && (
+          <div
+            className="absolute inset-0 opacity-[0.02]"
+            style={{
+              backgroundImage: `
+                linear-gradient(var(--brand-primary) 1px, transparent 1px),
+                linear-gradient(90deg, var(--brand-primary) 1px, transparent 1px)
+              `,
+              backgroundSize: "60px 60px",
+            }}
+          />
+        )}
       </div>
 
       <div className="container-custom relative z-10">

@@ -1,10 +1,17 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import * as LucideIcons from "lucide-react";
-import { ArrowRight, MessageCircle } from "lucide-react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { ArrowRight, MessageCircle, Ship, Plane, Truck } from "lucide-react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionValue,
+  AnimatePresence,
+} from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useUIStore, useShouldEnhance } from "@/lib/stores/ui-store";
@@ -14,6 +21,110 @@ import { HeroGlobe } from "@/components/hero/HeroGlobe";
 // Register GSAP plugins
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
+}
+
+// Pointer-following transport icon component
+function PointerFollowingIcon() {
+  const { prefersReducedMotion, isMobile, isDesktop } = useUIStore();
+  const [iconType, setIconType] = useState<"ship" | "plane" | "truck">("ship");
+
+  // Mouse position with spring physics
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotation = useMotionValue(0);
+
+  // Smooth spring animation for position
+  const smoothX = useSpring(mouseX, { stiffness: 50, damping: 20, mass: 0.5 });
+  const smoothY = useSpring(mouseY, { stiffness: 50, damping: 20, mass: 0.5 });
+  const smoothRotation = useSpring(rotation, { stiffness: 100, damping: 30 });
+
+  // Previous position for calculating direction
+  const prevX = useRef(0);
+
+  // Cycle through icons periodically
+  useEffect(() => {
+    if (prefersReducedMotion || isMobile) return;
+
+    const icons: ("ship" | "plane" | "truck")[] = ["ship", "plane", "truck"];
+    let index = 0;
+
+    const interval = setInterval(() => {
+      index = (index + 1) % icons.length;
+      setIconType(icons[index]);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [prefersReducedMotion, isMobile]);
+
+  // Track mouse movement
+  const handleMouseMove = useCallback(
+    (e: MouseEvent) => {
+      if (prefersReducedMotion || isMobile) return;
+
+      const x = e.clientX;
+      const y = e.clientY;
+
+      // Calculate rotation based on movement direction
+      const deltaX = x - prevX.current;
+      const targetRotation = deltaX > 0 ? 15 : deltaX < 0 ? -15 : 0;
+
+      mouseX.set(x);
+      mouseY.set(y);
+      rotation.set(targetRotation);
+
+      prevX.current = x;
+    },
+    [mouseX, mouseY, rotation, prefersReducedMotion, isMobile]
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion || !isDesktop) return;
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, [handleMouseMove, prefersReducedMotion, isDesktop]);
+
+  if (prefersReducedMotion || !isDesktop) return null;
+
+  const IconComponent = iconType === "ship" ? Ship : iconType === "plane" ? Plane : Truck;
+
+  return (
+    <motion.div
+      className="fixed pointer-events-none z-30"
+      style={{
+        x: smoothX,
+        y: smoothY,
+        translateX: "-50%",
+        translateY: "-50%",
+      }}
+    >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={iconType}
+          initial={{ opacity: 0, scale: 0.5, rotate: -20 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          exit={{ opacity: 0, scale: 0.5, rotate: 20 }}
+          transition={{ duration: 0.3 }}
+          style={{ rotate: smoothRotation }}
+          className="relative"
+        >
+          {/* Glow effect */}
+          <div className="absolute inset-0 bg-[var(--brand-primary)]/20 rounded-full blur-xl scale-150" />
+
+          {/* Icon container */}
+          <div className="relative w-10 h-10 rounded-full bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-accent)] flex items-center justify-center shadow-lg">
+            <IconComponent className="w-5 h-5 text-white" />
+          </div>
+
+          {/* Trail effect */}
+          <motion.div
+            className="absolute top-1/2 right-full w-8 h-0.5 bg-gradient-to-l from-[var(--brand-primary)]/50 to-transparent"
+            style={{ translateY: "-50%" }}
+          />
+        </motion.div>
+      </AnimatePresence>
+    </motion.div>
+  );
 }
 
 // Helper to get icon component from name
@@ -189,6 +300,9 @@ export function HeroCinematicV2({
       ref={containerRef}
       className="hero-section relative min-h-[100vh] flex items-center overflow-hidden"
     >
+      {/* Pointer-following transport icon */}
+      <PointerFollowingIcon />
+
       {/* Clean gradient background */}
       <div className="absolute inset-0 z-0">
         {/* Base gradient */}

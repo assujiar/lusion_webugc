@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
-import { Hero, CTASection } from "@/components/marketing";
+import { CTASection } from "@/components/marketing";
+import { ServiceHero } from "@/components/scrollytelling";
 import { getIndustryBySlug, getAllIndustrySlugs, industries } from "@/lib/data";
 
 interface PageProps {
@@ -16,6 +17,73 @@ export async function generateStaticParams() {
   return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
+// Long-tail SEO keywords per industry
+const industrySeoData: Record<
+  string,
+  { keywords: { id: string; en: string }; longDesc: { id: string; en: string } }
+> = {
+  manufacturing: {
+    keywords: {
+      id: "logistik manufaktur Indonesia, supply chain pabrik, pengiriman bahan baku, distribusi produk industri",
+      en: "Indonesia manufacturing logistics, factory supply chain, raw material shipping, industrial product distribution",
+    },
+    longDesc: {
+      id: "Solusi logistik terintegrasi untuk industri manufaktur. Optimasi supply chain dari bahan baku hingga produk jadi.",
+      en: "Integrated logistics solutions for manufacturing industry. Supply chain optimization from raw materials to finished products.",
+    },
+  },
+  mining: {
+    keywords: {
+      id: "logistik pertambangan, pengiriman alat berat Morowali, freight mining equipment, ekspedisi Kalimantan",
+      en: "mining logistics Indonesia, heavy equipment shipping Morowali, freight mining equipment, Kalimantan expedition",
+    },
+    longDesc: {
+      id: "Spesialis logistik pertambangan dengan pengalaman pengiriman alat berat ke site terpencil di Indonesia.",
+      en: "Mining logistics specialist with experience shipping heavy equipment to remote sites in Indonesia.",
+    },
+  },
+  fmcg: {
+    keywords: {
+      id: "distribusi FMCG Indonesia, logistik consumer goods, cold chain makanan, supply chain retail",
+      en: "Indonesia FMCG distribution, consumer goods logistics, food cold chain, retail supply chain",
+    },
+    longDesc: {
+      id: "Layanan distribusi FMCG dengan coverage nasional. Dukungan cold chain untuk produk makanan dan minuman.",
+      en: "FMCG distribution services with national coverage. Cold chain support for food and beverage products.",
+    },
+  },
+  healthcare: {
+    keywords: {
+      id: "logistik farmasi Indonesia, pengiriman obat cold chain, medical logistics, distribusi alat kesehatan",
+      en: "Indonesia pharmaceutical logistics, cold chain medicine shipping, medical logistics, healthcare equipment distribution",
+    },
+    longDesc: {
+      id: "Logistik kesehatan berstandar GDP dengan fasilitas cold chain untuk vaksin dan obat-obatan sensitif.",
+      en: "GDP-standard healthcare logistics with cold chain facilities for vaccines and sensitive medicines.",
+    },
+  },
+  ecommerce: {
+    keywords: {
+      id: "fulfillment center Jakarta, logistik e-commerce, last mile delivery Indonesia, warehouse online shop",
+      en: "Jakarta fulfillment center, e-commerce logistics, Indonesia last mile delivery, online shop warehouse",
+    },
+    longDesc: {
+      id: "Solusi fulfillment e-commerce lengkap dari penyimpanan hingga last mile delivery ke seluruh Indonesia.",
+      en: "Complete e-commerce fulfillment solutions from storage to last mile delivery across Indonesia.",
+    },
+  },
+  construction: {
+    keywords: {
+      id: "logistik konstruksi, pengiriman material bangunan, project cargo Indonesia, ekspedisi alat berat",
+      en: "construction logistics, building material shipping, Indonesia project cargo, heavy equipment expedition",
+    },
+    longDesc: {
+      id: "Partner logistik terpercaya untuk proyek konstruksi besar. Pengiriman material dan alat berat tepat waktu.",
+      en: "Trusted logistics partner for large construction projects. Timely delivery of materials and heavy equipment.",
+    },
+  },
+};
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) return {};
@@ -23,9 +91,36 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!industry) return {};
   const dict = await getDictionary(locale as Locale);
   const industryData = dict.industries[industry.dictionaryKey];
+  const seoData = industrySeoData[slug];
+  const keywords = seoData?.keywords[locale as "id" | "en"] || "";
+  const longDesc = seoData?.longDesc[locale as "id" | "en"] || industryData.description;
+
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://ugcargo.co.id";
+
   return {
-    title: industryData.title,
-    description: industryData.description,
+    title: `${industryData.title} | UG Cargo - ${locale === "id" ? "Solusi Logistik Industri" : "Industry Logistics Solutions"}`,
+    description: longDesc,
+    keywords: keywords,
+    alternates: {
+      canonical: `${baseUrl}/${locale}/industries/${slug}`,
+      languages: {
+        id: `${baseUrl}/id/industries/${slug}`,
+        en: `${baseUrl}/en/industries/${slug}`,
+      },
+    },
+    openGraph: {
+      title: industryData.title,
+      description: longDesc,
+      url: `${baseUrl}/${locale}/industries/${slug}`,
+      siteName: "UG Cargo",
+      type: "website",
+      locale: locale === "id" ? "id_ID" : "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: industryData.title,
+      description: longDesc,
+    },
   };
 }
 
@@ -68,9 +163,10 @@ export default async function IndustryDetailPage({ params }: PageProps) {
 
   return (
     <>
-      {/* Hero */}
-      <Hero
-        badge={{ icon: Icon, text: industryData.title }}
+      {/* Kinetic Hero with animated icon decorations */}
+      <ServiceHero
+        iconName={industry.slug}
+        badge={industryData.title}
         title={industryData.title}
         subtitle={industryData.description}
         primaryCta={{
@@ -82,7 +178,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
           href: "https://wa.me/6281234567890",
           isWhatsApp: true,
         }}
-        align="left"
+        variant="industry"
       />
 
       {/* Benefits Section */}
