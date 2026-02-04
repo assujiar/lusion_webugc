@@ -339,20 +339,24 @@ export function ServicesTeaser({ title, subtitle, services, learnMoreText }: Ser
           </motion.p>
         </motion.div>
 
-        {/* Services Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Services - Horizontal scroll on mobile, Grid on tablet+ */}
+        <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-4">
           {services.map((service, index) => (
-            <ServiceFlipCard
+            <div
               key={index}
-              iconName={service.iconName}
-              title={service.title}
-              description={service.description}
-              href={service.href}
-              learnMoreText={learnMoreText}
-              features={service.features}
-              stat={service.stat}
-              index={index}
-            />
+              className="flex-shrink-0 w-[80vw] snap-center sm:w-auto sm:flex-shrink"
+            >
+              <ServiceFlipCard
+                iconName={service.iconName}
+                title={service.title}
+                description={service.description}
+                href={service.href}
+                learnMoreText={learnMoreText}
+                features={service.features}
+                stat={service.stat}
+                index={index}
+              />
+            </div>
           ))}
         </div>
       </div>
