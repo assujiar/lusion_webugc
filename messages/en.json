@@ -448,6 +448,138 @@
       }
     }
   },
+  "routes": {
+    "metadata": {
+      "title": "Shipping Routes - UGC Cargo",
+      "description": "Explore our comprehensive shipping routes across Indonesia and worldwide. Fast, reliable delivery to 150+ countries."
+    },
+    "hero": {
+      "badge": "Global Network",
+      "title": "Our Shipping Routes",
+      "subtitle": "Connecting Indonesia to the world with reliable logistics solutions"
+    },
+    "filters": {
+      "all": "All Routes",
+      "domestic": "Domestic",
+      "asia": "Asia Pacific",
+      "europe": "Europe",
+      "americas": "Americas",
+      "middleEast": "Middle East & Africa",
+      "transportMode": "Transport Mode",
+      "air": "Air Freight",
+      "sea": "Sea Freight",
+      "land": "Land Transport"
+    },
+    "labels": {
+      "transitTime": "Transit Time",
+      "frequency": "Frequency",
+      "express": "Express",
+      "standard": "Standard",
+      "economy": "Economy",
+      "featured": "Featured",
+      "popular": "Popular",
+      "viewDetails": "View Details",
+      "requestQuote": "Request Quote",
+      "from": "From",
+      "to": "To",
+      "via": "Via"
+    },
+    "detail": {
+      "overview": "Route Overview",
+      "transitTimes": "Transit Times",
+      "transportModes": "Transport Modes",
+      "serviceLevels": "Service Levels",
+      "portInfo": "Port Information",
+      "originPort": "Origin Port",
+      "destinationPort": "Destination Port",
+      "originAirport": "Origin Airport",
+      "destinationAirport": "Destination Airport",
+      "relatedRoutes": "Related Routes",
+      "backToRoutes": "Back to Routes"
+    },
+    "items": {
+      "jakartaSurabaya": {
+        "title": "Jakarta to Surabaya",
+        "description": "Fast and reliable shipping between Indonesia's two largest cities. Multiple transport options available."
+      },
+      "jakartaMedan": {
+        "title": "Jakarta to Medan",
+        "description": "Connecting Java to North Sumatra with air and sea freight options."
+      },
+      "jakartaMakassar": {
+        "title": "Jakarta to Makassar",
+        "description": "Eastern Indonesia corridor connecting Jakarta to Sulawesi's major hub."
+      },
+      "jakartaBalikpapan": {
+        "title": "Jakarta to Balikpapan",
+        "description": "Strategic route serving Kalimantan's oil and gas industry hub."
+      },
+      "jakartaDenpasar": {
+        "title": "Jakarta to Denpasar",
+        "description": "Tourism and trade route connecting to Bali, Indonesia's premier destination."
+      },
+      "jakartaSingapore": {
+        "title": "Jakarta to Singapore",
+        "description": "High-frequency route to Southeast Asia's premier logistics hub."
+      },
+      "jakartaKualaLumpur": {
+        "title": "Jakarta to Kuala Lumpur",
+        "description": "Cross-border shipping to Malaysia's capital and business center."
+      },
+      "jakartaBangkok": {
+        "title": "Jakarta to Bangkok",
+        "description": "ASEAN trade corridor connecting Indonesia and Thailand."
+      },
+      "jakartaHongKong": {
+        "title": "Jakarta to Hong Kong",
+        "description": "Gateway to Greater China and Asia's financial center."
+      },
+      "jakartaShanghai": {
+        "title": "Jakarta to Shanghai",
+        "description": "Major trade route connecting to China's largest port city."
+      },
+      "jakartaTokyo": {
+        "title": "Jakarta to Tokyo",
+        "description": "Premium shipping service to Japan's capital and economic center."
+      },
+      "jakartaSeoul": {
+        "title": "Jakarta to Seoul",
+        "description": "Direct shipping to South Korea's dynamic capital."
+      },
+      "jakartaSydney": {
+        "title": "Jakarta to Sydney",
+        "description": "Connecting Indonesia to Australia's largest city and port."
+      },
+      "jakartaRotterdam": {
+        "title": "Jakarta to Rotterdam",
+        "description": "Europe's gateway - connecting to the world's largest port."
+      },
+      "jakartaHamburg": {
+        "title": "Jakarta to Hamburg",
+        "description": "Direct shipping to Germany's premier port city."
+      },
+      "jakartaLondon": {
+        "title": "Jakarta to London",
+        "description": "UK trade route via Felixstowe port."
+      },
+      "jakartaLosAngeles": {
+        "title": "Jakarta to Los Angeles",
+        "description": "Pacific route to America's busiest container port."
+      },
+      "jakartaNewYork": {
+        "title": "Jakarta to New York",
+        "description": "East Coast USA shipping via Port Newark."
+      },
+      "jakartaDubai": {
+        "title": "Jakarta to Dubai",
+        "description": "Middle East hub connecting three continents."
+      },
+      "jakartaJeddah": {
+        "title": "Jakarta to Jeddah",
+        "description": "Saudi Arabia trade route serving the Red Sea region."
+      }
+    }
+  },
   "footer": {
     "description": "Utama Globalindo Cargo is your trusted logistics partner for domestic and international shipping.",
     "quickLinks": "Quick Links",
