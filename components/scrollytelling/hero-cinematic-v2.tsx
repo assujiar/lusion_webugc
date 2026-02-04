@@ -29,7 +29,8 @@ function getIcon(name?: string) {
 function WorldMapBackground() {
   const svgRef = useRef<SVGSVGElement>(null);
   const { prefersReducedMotion } = useUIStore();
-  const [activeRoutes, setActiveRoutes] = useState<number[]>([0, 1, 2]);
+  // Sequential route cycling: show routes in groups of 3
+  const [routeGroupIndex, setRouteGroupIndex] = useState(0);
 
   // Define shipping route coordinates (simplified world map points)
   const cities = useMemo(
@@ -48,21 +49,33 @@ function WorldMapBackground() {
     []
   );
 
-  // Define routes between cities
-  const routes = useMemo(
+  // Define routes between cities - organized in groups of 3
+  const routeGroups = useMemo(
     () => [
-      { from: 0, to: 1 }, // Jakarta - Singapore
-      { from: 1, to: 2 }, // Singapore - Shanghai
-      { from: 2, to: 3 }, // Shanghai - Tokyo
-      { from: 0, to: 4 }, // Jakarta - Dubai
-      { from: 4, to: 5 }, // Dubai - Rotterdam
-      { from: 5, to: 7 }, // Rotterdam - New York
-      { from: 6, to: 7 }, // LA - New York
-      { from: 0, to: 8 }, // Jakarta - Sydney
-      { from: 9, to: 4 }, // Mumbai - Dubai
-      { from: 1, to: 9 }, // Singapore - Mumbai
-      { from: 2, to: 6 }, // Shanghai - LA (Pacific route)
-      { from: 3, to: 8 }, // Tokyo - Sydney
+      // Group 1: Asia Pacific routes
+      [
+        { from: 0, to: 1 }, // Jakarta - Singapore
+        { from: 1, to: 2 }, // Singapore - Shanghai
+        { from: 2, to: 3 }, // Shanghai - Tokyo
+      ],
+      // Group 2: Middle East & Europe routes
+      [
+        { from: 0, to: 4 }, // Jakarta - Dubai
+        { from: 4, to: 5 }, // Dubai - Rotterdam
+        { from: 9, to: 4 }, // Mumbai - Dubai
+      ],
+      // Group 3: Trans-Pacific routes
+      [
+        { from: 2, to: 6 }, // Shanghai - LA
+        { from: 6, to: 7 }, // LA - New York
+        { from: 5, to: 7 }, // Rotterdam - New York
+      ],
+      // Group 4: Australia & Southeast Asia routes
+      [
+        { from: 0, to: 8 }, // Jakarta - Sydney
+        { from: 3, to: 8 }, // Tokyo - Sydney
+        { from: 1, to: 9 }, // Singapore - Mumbai
+      ],
     ],
     []
   );
@@ -74,29 +87,22 @@ function WorldMapBackground() {
     return `M ${fromCity.x} ${fromCity.y} Q ${midX} ${midY} ${toCity.x} ${toCity.y}`;
   };
 
-  // Rotate active routes periodically
+  // Sequential rotation through route groups
   useEffect(() => {
     if (prefersReducedMotion) return;
 
     const interval = setInterval(() => {
-      setActiveRoutes((prev) => {
-        const newRoutes = [...prev];
-        // Randomly replace one route
-        const indexToReplace = Math.floor(Math.random() * 3);
-        let newRoute;
-        do {
-          newRoute = Math.floor(Math.random() * routes.length);
-        } while (newRoutes.includes(newRoute));
-        newRoutes[indexToReplace] = newRoute;
-        return newRoutes;
-      });
-    }, 2000);
+      setRouteGroupIndex((prev) => (prev + 1) % routeGroups.length);
+    }, 3000); // Change group every 3 seconds
 
     return () => clearInterval(interval);
-  }, [prefersReducedMotion, routes.length]);
+  }, [prefersReducedMotion, routeGroups.length]);
+
+  // Get current active routes
+  const activeRoutes = routeGroups[routeGroupIndex];
 
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden opacity-30 dark:opacity-20">
+    <div className="absolute inset-0 z-0 overflow-hidden opacity-60 dark:opacity-40">
       <svg
         ref={svgRef}
         viewBox="0 0 900 500"
@@ -146,61 +152,108 @@ function WorldMapBackground() {
           </g>
         ))}
 
-        {/* Animated shipping routes */}
-        {routes.map((route, index) => {
+        {/* Animated shipping routes - show current 3 routes sequentially */}
+        {activeRoutes.map((route, index) => {
           const fromCity = cities[route.from];
           const toCity = cities[route.to];
           const path = getRoutePath(fromCity, toCity);
-          const isActive = activeRoutes.includes(index);
 
           return (
-            <g key={`route-${index}`}>
-              {/* Static route line (faint) */}
-              <path
-                d={path}
-                fill="none"
-                stroke="var(--brand-primary)"
-                strokeWidth="1"
-                opacity="0.1"
-                strokeDasharray="4,4"
-              />
-
-              {/* Animated route line */}
-              {isActive && !prefersReducedMotion && (
+            <g key={`route-${routeGroupIndex}-${index}`}>
+              {/* Animated route line with staggered start */}
+              {!prefersReducedMotion && (
                 <path
                   d={path}
                   fill="none"
                   stroke="url(#routeGradient)"
-                  strokeWidth="2"
+                  strokeWidth="2.5"
                   strokeLinecap="round"
-                  opacity="0.8"
+                  opacity="0.9"
                 >
                   <animate
                     attributeName="stroke-dasharray"
-                    values="0,1000;200,1000"
-                    dur="2s"
+                    values="0,1000;300,1000"
+                    dur="2.5s"
+                    begin={`${index * 0.3}s`}
                     repeatCount="indefinite"
                   />
                   <animate
                     attributeName="stroke-dashoffset"
-                    values="0;-300"
-                    dur="2s"
+                    values="0;-400"
+                    dur="2.5s"
+                    begin={`${index * 0.3}s`}
                     repeatCount="indefinite"
                   />
                 </path>
               )}
 
-              {/* Moving dot along route */}
-              {isActive && !prefersReducedMotion && (
-                <circle r="4" fill="var(--brand-accent)">
-                  <animateMotion dur="2s" repeatCount="indefinite" path={path} />
+              {/* Moving dot along route - staggered */}
+              {!prefersReducedMotion && (
+                <circle r="5" fill="var(--brand-accent)">
+                  <animateMotion
+                    dur="2.5s"
+                    begin={`${index * 0.3}s`}
+                    repeatCount="indefinite"
+                    path={path}
+                  />
                   <animate
                     attributeName="opacity"
-                    values="1;0.5;1"
-                    dur="2s"
+                    values="1;0.6;1"
+                    dur="2.5s"
+                    begin={`${index * 0.3}s`}
                     repeatCount="indefinite"
                   />
                 </circle>
+              )}
+
+              {/* Endpoint highlight pulses */}
+              {!prefersReducedMotion && (
+                <>
+                  <circle
+                    cx={fromCity.x}
+                    cy={fromCity.y}
+                    r="8"
+                    fill="var(--brand-primary)"
+                    opacity="0.3"
+                  >
+                    <animate
+                      attributeName="r"
+                      values="6;12;6"
+                      dur="2s"
+                      begin={`${index * 0.3}s`}
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="opacity"
+                      values="0.4;0.1;0.4"
+                      dur="2s"
+                      begin={`${index * 0.3}s`}
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                  <circle
+                    cx={toCity.x}
+                    cy={toCity.y}
+                    r="8"
+                    fill="var(--brand-accent)"
+                    opacity="0.3"
+                  >
+                    <animate
+                      attributeName="r"
+                      values="6;12;6"
+                      dur="2s"
+                      begin={`${index * 0.3 + 1}s`}
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="opacity"
+                      values="0.4;0.1;0.4"
+                      dur="2s"
+                      begin={`${index * 0.3 + 1}s`}
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                </>
               )}
             </g>
           );
