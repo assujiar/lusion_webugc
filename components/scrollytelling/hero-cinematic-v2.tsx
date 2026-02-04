@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import * as LucideIcons from "lucide-react";
 import { ArrowRight, MessageCircle } from "lucide-react";
@@ -23,6 +23,200 @@ function getIcon(name?: string) {
     React.ComponentType<{ className?: string }>
   >;
   return icons[name] || null;
+}
+
+// World Map with Animated Routes
+function WorldMapBackground() {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const { prefersReducedMotion } = useUIStore();
+  const [activeRoutes, setActiveRoutes] = useState<number[]>([0, 1, 2]);
+
+  // Define shipping route coordinates (simplified world map points)
+  const cities = useMemo(
+    () => [
+      { name: "Jakarta", x: 680, y: 340 }, // Indonesia
+      { name: "Singapore", x: 665, y: 320 }, // Singapore
+      { name: "Shanghai", x: 720, y: 220 }, // China
+      { name: "Tokyo", x: 780, y: 200 }, // Japan
+      { name: "Dubai", x: 530, y: 250 }, // UAE
+      { name: "Rotterdam", x: 405, y: 150 }, // Netherlands
+      { name: "Los Angeles", x: 120, y: 220 }, // USA West
+      { name: "New York", x: 220, y: 195 }, // USA East
+      { name: "Sydney", x: 790, y: 410 }, // Australia
+      { name: "Mumbai", x: 560, y: 280 }, // India
+    ],
+    []
+  );
+
+  // Define routes between cities
+  const routes = useMemo(
+    () => [
+      { from: 0, to: 1 }, // Jakarta - Singapore
+      { from: 1, to: 2 }, // Singapore - Shanghai
+      { from: 2, to: 3 }, // Shanghai - Tokyo
+      { from: 0, to: 4 }, // Jakarta - Dubai
+      { from: 4, to: 5 }, // Dubai - Rotterdam
+      { from: 5, to: 7 }, // Rotterdam - New York
+      { from: 6, to: 7 }, // LA - New York
+      { from: 0, to: 8 }, // Jakarta - Sydney
+      { from: 9, to: 4 }, // Mumbai - Dubai
+      { from: 1, to: 9 }, // Singapore - Mumbai
+      { from: 2, to: 6 }, // Shanghai - LA (Pacific route)
+      { from: 3, to: 8 }, // Tokyo - Sydney
+    ],
+    []
+  );
+
+  // Generate curved path between two points
+  const getRoutePath = (fromCity: (typeof cities)[0], toCity: (typeof cities)[0]) => {
+    const midX = (fromCity.x + toCity.x) / 2;
+    const midY = (fromCity.y + toCity.y) / 2 - 30; // Arc upward
+    return `M ${fromCity.x} ${fromCity.y} Q ${midX} ${midY} ${toCity.x} ${toCity.y}`;
+  };
+
+  // Rotate active routes periodically
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const interval = setInterval(() => {
+      setActiveRoutes((prev) => {
+        const newRoutes = [...prev];
+        // Randomly replace one route
+        const indexToReplace = Math.floor(Math.random() * 3);
+        let newRoute;
+        do {
+          newRoute = Math.floor(Math.random() * routes.length);
+        } while (newRoutes.includes(newRoute));
+        newRoutes[indexToReplace] = newRoute;
+        return newRoutes;
+      });
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, [prefersReducedMotion, routes.length]);
+
+  return (
+    <div className="absolute inset-0 z-0 overflow-hidden opacity-30 dark:opacity-20">
+      <svg
+        ref={svgRef}
+        viewBox="0 0 900 500"
+        className="w-full h-full"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        {/* Simplified World Map outline */}
+        <g
+          className="world-map"
+          fill="none"
+          stroke="var(--brand-primary)"
+          strokeWidth="0.5"
+          opacity="0.3"
+        >
+          {/* North America */}
+          <path d="M80,120 Q100,100 150,90 Q200,85 230,100 Q260,115 250,150 Q240,180 220,200 Q200,220 170,230 Q140,240 110,230 Q80,220 70,190 Q60,160 80,120" />
+          {/* South America */}
+          <path d="M180,280 Q200,270 220,290 Q240,320 230,360 Q220,400 200,420 Q180,440 160,420 Q150,380 160,340 Q170,300 180,280" />
+          {/* Europe */}
+          <path d="M380,100 Q420,90 450,100 Q480,110 490,140 Q500,170 480,180 Q460,190 430,185 Q400,180 380,160 Q360,140 380,100" />
+          {/* Africa */}
+          <path d="M400,200 Q440,190 470,210 Q500,240 510,290 Q520,340 500,380 Q480,410 450,420 Q420,430 400,400 Q380,360 380,310 Q380,260 400,200" />
+          {/* Asia */}
+          <path d="M520,100 Q580,80 650,90 Q720,100 770,130 Q820,160 800,200 Q780,240 730,260 Q680,280 620,270 Q560,260 520,230 Q480,200 490,150 Q500,100 520,100" />
+          {/* Australia */}
+          <path d="M720,360 Q780,350 820,370 Q850,400 840,430 Q820,460 780,470 Q740,480 710,460 Q680,440 690,400 Q700,360 720,360" />
+          {/* Indonesia/Southeast Asia */}
+          <path d="M640,300 Q680,290 720,310 Q750,330 740,360 Q720,380 680,370 Q640,360 630,340 Q620,320 640,300" />
+        </g>
+
+        {/* City dots */}
+        {cities.map((city, index) => (
+          <g key={city.name}>
+            {/* Outer glow */}
+            <circle cx={city.x} cy={city.y} r="6" fill="var(--brand-primary)" opacity="0.2" />
+            {/* Main dot */}
+            <circle cx={city.x} cy={city.y} r="3" fill="var(--brand-primary)" className="city-dot">
+              {!prefersReducedMotion && (
+                <animate
+                  attributeName="r"
+                  values="3;4;3"
+                  dur={`${2 + index * 0.3}s`}
+                  repeatCount="indefinite"
+                />
+              )}
+            </circle>
+          </g>
+        ))}
+
+        {/* Animated shipping routes */}
+        {routes.map((route, index) => {
+          const fromCity = cities[route.from];
+          const toCity = cities[route.to];
+          const path = getRoutePath(fromCity, toCity);
+          const isActive = activeRoutes.includes(index);
+
+          return (
+            <g key={`route-${index}`}>
+              {/* Static route line (faint) */}
+              <path
+                d={path}
+                fill="none"
+                stroke="var(--brand-primary)"
+                strokeWidth="1"
+                opacity="0.1"
+                strokeDasharray="4,4"
+              />
+
+              {/* Animated route line */}
+              {isActive && !prefersReducedMotion && (
+                <path
+                  d={path}
+                  fill="none"
+                  stroke="url(#routeGradient)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  opacity="0.8"
+                >
+                  <animate
+                    attributeName="stroke-dasharray"
+                    values="0,1000;200,1000"
+                    dur="2s"
+                    repeatCount="indefinite"
+                  />
+                  <animate
+                    attributeName="stroke-dashoffset"
+                    values="0;-300"
+                    dur="2s"
+                    repeatCount="indefinite"
+                  />
+                </path>
+              )}
+
+              {/* Moving dot along route */}
+              {isActive && !prefersReducedMotion && (
+                <circle r="4" fill="var(--brand-accent)">
+                  <animateMotion dur="2s" repeatCount="indefinite" path={path} />
+                  <animate
+                    attributeName="opacity"
+                    values="1;0.5;1"
+                    dur="2s"
+                    repeatCount="indefinite"
+                  />
+                </circle>
+              )}
+            </g>
+          );
+        })}
+
+        {/* Gradient definitions */}
+        <defs>
+          <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="var(--brand-primary)" stopOpacity="0" />
+            <stop offset="50%" stopColor="var(--brand-primary)" stopOpacity="1" />
+            <stop offset="100%" stopColor="var(--brand-accent)" stopOpacity="0.5" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  );
 }
 
 interface HeroCinematicV2Props {
@@ -196,8 +390,11 @@ export function HeroCinematicV2({
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--brand-primary)]/5 rounded-full blur-3xl" />
       </div>
 
+      {/* World Map with animated shipping routes */}
+      <WorldMapBackground />
+
       {/* Subtle grid pattern */}
-      <div className="absolute inset-0 z-[1] bg-grid-pattern opacity-[0.03] pointer-events-none" />
+      <div className="absolute inset-0 z-[1] bg-grid-pattern opacity-[0.02] pointer-events-none" />
 
       {/* Top and bottom gradients for depth */}
       <div className="absolute inset-0 z-[2] pointer-events-none">

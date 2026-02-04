@@ -31,54 +31,7 @@ interface JourneyTimelineProps {
   destinationLabel?: string;
 }
 
-// Step icon with badge
-function StepIcon({
-  iconName,
-  index,
-  isFirst,
-  isLast,
-  originLabel,
-  destinationLabel,
-}: {
-  iconName: string;
-  index: number;
-  isFirst: boolean;
-  isLast: boolean;
-  originLabel?: string;
-  destinationLabel?: string;
-}) {
-  return (
-    <div className="flex flex-col items-center relative">
-      {/* Origin/Destination label */}
-      {(isFirst || isLast) && (
-        <span className="absolute -top-6 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-          {isFirst ? originLabel : destinationLabel}
-        </span>
-      )}
-
-      {/* Icon container */}
-      <div
-        className={cn(
-          "relative flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-2xl transition-all duration-300",
-          "bg-[var(--brand-primary)] text-white shadow-lg",
-          "hover:scale-105 hover:shadow-xl"
-        )}
-        style={{
-          boxShadow: "0 8px 32px rgba(255, 70, 0, 0.25)",
-        }}
-      >
-        <DynamicIcon name={iconName} className="h-7 w-7 md:h-9 md:w-9" />
-
-        {/* Step number badge */}
-        <div className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--brand-accent)] text-white text-xs font-bold shadow-md">
-          {index + 1}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Desktop horizontal timeline
+// Desktop horizontal timeline with curved line
 function DesktopTimeline({
   steps,
   originLabel,
@@ -88,48 +41,131 @@ function DesktopTimeline({
   originLabel?: string;
   destinationLabel?: string;
 }) {
+  const { prefersReducedMotion } = useUIStore();
+
   return (
     <div className="hidden lg:block">
-      <div className="relative">
-        {/* Connecting line - positioned behind icons */}
-        <div className="absolute top-10 left-[10%] right-[10%] h-1 bg-[var(--border-default)]">
-          <div
-            className="h-full bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)]"
-            style={{ width: "100%" }}
-          />
+      <div className="relative py-8">
+        {/* SVG Curved connecting line */}
+        <div className="absolute left-0 right-0 top-[4.5rem] h-20 pointer-events-none overflow-visible">
+          <svg
+            className="w-full h-full"
+            viewBox="0 0 1000 80"
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            {/* Background track */}
+            <path
+              d="M 50 40 Q 250 10, 300 40 T 500 40 T 700 40 T 950 40"
+              stroke="var(--border-default)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              fill="none"
+            />
+            {/* Gradient line */}
+            <path
+              d="M 50 40 Q 250 10, 300 40 T 500 40 T 700 40 T 950 40"
+              stroke="url(#timeline-gradient)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              fill="none"
+              className={prefersReducedMotion ? "" : "animate-dash"}
+            />
+            {/* Moving dots along path */}
+            {!prefersReducedMotion && (
+              <>
+                <circle r="6" fill="var(--brand-accent)">
+                  <animateMotion
+                    dur="4s"
+                    repeatCount="indefinite"
+                    path="M 50 40 Q 250 10, 300 40 T 500 40 T 700 40 T 950 40"
+                  />
+                </circle>
+                <circle r="4" fill="var(--brand-primary)" opacity="0.6">
+                  <animateMotion
+                    dur="4s"
+                    repeatCount="indefinite"
+                    begin="1s"
+                    path="M 50 40 Q 250 10, 300 40 T 500 40 T 700 40 T 950 40"
+                  />
+                </circle>
+              </>
+            )}
+            <defs>
+              <linearGradient id="timeline-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="var(--brand-primary)" />
+                <stop offset="50%" stopColor="var(--brand-accent)" />
+                <stop offset="100%" stopColor="var(--brand-primary)" />
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
 
         {/* Steps grid */}
-        <div className="relative grid grid-cols-5 gap-4">
-          {steps.map((step, index) => (
-            <motion.div
-              key={index}
-              className="flex flex-col items-center text-center pt-8"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <StepIcon
-                iconName={step.iconName}
-                index={index}
-                isFirst={index === 0}
-                isLast={index === steps.length - 1}
-                originLabel={originLabel}
-                destinationLabel={destinationLabel}
-              />
+        <div className="relative grid grid-cols-5 gap-6">
+          {steps.map((step, index) => {
+            const isFirst = index === 0;
+            const isLast = index === steps.length - 1;
 
-              {/* Content */}
-              <div className="mt-6 max-w-[200px]">
-                <h4 className="font-display text-lg font-bold text-[var(--text)] mb-2">
-                  {step.title}
-                </h4>
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+            return (
+              <motion.div
+                key={index}
+                className="flex flex-col items-center text-center"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                {/* Origin/Destination label */}
+                {(isFirst || isLast) && (
+                  <span className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--brand-primary)]">
+                    {isFirst ? originLabel : destinationLabel}
+                  </span>
+                )}
+                {!isFirst && !isLast && <div className="mb-2 h-4" />}
+
+                {/* Icon container with number badge */}
+                <motion.div
+                  className="relative"
+                  whileHover={!prefersReducedMotion ? { scale: 1.08, y: -4 } : undefined}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                >
+                  {/* Glow effect */}
+                  <div className="absolute inset-0 bg-[var(--brand-primary)]/20 rounded-2xl blur-xl scale-110" />
+
+                  {/* Main icon box */}
+                  <div
+                    className={cn(
+                      "relative flex items-center justify-center w-18 h-18 md:w-20 md:h-20 rounded-2xl",
+                      "bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-accent)]",
+                      "text-white shadow-lg cursor-pointer",
+                      "transition-all duration-300"
+                    )}
+                    style={{
+                      boxShadow: "0 10px 40px -10px rgba(255, 70, 0, 0.4)",
+                    }}
+                  >
+                    <DynamicIcon name={step.iconName} className="h-8 w-8 md:h-10 md:w-10" />
+                  </div>
+
+                  {/* Step number badge - positioned consistently */}
+                  <div className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--bg)] border-2 border-[var(--brand-accent)] text-[var(--brand-accent)] text-sm font-black shadow-md">
+                    {index + 1}
+                  </div>
+                </motion.div>
+
+                {/* Content */}
+                <div className="mt-6 max-w-[180px]">
+                  <h4 className="font-display text-base md:text-lg font-bold text-[var(--text)] mb-2">
+                    {step.title}
+                  </h4>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    {step.description}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </div>
@@ -146,58 +182,78 @@ function MobileTimeline({
   originLabel?: string;
   destinationLabel?: string;
 }) {
+  const { prefersReducedMotion } = useUIStore();
+
   return (
     <div className="lg:hidden">
-      <div className="relative pl-8">
-        {/* Vertical connecting line */}
-        <div className="absolute left-[2.25rem] top-12 bottom-12 w-0.5 bg-gradient-to-b from-[var(--brand-primary)] to-[var(--brand-accent)]" />
+      <div className="relative pl-6">
+        {/* Vertical connecting line with gradient */}
+        <div className="absolute left-[2rem] top-16 bottom-16 w-1 rounded-full bg-gradient-to-b from-[var(--brand-primary)] via-[var(--brand-accent)] to-[var(--brand-primary)]">
+          {/* Animated glow */}
+          {!prefersReducedMotion && (
+            <div className="absolute inset-0 w-1 rounded-full bg-gradient-to-b from-[var(--brand-primary)] to-[var(--brand-accent)] animate-pulse opacity-50" />
+          )}
+        </div>
 
         {/* Steps */}
-        <div className="space-y-8">
-          {steps.map((step, index) => (
-            <motion.div
-              key={index}
-              className="relative flex gap-6"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              {/* Icon */}
-              <div className="relative flex-shrink-0">
-                {/* Origin/Destination label for mobile */}
-                {(index === 0 || index === steps.length - 1) && (
-                  <span className="absolute -top-5 left-0 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    {index === 0 ? originLabel : destinationLabel}
-                  </span>
-                )}
+        <div className="space-y-10">
+          {steps.map((step, index) => {
+            const isFirst = index === 0;
+            const isLast = index === steps.length - 1;
 
-                <div
-                  className={cn(
-                    "flex items-center justify-center w-14 h-14 rounded-xl",
-                    "bg-[var(--brand-primary)] text-white shadow-lg"
+            return (
+              <motion.div
+                key={index}
+                className="relative flex gap-5"
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                {/* Icon with badge */}
+                <div className="relative flex-shrink-0">
+                  {/* Origin/Destination label */}
+                  {(isFirst || isLast) && (
+                    <span className="absolute -top-6 left-0 text-xs font-bold uppercase tracking-widest text-[var(--brand-primary)]">
+                      {isFirst ? originLabel : destinationLabel}
+                    </span>
                   )}
-                >
-                  <DynamicIcon name={step.iconName} className="h-6 w-6" />
+
+                  {/* Glow */}
+                  <div className="absolute inset-0 bg-[var(--brand-primary)]/20 rounded-xl blur-lg scale-110" />
+
+                  {/* Main icon box */}
+                  <div
+                    className={cn(
+                      "relative flex items-center justify-center w-14 h-14 rounded-xl",
+                      "bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-accent)]",
+                      "text-white shadow-lg"
+                    )}
+                    style={{
+                      boxShadow: "0 8px 24px -8px rgba(255, 70, 0, 0.4)",
+                    }}
+                  >
+                    <DynamicIcon name={step.iconName} className="h-6 w-6" />
+                  </div>
+
+                  {/* Step number badge */}
+                  <div className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-[var(--bg)] border-2 border-[var(--brand-accent)] text-[var(--brand-accent)] text-xs font-black shadow-md">
+                    {index + 1}
+                  </div>
                 </div>
 
-                {/* Step number */}
-                <div className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--brand-accent)] text-white text-xs font-bold">
-                  {index + 1}
+                {/* Content */}
+                <div className="flex-1 pt-2">
+                  <h4 className="font-display text-base font-bold text-[var(--text)] mb-1">
+                    {step.title}
+                  </h4>
+                  <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                    {step.description}
+                  </p>
                 </div>
-              </div>
-
-              {/* Content */}
-              <div className="flex-1 pt-1">
-                <h4 className="font-display text-lg font-bold text-[var(--text)] mb-1">
-                  {step.title}
-                </h4>
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </div>
