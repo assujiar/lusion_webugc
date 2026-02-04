@@ -129,12 +129,12 @@ export function Header({ locale, dictionary }: HeaderProps) {
           />
         )}
 
-        <div className="container-custom">
-          <div className="flex h-16 items-center justify-between">
-            {/* Logo */}
+        <div className="container-custom !px-4 lg:!px-6">
+          <div className="flex h-16 items-center justify-between relative">
+            {/* Logo - Left (flush to edge) */}
             <Link
               href={`/${locale}`}
-              className="flex items-center gap-2 font-display text-xl font-bold group"
+              className="flex items-center gap-2 font-display text-xl font-bold group z-10 -ml-1"
             >
               <motion.div
                 whileHover={!prefersReducedMotion ? { scale: 1.1, rotate: -5 } : undefined}
@@ -149,8 +149,8 @@ export function Header({ locale, dictionary }: HeaderProps) {
               </span>
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1 relative">
+            {/* Desktop Navigation - Centered */}
+            <nav className="hidden lg:flex items-center gap-1 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
               {navItems.map((item, index) => (
                 <motion.div
                   key={item.href}
@@ -211,7 +211,31 @@ export function Header({ locale, dictionary }: HeaderProps) {
             </nav>
 
             {/* Right Side Actions */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 z-10">
+              {/* CTA Buttons - Desktop (First in order) */}
+              <div className="hidden md:flex items-center gap-2">
+                <motion.a
+                  href="https://wa.me/6281234567890"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                  whileHover={!prefersReducedMotion ? { scale: 1.02, y: -2 } : undefined}
+                  whileTap={!prefersReducedMotion ? { scale: 0.98 } : undefined}
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span className="hidden lg:inline">{t.common.whatsapp}</span>
+                </motion.a>
+                <motion.div
+                  whileHover={!prefersReducedMotion ? { scale: 1.02, y: -2 } : undefined}
+                  whileTap={!prefersReducedMotion ? { scale: 0.98 } : undefined}
+                >
+                  <Link href={`/${locale}/quote`} className="btn btn-primary btn-sm">
+                    <FileText className="h-4 w-4" />
+                    <span className="hidden lg:inline">{t.common.requestQuote}</span>
+                  </Link>
+                </motion.div>
+              </div>
+
               {/* Exploration Mode Toggle - Desktop Only */}
               {!prefersReducedMotion && (
                 <motion.button
@@ -241,30 +265,6 @@ export function Header({ locale, dictionary }: HeaderProps) {
 
               {/* Theme Toggle */}
               <ThemeToggle />
-
-              {/* CTA Buttons - Desktop */}
-              <div className="hidden md:flex items-center gap-2">
-                <motion.a
-                  href="https://wa.me/6281234567890"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary btn-sm"
-                  whileHover={!prefersReducedMotion ? { scale: 1.02, y: -2 } : undefined}
-                  whileTap={!prefersReducedMotion ? { scale: 0.98 } : undefined}
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  <span className="hidden lg:inline">{t.common.whatsapp}</span>
-                </motion.a>
-                <motion.div
-                  whileHover={!prefersReducedMotion ? { scale: 1.02, y: -2 } : undefined}
-                  whileTap={!prefersReducedMotion ? { scale: 0.98 } : undefined}
-                >
-                  <Link href={`/${locale}/quote`} className="btn btn-primary btn-sm">
-                    <FileText className="h-4 w-4" />
-                    <span className="hidden lg:inline">{t.common.requestQuote}</span>
-                  </Link>
-                </motion.div>
-              </div>
 
               {/* Mobile Menu Button */}
               <motion.button
