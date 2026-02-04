@@ -21,8 +21,7 @@ export default function AdminLoginPage() {
     setError(null);
 
     try {
-      // TODO: Implement Supabase auth
-      // For now, simulate login
+      // Auth implementation pending - using simulated login
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
       // Redirect to admin dashboard
