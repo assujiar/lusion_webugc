@@ -1,23 +1,31 @@
+"use client";
+
 import Link from "next/link";
-import {
-  Package,
-  Mail,
-  Phone,
-  MapPin,
-  Facebook,
-  Instagram,
-  Linkedin,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { Package, Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import type { Locale, Dictionary } from "@/lib/i18n";
+import { useUIStore } from "@/lib/stores/ui-store";
+import { IndustrialGrid } from "@/components/core/industrial-grid";
+import { BlobCluster } from "@/components/core/blob-cluster";
+import { cn } from "@/lib/utils";
+import { transitions, fadeInUp, staggerContainer } from "@/lib/motion";
 
 interface FooterProps {
   locale: Locale;
   dictionary: Dictionary;
 }
 
+// Social icons with staggered bobbing
+const socialLinks = [
+  { icon: Facebook, href: "https://facebook.com", label: "Facebook" },
+  { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
+];
+
 export function Footer({ locale, dictionary }: FooterProps) {
   const t = dictionary;
   const currentYear = new Date().getFullYear();
+  const { prefersReducedMotion, isMobile } = useUIStore();
 
   const quickLinks = [
     { href: `/${locale}`, label: t.common.home },
@@ -35,113 +43,152 @@ export function Footer({ locale, dictionary }: FooterProps) {
   ];
 
   return (
-    <footer className="border-t border-[var(--border-default)] bg-[var(--bg-subtle)]">
+    <footer className="relative border-t border-[var(--border-default)] bg-[var(--bg-subtle)] overflow-hidden">
+      {/* Background Effects */}
+      {!isMobile && !prefersReducedMotion && (
+        <>
+          <IndustrialGrid
+            className="absolute inset-0 opacity-30"
+            variant="subtle"
+            scrollAnimated={false}
+          />
+          <BlobCluster variant="footer" className="opacity-40" />
+        </>
+      )}
+
       {/* Main Footer */}
-      <div className="container-custom py-12 lg:py-16">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <div className="container-custom py-12 lg:py-16 relative z-10">
+        <motion.div
+          className="grid gap-8 md:grid-cols-2 lg:grid-cols-4"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={staggerContainer}
+        >
           {/* Brand Column */}
-          <div className="lg:col-span-1">
+          <motion.div className="lg:col-span-1" variants={fadeInUp}>
             <Link
               href={`/${locale}`}
-              className="flex items-center gap-2 font-display text-xl font-bold mb-4"
+              className="flex items-center gap-2 font-display text-xl font-bold mb-4 group"
             >
-              <Package className="h-7 w-7 text-[var(--brand-primary)]" />
+              <motion.div
+                whileHover={!prefersReducedMotion ? { scale: 1.1, rotate: -5 } : undefined}
+                transition={transitions.spring}
+              >
+                <Package className="h-7 w-7 text-[var(--brand-primary)]" />
+              </motion.div>
               <span>
                 <span className="text-gradient">UGC</span>
-                <span className="text-[var(--text-secondary)] font-medium">
-                  {" "}
-                  Cargo
-                </span>
+                <span className="text-[var(--text-secondary)] font-medium"> Cargo</span>
               </span>
             </Link>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
               {t.footer.description}
             </p>
-            {/* Social Links */}
+
+            {/* Social Links with Bobbing Animation */}
             <div className="flex gap-3">
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg border border-[var(--border-default)] text-[var(--text-muted)] hover:text-[var(--brand-primary)] hover:border-[var(--brand-primary)] transition-all duration-200"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg border border-[var(--border-default)] text-[var(--text-muted)] hover:text-[var(--brand-primary)] hover:border-[var(--brand-primary)] transition-all duration-200"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg border border-[var(--border-default)] text-[var(--text-muted)] hover:text-[var(--brand-primary)] hover:border-[var(--brand-primary)] transition-all duration-200"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
+              {socialLinks.map((social, index) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    "p-2 rounded-lg border border-[var(--border-default)]",
+                    "text-[var(--text-muted)] hover:text-[var(--brand-primary)]",
+                    "hover:border-[var(--brand-primary)] transition-all duration-200",
+                    "hover-glow"
+                  )}
+                  aria-label={social.label}
+                  whileHover={!prefersReducedMotion ? { scale: 1.1, y: -4 } : undefined}
+                  whileTap={!prefersReducedMotion ? { scale: 0.95 } : undefined}
+                  animate={
+                    !prefersReducedMotion && !isMobile
+                      ? {
+                          y: [0, -6, 0],
+                        }
+                      : undefined
+                  }
+                  transition={{
+                    y: {
+                      duration: 2,
+                      repeat: Infinity,
+                      repeatType: "reverse",
+                      delay: index * 0.3,
+                      ease: "easeInOut",
+                    },
+                  }}
+                >
+                  <social.icon className="h-5 w-5" />
+                </motion.a>
+              ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Quick Links */}
-          <div>
-            <h3 className="font-display text-base font-semibold mb-4">
-              {t.footer.quickLinks}
-            </h3>
+          <motion.div variants={fadeInUp} custom={1}>
+            <h3 className="font-display text-base font-semibold mb-4">{t.footer.quickLinks}</h3>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
-                <li key={link.href}>
+                <motion.li
+                  key={link.href}
+                  whileHover={!prefersReducedMotion ? { x: 4 } : undefined}
+                  transition={transitions.smooth}
+                >
                   <Link
                     href={link.href}
-                    className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200"
+                    className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200 inline-block fluid-underline"
                   >
                     {link.label}
                   </Link>
-                </li>
+                </motion.li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Services */}
-          <div>
-            <h3 className="font-display text-base font-semibold mb-4">
-              {t.common.services}
-            </h3>
+          <motion.div variants={fadeInUp} custom={2}>
+            <h3 className="font-display text-base font-semibold mb-4">{t.common.services}</h3>
             <ul className="space-y-3">
               {serviceLinks.map((link) => (
-                <li key={link.href}>
+                <motion.li
+                  key={link.href}
+                  whileHover={!prefersReducedMotion ? { x: 4 } : undefined}
+                  transition={transitions.smooth}
+                >
                   <Link
                     href={link.href}
-                    className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200"
+                    className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200 inline-block fluid-underline"
                   >
                     {link.label}
                   </Link>
-                </li>
+                </motion.li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Contact Info */}
-          <div>
-            <h3 className="font-display text-base font-semibold mb-4">
-              {t.footer.contactUs}
-            </h3>
+          <motion.div variants={fadeInUp} custom={3}>
+            <h3 className="font-display text-base font-semibold mb-4">{t.footer.contactUs}</h3>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3">
+              <motion.li
+                className="flex items-start gap-3"
+                whileHover={!prefersReducedMotion ? { x: 4 } : undefined}
+                transition={transitions.smooth}
+              >
                 <MapPin className="h-5 w-5 text-[var(--brand-primary)] shrink-0 mt-0.5" />
                 <span className="text-sm text-[var(--text-muted)]">
                   Jl. Raya Industri No. 123
                   <br />
                   Jakarta Utara, 14450
                 </span>
-              </li>
-              <li className="flex items-center gap-3">
+              </motion.li>
+              <motion.li
+                className="flex items-center gap-3"
+                whileHover={!prefersReducedMotion ? { x: 4 } : undefined}
+                transition={transitions.smooth}
+              >
                 <Phone className="h-5 w-5 text-[var(--brand-primary)] shrink-0" />
                 <a
                   href="tel:+6281234567890"
@@ -149,8 +196,12 @@ export function Footer({ locale, dictionary }: FooterProps) {
                 >
                   +62 812-3456-7890
                 </a>
-              </li>
-              <li className="flex items-center gap-3">
+              </motion.li>
+              <motion.li
+                className="flex items-center gap-3"
+                whileHover={!prefersReducedMotion ? { x: 4 } : undefined}
+                transition={transitions.smooth}
+              >
                 <Mail className="h-5 w-5 text-[var(--brand-primary)] shrink-0" />
                 <a
                   href="mailto:info@ugcargo.com"
@@ -158,33 +209,44 @@ export function Footer({ locale, dictionary }: FooterProps) {
                 >
                   info@ugcargo.com
                 </a>
-              </li>
+              </motion.li>
             </ul>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-[var(--border-default)]">
+      <div className="border-t border-[var(--border-default)] relative z-10">
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-sm text-[var(--text-muted)]">
+            <motion.p
+              className="text-sm text-[var(--text-muted)]"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+            >
               {t.footer.copyright.replace("{year}", String(currentYear))}
-            </p>
-            <div className="flex gap-6">
+            </motion.p>
+            <motion.div
+              className="flex gap-6"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+            >
               <Link
                 href={`/${locale}/privacy`}
-                className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200"
+                className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200 fluid-underline"
               >
                 {t.footer.privacyPolicy}
               </Link>
               <Link
                 href={`/${locale}/terms`}
-                className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200"
+                className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200 fluid-underline"
               >
                 {t.footer.termsOfService}
               </Link>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

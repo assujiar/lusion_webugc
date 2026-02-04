@@ -1,10 +1,12 @@
 # Project Progress Log
 
 ## Phase 1: Bootstrap Next.js 16 Foundation
+
 **Date**: Initial setup
 **Commit**: `294b7ab`
 
 ### Summary
+
 - Initialized Next.js 16 project with TypeScript
 - Configured Tailwind CSS v4 with PostCSS
 - Set up ESLint, Prettier, Husky for code quality
@@ -12,6 +14,7 @@
 - Created basic project structure
 
 ### Files Created
+
 - `app/layout.tsx` - Root layout
 - `app/page.tsx` - Home page
 - `app/globals.css` - Global styles
@@ -24,21 +27,25 @@
 ---
 
 ## Phase 2: i18n + Dual-Theme Design Systems + Lufga + Palette + Global Layout
+
 **Date**: 2026-02-03
 **Commit**: (current)
 
 ### Summary
+
 Implemented bilingual website foundation with dual-theme system that provides two distinct UI styles (not just color swaps). Set up typography with Lufga font, locked brand color palette, and created global layout with header/footer.
 
 ### Key Decisions
 
 #### i18n Approach
+
 - **Subpath routing**: `/id/*` and `/en/*` segments
 - **Middleware**: Auto-redirect based on `Accept-Language` header, default to `/id`
 - **Dictionary system**: JSON files with typed keys, server-safe translator function
 - **Why this approach**: Simple, SEO-friendly, no external dependencies
 
 #### Theme Approach
+
 - **Library**: `next-themes` with class-based theming
 - **Classes**: `theme-light` and `theme-dark` on `<html>`
 - **Design philosophy**: Two distinct design systems, not just color swaps
@@ -52,12 +59,14 @@ Implemented bilingual website foundation with dual-theme system that provides tw
   - Tables: Different header treatments
 
 #### Token System
+
 - CSS variables defined in `globals.css`
 - Theme-specific values under `.theme-light` and `.theme-dark`
 - Semantic naming: `--brand-primary`, `--surface-card`, `--text-muted`, etc.
 - All brand colors use fixed HEX values as specified
 
 #### Font Setup
+
 - **Font**: Lufga (local files in `/components/fonts/`)
 - **Implementation**: `next/font/local` with all weights (100-900) + italics
 - **Variables**: `--font-sans` for body, `--font-display` for headings
@@ -66,6 +75,7 @@ Implemented bilingual website foundation with dual-theme system that provides tw
 ### Files Created/Modified
 
 #### New Files
+
 - `middleware.ts` - i18n routing middleware
 - `lib/i18n/config.ts` - i18n configuration
 - `lib/i18n/dictionaries.ts` - Dictionary loader & translator
@@ -88,6 +98,7 @@ Implemented bilingual website foundation with dual-theme system that provides tw
 - `app/sitemap.ts` - sitemap.xml generation
 
 #### Modified Files
+
 - `app/layout.tsx` - Updated to use Lufga fonts, minimal root layout
 - `app/globals.css` - Complete rewrite with:
   - Brand color palette
@@ -99,6 +110,7 @@ Implemented bilingual website foundation with dual-theme system that provides tw
 - `README.md` - Updated with i18n, theme, font documentation
 
 #### Deleted Files
+
 - `app/page.tsx` - Replaced with `app/[locale]/page.tsx`
 - `components/layout/.gitkeep` - No longer needed
 
@@ -127,6 +139,7 @@ pnpm build
 ```
 
 ### Quality Gates Status
+
 - [x] `/id` and `/en` routes work
 - [x] Middleware redirect works correctly
 - [x] Theme toggle works without hydration warnings
@@ -140,21 +153,25 @@ pnpm build
 ---
 
 ## Phase 3: Marketing MVP Pages (Bilingual)
+
 **Date**: 2026-02-03
 **Commit**: (current)
 
 ### Summary
+
 Implemented bilingual marketing pages with reusable theme-aware components. Created index and detail pages for services and industries with static generation.
 
 ### Key Decisions
 
 #### Component Architecture
+
 - **Reusable marketing components** in `/components/marketing/`
 - **Theme-aware styling** using CSS class tokens from Phase 2
 - **Typography**: `font-display` (weight ≥700) for H1/H2/Hero, `font-sans` (weight 400-600) for body
 - **Data-driven pages**: Service/Industry data in `/lib/data/` with slug and icon mappings
 
 #### Page Structure
+
 - **Static generation** with `generateStaticParams()` for all dynamic routes
 - **Consistent layout**: Hero → Content sections → CTA
 - **Bilingual metadata** via dictionary system
@@ -162,6 +179,7 @@ Implemented bilingual marketing pages with reusable theme-aware components. Crea
 ### Files Created/Modified
 
 #### New Marketing Components (`/components/marketing/`)
+
 - `hero.tsx` - Reusable hero section with badge, CTAs, optional image
 - `proof-bar.tsx` - Certification proof bar with icons
 - `metrics-strip.tsx` - Key metrics display (shipments, countries, clients, on-time)
@@ -175,11 +193,13 @@ Implemented bilingual marketing pages with reusable theme-aware components. Crea
 - `index.ts` - Barrel exports
 
 #### New Data Files (`/lib/data/`)
+
 - `services.ts` - Service definitions with slugs, icons, dictionary keys
 - `industries.ts` - Industry definitions with slugs, icons, dictionary keys
 - `index.ts` - Barrel exports
 
 #### New Pages (`/app/[locale]/`)
+
 - `about/page.tsx` - Company story, vision, mission, values
 - `services/page.tsx` - Services index with all service cards
 - `services/[slug]/page.tsx` - Individual service detail pages
@@ -189,12 +209,14 @@ Implemented bilingual marketing pages with reusable theme-aware components. Crea
 - `contact/page.tsx` - Contact form and company info
 
 #### Modified Files
+
 - `app/[locale]/page.tsx` - Updated with full marketing sections (Hero, ProofBar, Metrics, Services, Industries, Process, CaseStudies, FAQ, CTA)
 - `messages/id.json` - Comprehensive Indonesian marketing copy
 - `messages/en.json` - Comprehensive English marketing copy
 - `lib/i18n/dictionaries.ts` - Expanded Dictionary type with all new sections
 
 ### Routes Generated
+
 ```
 /[locale]                        - Home page
 /[locale]/about                  - About page
@@ -239,6 +261,7 @@ pnpm build
 ```
 
 ### Quality Gates Status
+
 - [x] All pages render safely (both locales)
 - [x] Theme switch works on all pages
 - [x] Language switch works and maintains current page
@@ -251,13 +274,16 @@ pnpm build
 ---
 
 ## Design System Hardening
+
 **Date**: 2026-02-03
 **Commit**: (current)
 
 ### Summary
+
 Enhanced visual differentiation between light and dark themes. Added blob backdrop for hero sections and section-alt class for alternating backgrounds with theme-aware styling.
 
 ### Design Audit Findings
+
 - ✅ Lufga font properly configured via `next/font/local`
 - ✅ Brand colors correctly defined in CSS variables
 - ✅ Theme provider using `theme-light`/`theme-dark` classes
@@ -268,6 +294,7 @@ Enhanced visual differentiation between light and dark themes. Added blob backdr
 ### Key Changes
 
 #### New CSS Classes (`app/globals.css`)
+
 1. **`.page-stage`** - Rounded container wrapper for light theme
    - Light: Rounded corners, subtle border, gradient background, inset shadow
    - Dark: No special styling (content flows naturally)
@@ -281,16 +308,19 @@ Enhanced visual differentiation between light and dark themes. Added blob backdr
    - Dark: Background with subtle radial gradient overlays
 
 #### Component Updates
+
 - **Hero**: Replaced static gradient orb with `.blob-backdrop`
 - **FAQ**: Removed inline background (now controlled by parent)
 - **ProcessSteps, CTASection, CaseStudyTeaser**: Updated to `font-extrabold` for H2
 
 #### Page Updates (All Phase 3 pages)
+
 - Replaced `bg-[var(--bg-subtle)]` with `section-alt relative`
 - Added `relative z-10` to content containers for proper z-index
 - Updated H2 headings from `font-bold` to `font-extrabold`
 
 ### Files Modified
+
 - `app/globals.css` - Added page-stage, blob-backdrop, section-alt classes
 - `components/marketing/hero.tsx` - Use blob-backdrop
 - `components/marketing/faq.tsx` - Remove inline background
@@ -308,15 +338,16 @@ Enhanced visual differentiation between light and dark themes. Added blob backdr
 
 ### Visual Differences (Light vs Dark)
 
-| Element | Light Theme | Dark Theme |
-|---------|-------------|------------|
-| Hero Background | Clean gradient + subtle blobs | Deep gradient + vibrant glowing blobs |
-| Section Alt | Subtle gray background | Dark surface + radial gradient overlay |
-| H2 Headings | font-extrabold, crisp | font-extrabold, slight glow potential |
-| Cards | White + soft border + shadow | Glass effect + backdrop blur + glow on hover |
-| Buttons | Solid + subtle shadow | Solid + glow effect |
+| Element         | Light Theme                   | Dark Theme                                   |
+| --------------- | ----------------------------- | -------------------------------------------- |
+| Hero Background | Clean gradient + subtle blobs | Deep gradient + vibrant glowing blobs        |
+| Section Alt     | Subtle gray background        | Dark surface + radial gradient overlay       |
+| H2 Headings     | font-extrabold, crisp         | font-extrabold, slight glow potential        |
+| Cards           | White + soft border + shadow  | Glass effect + backdrop blur + glow on hover |
+| Buttons         | Solid + subtle shadow         | Solid + glow effect                          |
 
 ### Quality Gates Status
+
 - [x] Light theme feels clean, crisp, professional
 - [x] Dark theme feels glassy, glowing, premium
 - [x] All colors from brand palette
@@ -328,10 +359,12 @@ Enhanced visual differentiation between light and dark themes. Added blob backdr
 ---
 
 ## Phase 4: Smart Quote Wizard + Lead Capture
+
 **Date**: 2026-02-03
 **Commit**: (current)
 
 ### Summary
+
 Implemented multi-step Quote Wizard for capturing qualified B2B leads. Features include UTM tracking end-to-end, email notifications via Resend, anti-spam measures (honeypot + rate limiting), and Supabase database storage.
 
 ### Database Schema (`public.leads`)
@@ -395,23 +428,25 @@ Step 4: Contact + Estimate
 
 ### Estimate Calculation Rules (Dummy)
 
-| Service Type | Min (IDR) | Max (IDR) |
-|--------------|-----------|-----------|
-| International | 5,000,000 | 50,000,000 |
-| Domestic | 500,000 | 10,000,000 |
+| Service Type    | Min (IDR)  | Max (IDR)   |
+| --------------- | ---------- | ----------- |
+| International   | 5,000,000  | 50,000,000  |
+| Domestic        | 500,000    | 10,000,000  |
 | Project/Special | 10,000,000 | 100,000,000 |
-| B3 (Hazardous) | 8,000,000 | 80,000,000 |
-| Medical | 3,000,000 | 30,000,000 |
+| B3 (Hazardous)  | 8,000,000  | 80,000,000  |
+| Medical         | 3,000,000  | 30,000,000  |
 
-*Note: These are placeholder values. Actual quotes require review by sales team.*
+_Note: These are placeholder values. Actual quotes require review by sales team._
 
 ### UTM Tracking
 
 **Captured Parameters:**
+
 - `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`
 - `gclid` (Google Ads), `fbclid` (Facebook Ads)
 
 **Behavior:**
+
 - Captured on page load via URL parameters
 - Persisted in localStorage for 30 days
 - URL params override stored params
@@ -427,7 +462,7 @@ Step 4: Contact + Estimate
 1. **User Confirmation**: Sent to lead's email with request summary
 2. **Internal Notification**: Sent to sales/marketing team
 
-*Note: If Resend is not configured, lead is still saved. Emails are logged as warnings.*
+_Note: If Resend is not configured, lead is still saved. Emails are logged as warnings._
 
 ### Environment Variables
 
@@ -445,6 +480,7 @@ INTERNAL_NOTIFICATION_EMAIL=sales@ugcargo.co.id,marketing@ugcargo.co.id
 ### Files Created
 
 **Core Infrastructure:**
+
 - `supabase/migrations/20260203_create_leads_table.sql` - Database migration
 - `lib/supabase/server.ts` - Server-side Supabase client
 - `lib/supabase/index.ts` - Exports
@@ -454,6 +490,7 @@ INTERNAL_NOTIFICATION_EMAIL=sales@ugcargo.co.id,marketing@ugcargo.co.id
 - `lib/validations/quote.ts` - Zod schemas
 
 **Components:**
+
 - `components/providers/utm-provider.tsx` - UTM capture provider
 - `components/quote/quote-wizard.tsx` - Main wizard component
 - `components/quote/quote-success.tsx` - Success screen
@@ -463,6 +500,7 @@ INTERNAL_NOTIFICATION_EMAIL=sales@ugcargo.co.id,marketing@ugcargo.co.id
 - `components/quote/steps/step4-contact.tsx` - Contact + estimate
 
 **Pages:**
+
 - `app/[locale]/quote/page.tsx` - Quote page
 - `app/[locale]/quote/actions.ts` - Server action
 
@@ -488,6 +526,7 @@ INTERNAL_NOTIFICATION_EMAIL=sales@ugcargo.co.id,marketing@ugcargo.co.id
 ```
 
 ### Quality Gates Status
+
 - [x] Quote wizard end-to-end (submit → Supabase)
 - [x] UTM parameters captured and stored
 - [x] Service role key not exposed to client
@@ -503,11 +542,13 @@ INTERNAL_NOTIFICATION_EMAIL=sales@ugcargo.co.id,marketing@ugcargo.co.id
 ## Next Steps (Future Phases)
 
 ### Phase 5: CMS Integration
+
 - Content management setup
 - Blog/news section
 - Dynamic service pages
 
 ### Phase 6: Performance & Analytics
+
 - Image optimization
 - Core Web Vitals tuning
 - Google Analytics integration
@@ -516,10 +557,12 @@ INTERNAL_NOTIFICATION_EMAIL=sales@ugcargo.co.id,marketing@ugcargo.co.id
 ---
 
 ## Phase 5: Cinematic Experimental UI Foundation
+
 **Date**: 2026-02-04
 **Commit**: (current)
 
 ### Summary
+
 Transformed the website from a standard company profile into a cinematic industrial experience. Implemented progressive enhancement with 3D visuals (desktop), scroll-driven animations, and depth-based design system while maintaining accessibility and mobile performance.
 
 ### Design Philosophy Applied
@@ -532,6 +575,7 @@ Transformed the website from a standard company profile into a cinematic industr
 ### Core Infrastructure
 
 #### Zustand UI State Store (`lib/stores/ui-store.ts`)
+
 - Device detection: isMobile, isTablet, isDesktop
 - Feature flags: supportsWebGL, prefersReducedMotion
 - Scroll tracking: scrollY, scrollDirection, scrollProgress
@@ -539,12 +583,14 @@ Transformed the website from a standard company profile into a cinematic industr
 - `useShouldEnhance()` hook for progressive enhancement decisions
 
 #### Device Provider (`components/providers/device-provider.tsx`)
+
 - Screen width detection on mount/resize
 - WebGL capability detection
 - Reduced motion preference detection
 - Reactive Zustand store updates
 
 #### Smooth Scroll Provider (`components/providers/smooth-scroll-provider.tsx`)
+
 - Lenis smooth scroll integration
 - Auto-disabled on mobile (native scroll)
 - Auto-disabled for prefers-reduced-motion
@@ -555,16 +601,17 @@ Transformed the website from a standard company profile into a cinematic industr
 
 Abstract visualization representing global logistics:
 
-| Component | Purpose |
-|-----------|---------|
-| LogisticsGrid | Perspective grid = global trade infrastructure |
-| RouteArc | Animated arcs = shipping routes with pulsing |
-| FloatingContainer | Cargo containers with float animation |
-| ParticleField | 200 particles for atmospheric depth |
-| GlassSphere | Central sphere = global connectivity |
-| CameraController | Subtle scroll-linked camera movement |
+| Component         | Purpose                                        |
+| ----------------- | ---------------------------------------------- |
+| LogisticsGrid     | Perspective grid = global trade infrastructure |
+| RouteArc          | Animated arcs = shipping routes with pulsing   |
+| FloatingContainer | Cargo containers with float animation          |
+| ParticleField     | 200 particles for atmospheric depth            |
+| GlassSphere       | Central sphere = global connectivity           |
+| CameraController  | Subtle scroll-linked camera movement           |
 
 **Progressive Enhancement:**
+
 - Only renders on desktop with WebGL
 - Returns null on mobile/tablet
 - Respects prefers-reduced-motion
@@ -572,6 +619,7 @@ Abstract visualization representing global logistics:
 ### Cinematic Components
 
 #### HeroCinematic (`components/cinematic/hero-cinematic.tsx`)
+
 - Full viewport with 3D background
 - TextReveal: Staggered word-by-word animation
 - Scroll-based parallax (desktop only)
@@ -580,6 +628,7 @@ Abstract visualization representing global logistics:
 - Falls back to blob backdrop on mobile
 
 #### ProcessCinematic (`components/cinematic/process-cinematic.tsx`)
+
 - Vertical timeline on mobile/tablet
 - Horizontal timeline on desktop (sticky)
 - GSAP ScrollTrigger for progress tracking
@@ -587,18 +636,21 @@ Abstract visualization representing global logistics:
 - Animated connecting lines
 
 #### MetricsCinematic (`components/cinematic/metrics-cinematic.tsx`)
+
 - AnimatedNumber: Spring-animated counters
 - Cards with gradient accents
 - Scroll-triggered reveals
 - GSAP parallax on background
 
 #### ServiceCardCinematic (`components/cinematic/service-card-cinematic.tsx`)
+
 - 3D tilt effect on hover (desktop)
 - Mouse-tracked rotation via Framer springs
 - Glowing orb behind icon
 - Animated bottom gradient line
 
 #### CTACinematic (`components/cinematic/cta-cinematic.tsx`)
+
 - Dark industrial background
 - Animated gradient orbs
 - Glass card with backdrop blur
@@ -608,23 +660,31 @@ Abstract visualization representing global logistics:
 ### CSS Enhancements (`app/globals.css`)
 
 #### Lenis Integration
+
 ```css
-html.lenis { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
 ```
 
 #### New Animation Utilities
+
 - `.animate-reveal-up`: Cubic-bezier reveal
 - `.animate-reveal-scale`: Scale-in reveal
 - `.stagger-1` to `.stagger-5`: Animation delays
 
 #### Depth & Glass Layers
+
 - `.glass-depth-1/2/3`: Progressive blur levels
 - `.industrial-grid`: Brand-colored grid overlay
 - `.noise-overlay`: Subtle texture
 - `.text-cinematic`: Theme-aware text shadow
 
 #### Performance
+
 - `.gpu-accelerated`: Force GPU compositing
 - `@media (prefers-reduced-motion)`: Disable all motion
 
@@ -668,6 +728,7 @@ lib/
 ### How to Test
 
 #### Desktop Experience
+
 1. Open http://localhost:3000/en in Chrome/Firefox
 2. Verify 3D scene loads in hero
 3. Scroll slowly - observe parallax/reveals
@@ -675,6 +736,7 @@ lib/
 5. Check process section timeline animation
 
 #### Mobile Experience
+
 1. Open in mobile viewport
 2. Verify NO 3D scene (performance)
 3. Verify smooth native scroll
@@ -682,12 +744,14 @@ lib/
 5. Check vertical process timeline
 
 #### Reduced Motion
+
 1. Enable "Reduce motion" in OS settings
 2. Reload page
 3. Verify NO animations
 4. Verify all content instantly visible
 
 #### Performance Checks
+
 ```bash
 npm run build
 # Lighthouse audit target:
@@ -696,6 +760,7 @@ npm run build
 ```
 
 ### Quality Gates Status
+
 - [x] Desktop: cinematic, premium feel
 - [x] Mobile: fast, elegant, no broken UX
 - [x] No CLS issues
@@ -704,5 +769,276 @@ npm run build
 - [x] All motion has purpose
 - [x] Reduced motion fully supported
 - [x] `npm run build` passes
+
+---
+
+## Enhancement Cycle Phase 1-2: Playful Industrial Foundation
+
+**Date**: 2026-02-04
+**Commit**: (current)
+
+### Summary
+
+Initiated Enhancement Cycle to transform the "safe" UI into a more stunning, playful, and anti-mainstream experience while maintaining brand consistency, SEO strength, and accessibility. This phase establishes the motion foundations, extended design tokens, cinematic preloader, exploration mode navigation, and organic background effects.
+
+### Design Goals
+
+- **Premium but Playful**: Unexpected delights in micro-interactions
+- **Cinematic Transitions**: Page transitions feel like movie scenes
+- **Non-boring Layouts**: Visual surprise without sacrificing usability
+- **Industrial yet Organic**: Grid morph + blob clusters = playful industrial
+
+### Phase 1: Motion Foundations + Extended Tokens
+
+#### Dependencies Added
+
+```json
+{
+  "@headlessui/react": "^2.2.0",
+  "react-markdown": "^10.1.0",
+  "rehype-sanitize": "^6.0.0"
+}
+```
+
+#### New State Store (`lib/stores/ui-playful-store.ts`)
+
+Extended Zustand store with:
+
+- **Preloader state**: `showPreloader`, `preloaderProgress`, `hasSeenPreloader`
+- **Exploration mode**: `isExplorationMode`, `explorationTransitioning`
+- **3D capabilities**: `supports3D`, `webglTier` (0-3), `gpuInfo`
+- **Motion intensity**: `none | reduced | normal | enhanced`
+- **Background effects**: `blobsEnabled`, `gridMorphEnabled`, `noiseEnabled`
+- **Interaction tracking**: `cursorPosition`, `isPointerActive`
+
+Utility hooks:
+
+- `useShouldEnablePlayful()`: Determines feature enablement
+- `useDetectWebGLCapabilities()`: Auto-detects GPU tier
+
+#### Motion Utilities (`lib/motion.ts`)
+
+GSAP + Framer Motion utility library:
+
+**GSAP Helpers:**
+
+- `easing`: Preset easings (cinematic, elastic, expo, back)
+- `createTimeline()`: Preconfigured timeline factory
+- `staggerReveal()`: Staggered element reveals
+- `scrollReveal()`: ScrollTrigger-based reveals
+- `parallax()`: Scroll-linked parallax effect
+
+**Framer Motion Variants:**
+
+- `fadeInUp`, `scaleIn`, `slideInLeft/Right`
+- `blurReveal`: Premium blur-to-clear effect
+- `staggerContainer`, `staggerContainerFast`
+- `letterReveal`, `wordReveal`: Text animation variants
+
+**Transition Presets:**
+
+- `smooth`, `spring`, `springBouncy`, `springStiff`
+- `cinematic`, `slow`, `pageEnter`, `pageExit`
+
+**Micro-interactions:**
+
+- `hoverScale`, `hoverScaleLarge`, `tapScale`, `hoverLift`, `hoverGlow`
+
+#### Extended CSS Tokens (`app/globals.css`)
+
+New organic background tokens:
+
+```css
+:root {
+  /* Noise opacity */
+  --noise-opacity-light: 0.015;
+  --noise-opacity-dark: 0.03;
+
+  /* Blob sizes */
+  --blob-size-xs: 150px;
+  --blob-size-sm: 250px;
+  --blob-size-md: 400px;
+  --blob-size-lg: 600px;
+  --blob-size-xl: 800px;
+
+  /* Grid morph */
+  --grid-morph-speed: 20s;
+  --grid-morph-intensity: 1;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, ...);
+  --gradient-accent: linear-gradient(135deg, ...);
+  --gradient-warm: linear-gradient(135deg, ...);
+  --gradient-dark-surface: ...;
+  --gradient-dark-glow: ...;
+
+  /* Blob colors */
+  --blob-color-primary: rgba(255, 70, 0, 0.12);
+  --blob-color-accent: rgba(255, 159, 28, 0.1);
+  --blob-color-secondary: rgba(227, 89, 53, 0.08);
+
+  /* Timing */
+  --timing-fast/normal/slow/cinematic
+  --preloader-duration: 2s;
+  --preloader-exit-duration: 0.6s;
+}
+```
+
+New utility classes:
+
+- `.noise-layer`: SVG noise texture overlay
+- `.grid-morph`: Animated industrial grid (scale/skew/rotate)
+- `.blob-cluster`: Container for floating blobs
+- `.skeleton-*`: Playful skeleton loaders
+- `.fluid-underline`: Animated hover underline
+- `.hover-glow`: Dark theme glow on hover
+- `.bobbing`: Float animation for icons
+- `.magnetic-hover`: Magnetic cursor effect
+
+### Phase 2: Nav Transformation + Playful Skeleton
+
+#### Preloader (`components/core/preloader.tsx`)
+
+Cinematic preloader inspired by Cartier/Aramco:
+
+- GSAP timeline animation
+- Logo transforms into logistics lines spreading outward
+- Progress bar indicator
+- Only shows once per session (Zustand persisted)
+- Respects `prefers-reduced-motion`
+- ~2 second duration, satisfying exit transition
+
+#### PlayfulProvider (`components/providers/playful-provider.tsx`)
+
+New provider that:
+
+- Initializes WebGL capability detection
+- Manages preloader lifecycle
+- Coordinates with Lenis smooth scroll
+
+#### Animated Header (`components/layout/header.tsx`)
+
+Enhanced with:
+
+- Scroll-based opacity/blur transitions
+- Glowing progress line indicator
+- Fluid underline on nav hover
+- Logo micro-interaction (scale/rotate)
+- Animated mobile menu (icon rotation)
+- **Exploration Mode**: Nav items scatter across screen
+
+##### Exploration Mode
+
+Experimental navigation feature:
+
+- Toggle via compass icon (desktop only)
+- Nav items animate to scattered positions
+- Full-screen backdrop with blur
+- Click item or press Escape to exit
+- Accessibility: optional, keyboard navigable
+
+#### Animated Footer (`components/layout/footer.tsx`)
+
+Enhanced with:
+
+- Industrial grid background
+- Blob cluster overlay
+- Bobbing social icons
+- Staggered reveal animations
+- Hover shift on links
+
+#### Blob Cluster (`components/core/blob-cluster.tsx`)
+
+Animated gradient blobs component:
+
+- Preset variants: `default`, `hero`, `subtle`, `footer`
+- Custom blob configuration support
+- Automatic disable on mobile/reduced motion
+- Uses Framer Motion for smooth animation
+
+#### Industrial Grid (`components/core/industrial-grid.tsx`)
+
+Animated grid background:
+
+- GSAP ScrollTrigger integration
+- Scale/skew transforms on scroll
+- Variants: `default`, `subtle`, `intense`
+- Parallax-capable via `ScrollGrid` component
+
+#### Skeleton Loaders (`components/core/skeleton.tsx`)
+
+Playful loading states:
+
+- `Skeleton`: Base with shimmer
+- `TextSkeleton`: Line placeholders
+- `CardSkeleton`: Card loading state
+- `AvatarSkeleton`: Circle placeholder
+- `GridSkeleton`: Grid of skeletons
+- `HeroSkeleton`: Full hero placeholder
+- `PageSkeleton`: Complete page loading
+- `skeleton-playful`: Blob-pulse variant
+
+### File Structure
+
+```
+components/
+├── core/
+│   ├── index.ts
+│   ├── preloader.tsx
+│   ├── blob-cluster.tsx
+│   ├── industrial-grid.tsx
+│   └── skeleton.tsx
+├── providers/
+│   └── playful-provider.tsx (new)
+lib/
+├── motion.ts (new)
+└── stores/
+    └── ui-playful-store.ts (new)
+```
+
+### How to Test
+
+```bash
+# Install dependencies
+pnpm install
+
+# Run dev server
+pnpm dev
+
+# Test preloader
+# - Clear session storage
+# - Refresh page
+# - Verify logo → lines → exit animation
+
+# Test exploration mode (desktop)
+# - Click compass icon in header
+# - Verify nav items scatter
+# - Click item or press Escape
+
+# Test animations
+# - Scroll through pages
+# - Verify header glow line
+# - Verify footer blob/grid effects
+# - Verify skeleton loaders on slow network
+
+# Test reduced motion
+# - Enable OS setting
+# - Verify all animations disabled
+# - Content still visible/functional
+
+# Build verification
+pnpm build
+```
+
+### Quality Gates Status
+
+- [x] Build passes (`pnpm build`)
+- [x] New tokens don't conflict with existing
+- [x] Preloader ≤2s, non-blocking on reduced motion
+- [x] Exploration mode keyboard accessible
+- [x] Blobs/grid disabled on mobile
+- [x] Skeleton loaders functional
+- [x] State store doesn't break existing features
+- [x] Header/footer animations smooth
 
 ---
