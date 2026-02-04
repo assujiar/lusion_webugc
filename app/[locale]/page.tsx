@@ -1,18 +1,16 @@
 import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
 import { OrganizationJsonLd, LocalBusinessJsonLd } from "@/components/seo";
 import { notFound } from "next/navigation";
+import { ProofBar, FAQ } from "@/components/marketing";
+import { CTACinematic } from "@/components/cinematic";
 import {
-  ProofBar,
-  CaseStudyTeaser,
-  FAQ,
-} from "@/components/marketing";
-import {
-  HeroCinematic,
-  ProcessCinematic,
-  MetricsCinematic,
-  ServicesSectionCinematic,
-  CTACinematic,
-} from "@/components/cinematic";
+  HeroCinematicV2,
+  JourneyTimeline,
+  GamifiedMetrics,
+  ServicesTeaser,
+  CaseStudiesCarousel,
+  StickyCTA,
+} from "@/components/scrollytelling";
 import { services } from "@/lib/data";
 
 // Icon name mapping for services
@@ -23,8 +21,8 @@ const serviceIconNames: Record<string, string> = {
   consultation: "Phone",
 };
 
-// Icon names for process steps
-const processIconNames = {
+// Icon names for journey steps
+const journeyIconNames = {
   request: "FileText",
   pickup: "Truck",
   process: "Package",
@@ -53,38 +51,112 @@ export default async function HomePage({ params }: PageProps) {
     { id: "insurance", name: t.proofBar.certifications.insurance, icon: "check" as const },
   ];
 
-  // Metrics
+  // Metrics with enhanced data for gamification
   const metrics = [
-    { value: "50K", suffix: "+", label: t.metrics.shipments },
-    { value: "150", suffix: "+", label: t.metrics.countries },
-    { value: "500", suffix: "+", label: t.metrics.clients },
-    { value: "98", suffix: "%", label: t.metrics.onTime },
+    {
+      value: "50K",
+      suffix: "+",
+      label: t.metrics.shipments,
+      icon: "shipments" as const,
+      trend: 12,
+      chartData: [30, 45, 60, 55, 70, 65, 80, 75, 90, 85],
+    },
+    {
+      value: "150",
+      suffix: "+",
+      label: t.metrics.countries,
+      icon: "countries" as const,
+      trend: 8,
+      chartData: [40, 50, 55, 60, 70, 80, 90, 100, 120, 150],
+    },
+    {
+      value: "500",
+      suffix: "+",
+      label: t.metrics.clients,
+      icon: "clients" as const,
+      trend: 15,
+      chartData: [100, 150, 200, 250, 300, 350, 400, 420, 480, 500],
+    },
+    {
+      value: "98",
+      suffix: "%",
+      label: t.metrics.onTime,
+      icon: "onTime" as const,
+      trend: 2,
+      chartData: [92, 94, 95, 96, 97, 97, 98, 98, 98, 98],
+    },
   ];
 
-  // Process steps
-  const processSteps = [
-    { iconName: processIconNames.request, ...t.process.steps.request },
-    { iconName: processIconNames.pickup, ...t.process.steps.pickup },
-    { iconName: processIconNames.process, ...t.process.steps.process },
-    { iconName: processIconNames.delivery, ...t.process.steps.delivery },
-    { iconName: processIconNames.confirm, ...t.process.steps.confirm },
+  // Journey steps for scrollytelling timeline
+  const journeySteps = [
+    {
+      iconName: journeyIconNames.request,
+      title: t.process.steps.request.title,
+      description: t.process.steps.request.description,
+      label: "Origin",
+    },
+    {
+      iconName: journeyIconNames.pickup,
+      title: t.process.steps.pickup.title,
+      description: t.process.steps.pickup.description,
+    },
+    {
+      iconName: journeyIconNames.process,
+      title: t.process.steps.process.title,
+      description: t.process.steps.process.description,
+    },
+    {
+      iconName: journeyIconNames.delivery,
+      title: t.process.steps.delivery.title,
+      description: t.process.steps.delivery.description,
+    },
+    {
+      iconName: journeyIconNames.confirm,
+      title: t.process.steps.confirm.title,
+      description: t.process.steps.confirm.description,
+      label: "Destination",
+    },
   ];
 
-  // Case studies
+  // Case studies with enhanced data
   const caseStudies = [
     {
       id: "retail",
-      ...t.caseStudies.items.retailClient,
+      company: t.caseStudies.items.retailClient.company,
+      industry: t.caseStudies.items.retailClient.industry,
+      quote: t.caseStudies.items.retailClient.quote,
+      author: locale === "id" ? "Direktur Operasional" : "Operations Director",
+      role: t.caseStudies.items.retailClient.company,
+      metric: {
+        value: "30%",
+        label: t.caseStudies.items.retailClient.result,
+      },
       href: `/${locale}/case-studies/retail`,
     },
     {
       id: "manufacturing",
-      ...t.caseStudies.items.manufacturingClient,
+      company: t.caseStudies.items.manufacturingClient.company,
+      industry: t.caseStudies.items.manufacturingClient.industry,
+      quote: t.caseStudies.items.manufacturingClient.quote,
+      author: locale === "id" ? "Manajer Rantai Pasok" : "Supply Chain Manager",
+      role: t.caseStudies.items.manufacturingClient.company,
+      metric: {
+        value: "0",
+        label: t.caseStudies.items.manufacturingClient.result,
+      },
       href: `/${locale}/case-studies/manufacturing`,
     },
     {
       id: "healthcare",
-      ...t.caseStudies.items.healthcareClient,
+      company: t.caseStudies.items.healthcareClient.company,
+      industry: t.caseStudies.items.healthcareClient.industry,
+      quote: t.caseStudies.items.healthcareClient.quote,
+      author: locale === "id" ? "Kepala Logistik" : "Logistics Head",
+      role: t.caseStudies.items.healthcareClient.company,
+      metric: {
+        value: "100%",
+        label: t.caseStudies.items.healthcareClient.result,
+      },
       href: `/${locale}/case-studies/healthcare`,
     },
   ];
@@ -95,7 +167,7 @@ export default async function HomePage({ params }: PageProps) {
     answer: item.answer,
   }));
 
-  // Prepare services for the cinematic section
+  // Services with enhanced data for flip cards
   const cinematicServices = services.map((service) => {
     const serviceData = t.services[service.dictionaryKey];
     return {
@@ -103,8 +175,35 @@ export default async function HomePage({ params }: PageProps) {
       title: serviceData.title,
       description: serviceData.shortDesc || serviceData.description,
       href: `/${locale}/services/${service.slug}`,
+      features: serviceData.features || [],
+      stat: {
+        value:
+          service.slug === "domestic"
+            ? "24h"
+            : service.slug === "international"
+              ? "150+"
+              : service.slug === "warehouse"
+                ? "10K+"
+                : "100%",
+        label:
+          service.slug === "domestic"
+            ? "Express delivery"
+            : service.slug === "international"
+              ? "Countries"
+              : service.slug === "warehouse"
+                ? "sqm capacity"
+                : "Success rate",
+      },
     };
   });
+
+  // Dynamic taglines for hero
+  const taglines = [
+    locale === "id" ? "Dari Origin ke Destination" : "From Origin to Destination",
+    locale === "id" ? "Logistik Tanpa Batas" : "Seamless Logistics",
+    locale === "id" ? "Jangkauan Global" : "Global Reach",
+    locale === "id" ? "Presisi & Kecepatan" : "Precision & Speed",
+  ];
 
   return (
     <>
@@ -112,47 +211,58 @@ export default async function HomePage({ params }: PageProps) {
       <OrganizationJsonLd locale={locale as Locale} />
       <LocalBusinessJsonLd locale={locale as Locale} />
 
-      {/* Cinematic Hero Section */}
-      <HeroCinematic
+      {/* Hero Cinematic V2 - Enhanced with scrollytelling */}
+      <HeroCinematicV2
         badge={{ iconName: "Package", text: t.hero.badge }}
         title={t.hero.title.split(" ").slice(2).join(" ")}
         titleHighlight={t.hero.titleHighlight}
         subtitle={t.hero.subtitle}
         primaryCta={{
           text: t.hero.cta.primary,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.hero.cta.secondary,
           href: "https://wa.me/6281234567890",
           isWhatsApp: true,
         }}
+        taglines={taglines}
       />
 
       {/* Proof Bar */}
       <ProofBar title={t.proofBar.title} certifications={certifications} />
 
-      {/* Cinematic Metrics Section */}
-      <MetricsCinematic metrics={metrics} />
+      {/* Gamified Metrics - Dashboard mini style */}
+      <GamifiedMetrics
+        metrics={metrics}
+        title={locale === "id" ? "Dampak Nyata" : "Real Impact"}
+        subtitle={
+          locale === "id"
+            ? "Angka yang berbicara tentang keandalan kami"
+            : "Numbers that speak to our reliability"
+        }
+      />
 
-      {/* Cinematic Services Section */}
-      <ServicesSectionCinematic
+      {/* Services Teaser - 3D flip cards */}
+      <ServicesTeaser
         title={t.services.title}
         subtitle={t.services.subtitle}
         services={cinematicServices}
         learnMoreText={t.common.learnMore}
       />
 
-      {/* Cinematic Process Section */}
-      <ProcessCinematic
+      {/* Journey Timeline - Scrollytelling */}
+      <JourneyTimeline
         title={t.process.title}
         subtitle={t.process.subtitle}
-        steps={processSteps}
+        steps={journeySteps}
+        originLabel={locale === "id" ? "Asal" : "Origin"}
+        destinationLabel={locale === "id" ? "Tujuan" : "Destination"}
       />
 
-      {/* Case Study Teaser */}
+      {/* Case Studies Carousel - 3D perspective */}
       <div className="section-alt relative">
-        <CaseStudyTeaser
+        <CaseStudiesCarousel
           title={t.caseStudies.title}
           subtitle={t.caseStudies.subtitle}
           caseStudies={caseStudies}
@@ -162,11 +272,7 @@ export default async function HomePage({ params }: PageProps) {
       </div>
 
       {/* FAQ */}
-      <FAQ
-        title={t.faq.title}
-        subtitle={t.faq.subtitle}
-        items={faqItems}
-      />
+      <FAQ title={t.faq.title} subtitle={t.faq.subtitle} items={faqItems} />
 
       {/* Cinematic CTA Section */}
       <CTACinematic
@@ -174,10 +280,23 @@ export default async function HomePage({ params }: PageProps) {
         description={t.cta.getQuoteNow}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.cta.contactViaWhatsapp,
+          href: "https://wa.me/6281234567890",
+          isWhatsApp: true,
+        }}
+      />
+
+      {/* Sticky CTA - Appears after scrolling */}
+      <StickyCTA
+        primaryCta={{
+          text: t.common.requestQuote,
+          href: `/${locale}/quote`,
+        }}
+        secondaryCta={{
+          text: t.common.whatsapp,
           href: "https://wa.me/6281234567890",
           isWhatsApp: true,
         }}
