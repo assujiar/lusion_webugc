@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" fill="none">
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-ring { animation: none !important; opacity: 0.3; }
+    }
+  </style>
+
+  <!-- Continent Blobs - Decorative -->
+  <g opacity="0.1" stroke="currentColor" stroke-width="1" fill="none">
+    <!-- North America -->
+    <path d="M80 80 Q120 60 180 70 Q240 75 280 100 Q320 130 300 180 Q280 220 240 240 Q180 260 120 240 Q60 220 50 160 Q45 100 80 80Z"/>
+
+    <!-- South America -->
+    <path d="M200 280 Q240 270 260 300 Q280 350 270 400 Q250 450 220 460 Q180 470 160 440 Q140 400 150 350 Q165 290 200 280Z"/>
+
+    <!-- Europe -->
+    <path d="M440 70 Q500 55 540 75 Q580 95 570 130 Q555 160 510 170 Q460 175 430 150 Q400 120 420 85 Q430 65 440 70Z"/>
+
+    <!-- Africa -->
+    <path d="M450 180 Q510 165 550 200 Q590 250 580 320 Q565 390 520 420 Q460 445 420 410 Q385 360 395 290 Q410 210 450 180Z"/>
+
+    <!-- Asia -->
+    <path d="M550 50 Q650 35 750 55 Q850 80 900 130 Q940 190 920 250 Q890 300 820 320 Q740 340 660 310 Q580 275 560 200 Q545 120 550 50Z"/>
+
+    <!-- Australia -->
+    <path d="M780 340 Q840 330 880 360 Q920 400 900 440 Q870 475 820 480 Q760 480 740 445 Q720 400 750 360 Q765 335 780 340Z"/>
+
+    <!-- Indonesia/Southeast Asia -->
+    <path d="M720 260 Q780 250 830 275 Q870 300 860 330 Q840 355 790 350 Q740 345 720 320 Q705 290 720 260Z"/>
+  </g>
+</svg>
