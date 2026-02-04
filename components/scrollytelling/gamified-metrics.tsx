@@ -367,8 +367,8 @@ export function GamifiedMetrics({ metrics, title, subtitle }: GamifiedMetricsPro
       {/* Background elements - contained within section */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Gradient orbs - positioned to stay within bounds */}
-        <div className="absolute top-0 left-0 w-64 h-64 bg-[var(--brand-primary)]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 right-0 w-72 h-72 bg-[var(--brand-accent)]/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
+        <div className="metrics-bg-element absolute top-0 left-0 w-64 h-64 bg-[var(--brand-primary)]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+        <div className="metrics-bg-element absolute bottom-0 right-0 w-72 h-72 bg-[var(--brand-accent)]/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
       </div>
 
       <div className="container-custom relative">
