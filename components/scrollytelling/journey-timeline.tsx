@@ -216,53 +216,30 @@ function DesktopTimeline({
                   whileHover={!prefersReducedMotion ? { scale: 1.08, y: -4 } : undefined}
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
                 >
-                  {/* Glow effect - only when active */}
-                  <motion.div
-                    className="absolute inset-0 bg-[var(--brand-primary)]/20 rounded-2xl blur-xl scale-110"
-                    animate={{
-                      opacity: isActive ? 1 : 0,
-                      scale: isCurrentlyActivating ? 1.3 : 1.1,
-                    }}
-                    transition={{ duration: 0.4 }}
-                  />
-
-                  {/* Main icon box */}
+                  {/* Main icon box - clean design, no glow on inactive */}
                   <motion.div
                     className={cn(
                       "relative flex items-center justify-center w-18 h-18 md:w-20 md:h-20 rounded-2xl",
-                      "text-white shadow-lg cursor-pointer",
-                      "transition-all duration-300"
+                      "cursor-pointer transition-all duration-300"
                     )}
                     animate={{
                       background: isActive
                         ? "linear-gradient(to bottom right, var(--brand-primary), var(--brand-accent))"
-                        : "linear-gradient(to bottom right, var(--text-muted), var(--border-default))",
-                      boxShadow: isActive
-                        ? "0 10px 40px -10px rgba(255, 70, 0, 0.5)"
-                        : "0 4px 20px -5px rgba(0, 0, 0, 0.2)",
+                        : "var(--surface-muted)",
+                      boxShadow: isActive ? "0 10px 40px -10px rgba(255, 70, 0, 0.5)" : "none",
+                      color: isActive ? "#ffffff" : "var(--text-muted)",
                     }}
                   >
                     <DynamicIcon name={step.iconName} className="h-8 w-8 md:h-10 md:w-10" />
-
-                    {/* Pulse ring when activating */}
-                    {isCurrentlyActivating && !prefersReducedMotion && (
-                      <motion.div
-                        className="absolute inset-0 rounded-2xl border-2 border-[var(--brand-primary)]"
-                        initial={{ scale: 1, opacity: 1 }}
-                        animate={{ scale: 1.5, opacity: 0 }}
-                        transition={{ duration: 0.8, repeat: Infinity }}
-                      />
-                    )}
                   </motion.div>
 
                   {/* Step number badge */}
                   <motion.div
-                    className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-full text-sm font-black shadow-md"
+                    className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-full text-sm font-black"
                     animate={{
-                      backgroundColor: isActive ? "var(--bg)" : "var(--surface-muted)",
-                      borderColor: isActive ? "var(--brand-accent)" : "var(--border-default)",
-                      color: isActive ? "var(--brand-accent)" : "var(--text-muted)",
-                      borderWidth: "2px",
+                      backgroundColor: isActive ? "var(--brand-accent)" : "var(--surface-muted)",
+                      color: isActive ? "#ffffff" : "var(--text-muted)",
+                      border: isActive ? "none" : "2px solid var(--border-default)",
                     }}
                   >
                     {index + 1}
@@ -367,7 +344,6 @@ function MobileTimeline({
             const isFirst = index === 0;
             const isLast = index === steps.length - 1;
             const isActive = index < activeCount;
-            const isCurrentlyActivating = index === activeCount - 1;
 
             return (
               <motion.div
@@ -394,51 +370,30 @@ function MobileTimeline({
                     </motion.span>
                   )}
 
-                  {/* Glow - only when active */}
-                  <motion.div
-                    className="absolute inset-0 bg-[var(--brand-primary)]/20 rounded-xl blur-lg scale-110"
-                    animate={{
-                      opacity: isActive ? 1 : 0,
-                      scale: isCurrentlyActivating ? 1.3 : 1.1,
-                    }}
-                  />
-
-                  {/* Main icon box */}
+                  {/* Main icon box - clean design, no glow on inactive */}
                   <motion.div
                     className={cn(
                       "relative flex items-center justify-center w-14 h-14 rounded-xl",
-                      "text-white shadow-lg"
+                      "transition-all duration-300"
                     )}
                     animate={{
                       background: isActive
                         ? "linear-gradient(to bottom right, var(--brand-primary), var(--brand-accent))"
-                        : "linear-gradient(to bottom right, var(--text-muted), var(--border-default))",
-                      boxShadow: isActive
-                        ? "0 8px 24px -8px rgba(255, 70, 0, 0.5)"
-                        : "0 4px 12px -4px rgba(0, 0, 0, 0.2)",
+                        : "var(--surface-muted)",
+                      boxShadow: isActive ? "0 8px 24px -8px rgba(255, 70, 0, 0.5)" : "none",
+                      color: isActive ? "#ffffff" : "var(--text-muted)",
                     }}
                   >
                     <DynamicIcon name={step.iconName} className="h-6 w-6" />
-
-                    {/* Pulse ring when activating */}
-                    {isCurrentlyActivating && !prefersReducedMotion && (
-                      <motion.div
-                        className="absolute inset-0 rounded-xl border-2 border-[var(--brand-primary)]"
-                        initial={{ scale: 1, opacity: 1 }}
-                        animate={{ scale: 1.5, opacity: 0 }}
-                        transition={{ duration: 0.8, repeat: Infinity }}
-                      />
-                    )}
                   </motion.div>
 
                   {/* Step number badge */}
                   <motion.div
-                    className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full text-xs font-black shadow-md"
+                    className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full text-xs font-black"
                     animate={{
-                      backgroundColor: isActive ? "var(--bg)" : "var(--surface-muted)",
-                      borderColor: isActive ? "var(--brand-accent)" : "var(--border-default)",
-                      color: isActive ? "var(--brand-accent)" : "var(--text-muted)",
-                      borderWidth: "2px",
+                      backgroundColor: isActive ? "var(--brand-accent)" : "var(--surface-muted)",
+                      color: isActive ? "#ffffff" : "var(--text-muted)",
+                      border: isActive ? "none" : "2px solid var(--border-default)",
                     }}
                   >
                     {index + 1}

@@ -30,7 +30,8 @@
     "retry": "Retry",
     "viewAll": "View All",
     "readMore": "Read More",
-    "backTo": "Back to"
+    "backTo": "Back to",
+    "resources": "Resources"
   },
   "nav": {
     "domestic": "Domestic",
@@ -389,6 +390,61 @@
         "medan": "Medan",
         "makassar": "Makassar",
         "balikpapan": "Balikpapan"
+      }
+    }
+  },
+  "resources": {
+    "metadata": {
+      "title": "Resources & Insights",
+      "description": "Expert logistics insights, industry trends, guides, and company news from Utama Globalindo Cargo."
+    },
+    "hero": {
+      "badge": "Resources",
+      "title": "Logistics Insights & Resources",
+      "subtitle": "Stay ahead with expert analysis, practical guides, and the latest industry trends."
+    },
+    "categories": {
+      "all": "All Articles",
+      "industryInsights": "Industry Insights",
+      "guides": "Guides & How-To",
+      "companyNews": "Company News",
+      "sustainability": "Sustainability",
+      "technology": "Technology"
+    },
+    "featured": "Featured",
+    "readTime": "{minutes} min read",
+    "articles": {
+      "logisticsTrends2025": {
+        "title": "Indonesia Logistics Trends to Watch in 2025",
+        "excerpt": "Explore the key trends shaping Indonesia's logistics landscape, from e-commerce growth to green supply chains and digital transformation."
+      },
+      "choosingFreightForwarder": {
+        "title": "How to Choose the Right Freight Forwarder",
+        "excerpt": "A comprehensive guide to selecting a freight forwarding partner that aligns with your business needs and growth objectives."
+      },
+      "coldChainBestPractices": {
+        "title": "Cold Chain Logistics: Best Practices for Temperature-Sensitive Goods",
+        "excerpt": "Learn the essential practices for maintaining product integrity throughout the cold chain, from storage to last-mile delivery."
+      },
+      "makassarExpansion": {
+        "title": "UGC Cargo Expands Operations to Makassar",
+        "excerpt": "We're excited to announce the opening of our new branch in Makassar, strengthening our presence in Eastern Indonesia."
+      },
+      "carbonFootprint": {
+        "title": "Reducing Your Supply Chain's Carbon Footprint",
+        "excerpt": "Practical strategies for businesses looking to minimize environmental impact while maintaining operational efficiency."
+      },
+      "customsClearanceGuide": {
+        "title": "Complete Guide to Customs Clearance in Indonesia",
+        "excerpt": "Everything you need to know about import/export documentation, procedures, and compliance requirements in Indonesia."
+      },
+      "warehouseAutomation": {
+        "title": "Warehouse Automation: Trends and ROI Analysis",
+        "excerpt": "Discover how automation technologies are transforming warehouse operations and driving efficiency gains."
+      },
+      "lastMileOptimization": {
+        "title": "Optimizing Last-Mile Delivery for Customer Satisfaction",
+        "excerpt": "Strategies and technologies for improving last-mile delivery speed, accuracy, and customer experience."
       }
     }
   },

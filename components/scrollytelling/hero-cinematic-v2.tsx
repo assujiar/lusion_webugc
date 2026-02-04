@@ -255,14 +255,11 @@ function AnimatedHeadline({
   const chars = text.split("");
 
   return (
-    <span
-      ref={containerRef}
-      className={cn("inline-block overflow-hidden", highlighted && "text-gradient", className)}
-    >
+    <span ref={containerRef} className={cn("inline-block overflow-hidden", className)}>
       {chars.map((char, i) => (
         <span
           key={i}
-          className="char inline-block"
+          className={cn("char inline-block", highlighted && "text-gradient")}
           style={{ display: char === " " ? "inline" : "inline-block" }}
         >
           {char === " " ? "\u00A0" : char}

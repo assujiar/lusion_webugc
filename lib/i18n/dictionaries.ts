@@ -62,6 +62,7 @@ export interface Dictionary {
     viewAll: string;
     readMore: string;
     backTo: string;
+    resources: string;
   };
   nav: {
     domestic: string;
@@ -270,6 +271,33 @@ export interface Dictionary {
       };
     };
   };
+  resources: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+    };
+    categories: {
+      all: string;
+      industryInsights: string;
+      guides: string;
+      companyNews: string;
+      sustainability: string;
+      technology: string;
+    };
+    featured: string;
+    readTime: string;
+    articles: {
+      [key: string]: {
+        title: string;
+        excerpt: string;
+      };
+    };
+  };
   footer: {
     description: string;
     quickLinks: string;
@@ -352,10 +380,7 @@ export function translate(
  * Create a translator function bound to a dictionary
  */
 export function createTranslator(dictionary: Dictionary) {
-  return function t(
-    key: string,
-    params?: Record<string, string | number>
-  ): string {
+  return function t(key: string, params?: Record<string, string | number>): string {
     return translate(dictionary, key, params);
   };
 }

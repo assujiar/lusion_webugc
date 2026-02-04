@@ -30,7 +30,8 @@
     "retry": "Coba lagi",
     "viewAll": "Lihat Semua",
     "readMore": "Baca Selengkapnya",
-    "backTo": "Kembali ke"
+    "backTo": "Kembali ke",
+    "resources": "Sumber Daya"
   },
   "nav": {
     "domestic": "Domestik",
@@ -389,6 +390,61 @@
         "medan": "Medan",
         "makassar": "Makassar",
         "balikpapan": "Balikpapan"
+      }
+    }
+  },
+  "resources": {
+    "metadata": {
+      "title": "Sumber Daya & Wawasan",
+      "description": "Wawasan logistik ahli, tren industri, panduan, dan berita perusahaan dari Utama Globalindo Cargo."
+    },
+    "hero": {
+      "badge": "Sumber Daya",
+      "title": "Wawasan & Sumber Daya Logistik",
+      "subtitle": "Tetap terdepan dengan analisis ahli, panduan praktis, dan tren industri terkini."
+    },
+    "categories": {
+      "all": "Semua Artikel",
+      "industryInsights": "Wawasan Industri",
+      "guides": "Panduan & Cara",
+      "companyNews": "Berita Perusahaan",
+      "sustainability": "Keberlanjutan",
+      "technology": "Teknologi"
+    },
+    "featured": "Unggulan",
+    "readTime": "{minutes} menit baca",
+    "articles": {
+      "logisticsTrends2025": {
+        "title": "Tren Logistik Indonesia yang Perlu Diperhatikan di 2025",
+        "excerpt": "Jelajahi tren utama yang membentuk lanskap logistik Indonesia, dari pertumbuhan e-commerce hingga rantai pasokan ramah lingkungan dan transformasi digital."
+      },
+      "choosingFreightForwarder": {
+        "title": "Cara Memilih Freight Forwarder yang Tepat",
+        "excerpt": "Panduan lengkap untuk memilih mitra freight forwarding yang sesuai dengan kebutuhan bisnis dan tujuan pertumbuhan Anda."
+      },
+      "coldChainBestPractices": {
+        "title": "Logistik Cold Chain: Praktik Terbaik untuk Barang Sensitif Suhu",
+        "excerpt": "Pelajari praktik penting untuk menjaga integritas produk sepanjang cold chain, dari penyimpanan hingga pengiriman terakhir."
+      },
+      "makassarExpansion": {
+        "title": "UGC Cargo Memperluas Operasi ke Makassar",
+        "excerpt": "Kami dengan bangga mengumumkan pembukaan cabang baru di Makassar, memperkuat kehadiran kami di Indonesia Timur."
+      },
+      "carbonFootprint": {
+        "title": "Mengurangi Jejak Karbon Rantai Pasokan Anda",
+        "excerpt": "Strategi praktis bagi bisnis yang ingin meminimalkan dampak lingkungan sambil menjaga efisiensi operasional."
+      },
+      "customsClearanceGuide": {
+        "title": "Panduan Lengkap Bea Cukai di Indonesia",
+        "excerpt": "Semua yang perlu Anda ketahui tentang dokumentasi impor/ekspor, prosedur, dan persyaratan kepatuhan di Indonesia."
+      },
+      "warehouseAutomation": {
+        "title": "Otomatisasi Gudang: Tren dan Analisis ROI",
+        "excerpt": "Temukan bagaimana teknologi otomatisasi mengubah operasi gudang dan meningkatkan efisiensi."
+      },
+      "lastMileOptimization": {
+        "title": "Mengoptimalkan Pengiriman Last-Mile untuk Kepuasan Pelanggan",
+        "excerpt": "Strategi dan teknologi untuk meningkatkan kecepatan, akurasi, dan pengalaman pelanggan dalam pengiriman terakhir."
       }
     }
   },
