@@ -25,248 +25,174 @@ function getIcon(name?: string) {
   return icons[name] || null;
 }
 
-// World Map with Animated Routes
+// Minimal animated network background - no messy map, just clean connections
 function WorldMapBackground() {
-  const svgRef = useRef<SVGSVGElement>(null);
   const { prefersReducedMotion } = useUIStore();
-  // Sequential route cycling: show routes in groups of 3
-  const [routeGroupIndex, setRouteGroupIndex] = useState(0);
+  const [activeRouteIndex, setActiveRouteIndex] = useState(0);
 
-  // Define shipping route coordinates (simplified world map points)
-  const cities = useMemo(
+  // City nodes positioned as percentage for responsive layout
+  const nodes = useMemo(
     () => [
-      { name: "Jakarta", x: 680, y: 340 }, // Indonesia
-      { name: "Singapore", x: 665, y: 320 }, // Singapore
-      { name: "Shanghai", x: 720, y: 220 }, // China
-      { name: "Tokyo", x: 780, y: 200 }, // Japan
-      { name: "Dubai", x: 530, y: 250 }, // UAE
-      { name: "Rotterdam", x: 405, y: 150 }, // Netherlands
-      { name: "Los Angeles", x: 120, y: 220 }, // USA West
-      { name: "New York", x: 220, y: 195 }, // USA East
-      { name: "Sydney", x: 790, y: 410 }, // Australia
-      { name: "Mumbai", x: 560, y: 280 }, // India
+      { id: "jkt", label: "JKT", x: 75, y: 58 },
+      { id: "sin", label: "SIN", x: 70, y: 52 },
+      { id: "sha", label: "SHA", x: 78, y: 35 },
+      { id: "dxb", label: "DXB", x: 52, y: 42 },
+      { id: "rtm", label: "RTM", x: 38, y: 28 },
+      { id: "lax", label: "LAX", x: 15, y: 38 },
+      { id: "nyc", label: "NYC", x: 25, y: 32 },
     ],
     []
   );
 
-  // Define routes between cities - organized in groups of 3
-  const routeGroups = useMemo(
+  // Route corridors that animate one at a time
+  const corridors = useMemo(
     () => [
-      // Group 1: Asia Pacific routes
-      [
-        { from: 0, to: 1 }, // Jakarta - Singapore
-        { from: 1, to: 2 }, // Singapore - Shanghai
-        { from: 2, to: 3 }, // Shanghai - Tokyo
-      ],
-      // Group 2: Middle East & Europe routes
-      [
-        { from: 0, to: 4 }, // Jakarta - Dubai
-        { from: 4, to: 5 }, // Dubai - Rotterdam
-        { from: 9, to: 4 }, // Mumbai - Dubai
-      ],
-      // Group 3: Trans-Pacific routes
-      [
-        { from: 2, to: 6 }, // Shanghai - LA
-        { from: 6, to: 7 }, // LA - New York
-        { from: 5, to: 7 }, // Rotterdam - New York
-      ],
-      // Group 4: Australia & Southeast Asia routes
-      [
-        { from: 0, to: 8 }, // Jakarta - Sydney
-        { from: 3, to: 8 }, // Tokyo - Sydney
-        { from: 1, to: 9 }, // Singapore - Mumbai
-      ],
+      [0, 1, 2], // Jakarta → Singapore → Shanghai
+      [0, 3, 4], // Jakarta → Dubai → Rotterdam
+      [2, 5, 6], // Shanghai → LA → NYC
     ],
     []
   );
 
-  // Generate curved path between two points
-  const getRoutePath = (fromCity: (typeof cities)[0], toCity: (typeof cities)[0]) => {
-    const midX = (fromCity.x + toCity.x) / 2;
-    const midY = (fromCity.y + toCity.y) / 2 - 30; // Arc upward
-    return `M ${fromCity.x} ${fromCity.y} Q ${midX} ${midY} ${toCity.x} ${toCity.y}`;
-  };
-
-  // Sequential rotation through route groups
+  // Cycle through corridors
   useEffect(() => {
     if (prefersReducedMotion) return;
-
     const interval = setInterval(() => {
-      setRouteGroupIndex((prev) => (prev + 1) % routeGroups.length);
-    }, 3000); // Change group every 3 seconds
-
+      setActiveRouteIndex((prev) => (prev + 1) % corridors.length);
+    }, 4000);
     return () => clearInterval(interval);
-  }, [prefersReducedMotion, routeGroups.length]);
+  }, [prefersReducedMotion, corridors.length]);
 
-  // Get current active routes
-  const activeRoutes = routeGroups[routeGroupIndex];
+  const activeCorridor = corridors[activeRouteIndex];
 
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden opacity-60 dark:opacity-40">
-      <svg
-        ref={svgRef}
-        viewBox="0 0 900 500"
-        className="w-full h-full"
-        preserveAspectRatio="xMidYMid slice"
-      >
-        {/* Simplified World Map outline */}
-        <g
-          className="world-map"
-          fill="none"
-          stroke="var(--brand-primary)"
-          strokeWidth="0.5"
-          opacity="0.3"
-        >
-          {/* North America */}
-          <path d="M80,120 Q100,100 150,90 Q200,85 230,100 Q260,115 250,150 Q240,180 220,200 Q200,220 170,230 Q140,240 110,230 Q80,220 70,190 Q60,160 80,120" />
-          {/* South America */}
-          <path d="M180,280 Q200,270 220,290 Q240,320 230,360 Q220,400 200,420 Q180,440 160,420 Q150,380 160,340 Q170,300 180,280" />
-          {/* Europe */}
-          <path d="M380,100 Q420,90 450,100 Q480,110 490,140 Q500,170 480,180 Q460,190 430,185 Q400,180 380,160 Q360,140 380,100" />
-          {/* Africa */}
-          <path d="M400,200 Q440,190 470,210 Q500,240 510,290 Q520,340 500,380 Q480,410 450,420 Q420,430 400,400 Q380,360 380,310 Q380,260 400,200" />
-          {/* Asia */}
-          <path d="M520,100 Q580,80 650,90 Q720,100 770,130 Q820,160 800,200 Q780,240 730,260 Q680,280 620,270 Q560,260 520,230 Q480,200 490,150 Q500,100 520,100" />
-          {/* Australia */}
-          <path d="M720,360 Q780,350 820,370 Q850,400 840,430 Q820,460 780,470 Q740,480 710,460 Q680,440 690,400 Q700,360 720,360" />
-          {/* Indonesia/Southeast Asia */}
-          <path d="M640,300 Q680,290 720,310 Q750,330 740,360 Q720,380 680,370 Q640,360 630,340 Q620,320 640,300" />
-        </g>
+    <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* Decorative circles */}
+      <div className="absolute top-1/4 left-1/3 w-80 h-80 border border-[var(--brand-primary)]/10 rounded-full" />
+      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 border border-[var(--brand-accent)]/10 rounded-full" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 border border-[var(--brand-primary)]/5 rounded-full" />
 
-        {/* City dots */}
-        {cities.map((city, index) => (
-          <g key={city.name}>
-            {/* Outer glow */}
-            <circle cx={city.x} cy={city.y} r="6" fill="var(--brand-primary)" opacity="0.2" />
-            {/* Main dot */}
-            <circle cx={city.x} cy={city.y} r="3" fill="var(--brand-primary)" className="city-dot">
-              {!prefersReducedMotion && (
-                <animate
-                  attributeName="r"
-                  values="3;4;3"
-                  dur={`${2 + index * 0.3}s`}
-                  repeatCount="indefinite"
-                />
-              )}
-            </circle>
-          </g>
-        ))}
+      {/* City nodes */}
+      {nodes.map((node, idx) => {
+        const isActive = activeCorridor.includes(idx);
 
-        {/* Animated shipping routes - show current 3 routes sequentially */}
-        {activeRoutes.map((route, index) => {
-          const fromCity = cities[route.from];
-          const toCity = cities[route.to];
-          const path = getRoutePath(fromCity, toCity);
+        return (
+          <div
+            key={node.id}
+            className="absolute transform -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${node.x}%`, top: `${node.y}%` }}
+          >
+            {/* Pulse ring for active nodes */}
+            {isActive && !prefersReducedMotion && (
+              <motion.div
+                className="absolute -inset-2 border-2 border-[var(--brand-primary)] rounded-full"
+                initial={{ scale: 1, opacity: 0.6 }}
+                animate={{ scale: 2.5, opacity: 0 }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
+              />
+            )}
+
+            {/* Node dot */}
+            <motion.div
+              className="w-3 h-3 rounded-full"
+              animate={{
+                backgroundColor: isActive ? "var(--brand-primary)" : "var(--border-default)",
+                scale: isActive ? 1.5 : 1,
+                boxShadow: isActive ? "0 0 20px var(--brand-primary)" : "0 0 0px transparent",
+              }}
+              transition={{ duration: 0.4 }}
+            />
+
+            {/* Label */}
+            <motion.span
+              className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] font-bold tracking-wider"
+              animate={{
+                color: isActive ? "var(--brand-primary)" : "var(--text-muted)",
+                opacity: isActive ? 1 : 0.3,
+              }}
+            >
+              {node.label}
+            </motion.span>
+          </div>
+        );
+      })}
+
+      {/* Animated route lines */}
+      <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="routeLine" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="var(--brand-primary)" />
+            <stop offset="100%" stopColor="var(--brand-accent)" />
+          </linearGradient>
+        </defs>
+
+        {/* Draw lines between consecutive nodes in corridor */}
+        {activeCorridor.slice(0, -1).map((nodeIdx, i) => {
+          const from = nodes[nodeIdx];
+          const to = nodes[activeCorridor[i + 1]];
+          const midX = (from.x + to.x) / 2;
+          const midY = Math.min(from.y, to.y) - 10;
 
           return (
-            <g key={`route-${routeGroupIndex}-${index}`}>
-              {/* Animated route line with staggered start */}
+            <g key={`line-${activeRouteIndex}-${i}`}>
+              {/* Background dashed line */}
+              <path
+                d={`M ${from.x}% ${from.y}% Q ${midX}% ${midY}% ${to.x}% ${to.y}%`}
+                fill="none"
+                stroke="var(--border-default)"
+                strokeWidth="1"
+                strokeDasharray="4,4"
+                opacity="0.3"
+              />
+
+              {/* Animated solid line */}
               {!prefersReducedMotion && (
-                <path
-                  d={path}
+                <motion.path
+                  d={`M ${from.x}% ${from.y}% Q ${midX}% ${midY}% ${to.x}% ${to.y}%`}
                   fill="none"
-                  stroke="url(#routeGradient)"
-                  strokeWidth="2.5"
+                  stroke="url(#routeLine)"
+                  strokeWidth="2"
                   strokeLinecap="round"
-                  opacity="0.9"
-                >
-                  <animate
-                    attributeName="stroke-dasharray"
-                    values="0,1000;300,1000"
-                    dur="2.5s"
-                    begin={`${index * 0.3}s`}
-                    repeatCount="indefinite"
-                  />
-                  <animate
-                    attributeName="stroke-dashoffset"
-                    values="0;-400"
-                    dur="2.5s"
-                    begin={`${index * 0.3}s`}
-                    repeatCount="indefinite"
-                  />
-                </path>
-              )}
-
-              {/* Moving dot along route - staggered */}
-              {!prefersReducedMotion && (
-                <circle r="5" fill="var(--brand-accent)">
-                  <animateMotion
-                    dur="2.5s"
-                    begin={`${index * 0.3}s`}
-                    repeatCount="indefinite"
-                    path={path}
-                  />
-                  <animate
-                    attributeName="opacity"
-                    values="1;0.6;1"
-                    dur="2.5s"
-                    begin={`${index * 0.3}s`}
-                    repeatCount="indefinite"
-                  />
-                </circle>
-              )}
-
-              {/* Endpoint highlight pulses */}
-              {!prefersReducedMotion && (
-                <>
-                  <circle
-                    cx={fromCity.x}
-                    cy={fromCity.y}
-                    r="8"
-                    fill="var(--brand-primary)"
-                    opacity="0.3"
-                  >
-                    <animate
-                      attributeName="r"
-                      values="6;12;6"
-                      dur="2s"
-                      begin={`${index * 0.3}s`}
-                      repeatCount="indefinite"
-                    />
-                    <animate
-                      attributeName="opacity"
-                      values="0.4;0.1;0.4"
-                      dur="2s"
-                      begin={`${index * 0.3}s`}
-                      repeatCount="indefinite"
-                    />
-                  </circle>
-                  <circle
-                    cx={toCity.x}
-                    cy={toCity.y}
-                    r="8"
-                    fill="var(--brand-accent)"
-                    opacity="0.3"
-                  >
-                    <animate
-                      attributeName="r"
-                      values="6;12;6"
-                      dur="2s"
-                      begin={`${index * 0.3 + 1}s`}
-                      repeatCount="indefinite"
-                    />
-                    <animate
-                      attributeName="opacity"
-                      values="0.4;0.1;0.4"
-                      dur="2s"
-                      begin={`${index * 0.3 + 1}s`}
-                      repeatCount="indefinite"
-                    />
-                  </circle>
-                </>
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 0.8 }}
+                  transition={{
+                    pathLength: { duration: 1.2, delay: i * 1, ease: "easeInOut" },
+                    opacity: { duration: 0.3, delay: i * 1 },
+                  }}
+                />
               )}
             </g>
           );
         })}
 
-        {/* Gradient definitions */}
-        <defs>
-          <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="var(--brand-primary)" stopOpacity="0" />
-            <stop offset="50%" stopColor="var(--brand-primary)" stopOpacity="1" />
-            <stop offset="100%" stopColor="var(--brand-accent)" stopOpacity="0.5" />
-          </linearGradient>
-        </defs>
+        {/* Moving dot along the route */}
+        {!prefersReducedMotion && activeCorridor.length > 1 && (
+          <motion.circle
+            r="4"
+            fill="var(--brand-accent)"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 1, 1, 0] }}
+            transition={{ duration: 3.5, times: [0, 0.1, 0.9, 1] }}
+            key={activeRouteIndex}
+          >
+            <animateMotion
+              dur="3.5s"
+              fill="freeze"
+              path={(() => {
+                const pathNodes = activeCorridor.map((idx) => nodes[idx]);
+                let path = `M ${pathNodes[0].x}% ${pathNodes[0].y}%`;
+                for (let i = 0; i < pathNodes.length - 1; i++) {
+                  const from = pathNodes[i];
+                  const to = pathNodes[i + 1];
+                  const midX = (from.x + to.x) / 2;
+                  const midY = Math.min(from.y, to.y) - 10;
+                  path += ` Q ${midX}% ${midY}% ${to.x}% ${to.y}%`;
+                }
+                return path;
+              })()}
+            />
+          </motion.circle>
+        )}
       </svg>
     </div>
   );
