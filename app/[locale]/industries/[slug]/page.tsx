@@ -13,9 +13,7 @@ interface PageProps {
 export async function generateStaticParams() {
   const slugs = getAllIndustrySlugs();
   const locales = ["id", "en"];
-  return locales.flatMap((locale) =>
-    slugs.map((slug) => ({ locale, slug }))
-  );
+  return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -51,21 +49,22 @@ export default async function IndustryDetailPage({ params }: PageProps) {
   const otherIndustries = industries.filter((i) => i.slug !== slug).slice(0, 3);
 
   // Industry-specific benefits (placeholder data)
-  const benefits = locale === "id"
-    ? [
-        "Tim khusus dengan pemahaman mendalam tentang industri Anda",
-        "Solusi logistik yang disesuaikan dengan kebutuhan spesifik",
-        "Kepatuhan terhadap regulasi dan standar industri",
-        "Teknologi tracking dan reporting yang terintegrasi",
-        "Dukungan pelanggan 24/7 untuk kebutuhan mendesak",
-      ]
-    : [
-        "Dedicated team with deep understanding of your industry",
-        "Logistics solutions customized to specific needs",
-        "Compliance with industry regulations and standards",
-        "Integrated tracking and reporting technology",
-        "24/7 customer support for urgent needs",
-      ];
+  const benefits =
+    locale === "id"
+      ? [
+          "Tim khusus dengan pemahaman mendalam tentang industri Anda",
+          "Solusi logistik yang disesuaikan dengan kebutuhan spesifik",
+          "Kepatuhan terhadap regulasi dan standar industri",
+          "Teknologi tracking dan reporting yang terintegrasi",
+          "Dukungan pelanggan 24/7 untuk kebutuhan mendesak",
+        ]
+      : [
+          "Dedicated team with deep understanding of your industry",
+          "Logistics solutions customized to specific needs",
+          "Compliance with industry regulations and standards",
+          "Integrated tracking and reporting technology",
+          "24/7 customer support for urgent needs",
+        ];
 
   return (
     <>
@@ -76,7 +75,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
         subtitle={industryData.description}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.hero.cta.secondary,
@@ -114,9 +113,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                 <Icon className="h-8 w-8" />
               </div>
               <h3 className="mb-4 font-display text-xl font-bold">
-                {locale === "id"
-                  ? "Konsultasi Gratis"
-                  : "Free Consultation"}
+                {locale === "id" ? "Konsultasi Gratis" : "Free Consultation"}
               </h3>
               <p className="mb-6 text-[var(--text-muted)]">
                 {locale === "id"
@@ -124,10 +121,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                   : "Discuss your industry logistics needs with our expert team at no cost."}
               </p>
               <div className="space-y-3">
-                <Link
-                  href={`/${locale}/contact`}
-                  className="btn btn-primary btn-md w-full"
-                >
+                <Link href={`/${locale}/quote`} className="btn btn-primary btn-md w-full">
                   {t.common.requestQuote}
                 </Link>
                 <a
@@ -163,12 +157,8 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                   <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--brand-accent)]/10 text-[var(--brand-accent)] transition-all duration-300 group-hover:bg-[var(--brand-accent)] group-hover:text-white">
                     <OtherIcon className="h-6 w-6" />
                   </div>
-                  <h3 className="mb-2 font-display text-lg font-semibold">
-                    {otherData.title}
-                  </h3>
-                  <p className="text-sm text-[var(--text-muted)]">
-                    {otherData.shortDesc}
-                  </p>
+                  <h3 className="mb-2 font-display text-lg font-semibold">{otherData.title}</h3>
+                  <p className="text-sm text-[var(--text-muted)]">{otherData.shortDesc}</p>
                 </Link>
               );
             })}
@@ -191,7 +181,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
         description={t.cta.consultation.description}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.cta.contactViaWhatsapp,

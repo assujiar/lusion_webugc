@@ -36,7 +36,7 @@ export default async function IndustriesPage({ params }: PageProps) {
         subtitle={t.industries.subtitle}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.hero.cta.secondary,
@@ -116,7 +116,7 @@ export default async function IndustriesPage({ params }: PageProps) {
         description={t.cta.consultation.description}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.cta.contactViaWhatsapp,

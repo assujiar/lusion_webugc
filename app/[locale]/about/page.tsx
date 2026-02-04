@@ -50,7 +50,7 @@ export default async function AboutPage({ params }: PageProps) {
         subtitle={t.about.hero.subtitle}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.hero.cta.secondary,
@@ -83,21 +83,15 @@ export default async function AboutPage({ params }: PageProps) {
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">
                   <Eye className="h-6 w-6" />
                 </div>
-                <h3 className="mb-2 font-display text-lg font-semibold">
-                  {t.about.vision.title}
-                </h3>
-                <p className="text-sm text-[var(--text-muted)]">
-                  {t.about.vision.content}
-                </p>
+                <h3 className="mb-2 font-display text-lg font-semibold">{t.about.vision.title}</h3>
+                <p className="text-sm text-[var(--text-muted)]">{t.about.vision.content}</p>
               </div>
               {/* Mission */}
               <div className="surface-card p-6">
                 <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--brand-accent)]/10 text-[var(--brand-accent)]">
                   <Target className="h-6 w-6" />
                 </div>
-                <h3 className="mb-2 font-display text-lg font-semibold">
-                  {t.about.mission.title}
-                </h3>
+                <h3 className="mb-2 font-display text-lg font-semibold">{t.about.mission.title}</h3>
                 <ul className="space-y-1 text-sm text-[var(--text-muted)]">
                   {t.about.mission.items.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
@@ -126,12 +120,8 @@ export default async function AboutPage({ params }: PageProps) {
                 <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">
                   <value.icon className="h-7 w-7" />
                 </div>
-                <h3 className="mb-2 font-display text-lg font-semibold">
-                  {value.title}
-                </h3>
-                <p className="text-sm text-[var(--text-muted)]">
-                  {value.description}
-                </p>
+                <h3 className="mb-2 font-display text-lg font-semibold">{value.title}</h3>
+                <p className="text-sm text-[var(--text-muted)]">{value.description}</p>
               </div>
             ))}
           </div>
@@ -144,7 +134,7 @@ export default async function AboutPage({ params }: PageProps) {
         description={t.cta.getQuoteNow}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.cta.contactViaWhatsapp,

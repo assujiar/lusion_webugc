@@ -13,9 +13,7 @@ interface PageProps {
 export async function generateStaticParams() {
   const slugs = getAllServiceSlugs();
   const locales = ["id", "en"];
-  return locales.flatMap((locale) =>
-    slugs.map((slug) => ({ locale, slug }))
-  );
+  return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -59,7 +57,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         subtitle={serviceData.description}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.hero.cta.secondary,
@@ -104,10 +102,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   : "Get a special quote for this service. Our team is ready to assist you."}
               </p>
               <div className="space-y-3">
-                <Link
-                  href={`/${locale}/contact`}
-                  className="btn btn-primary btn-md w-full"
-                >
+                <Link href={`/${locale}/quote`} className="btn btn-primary btn-md w-full">
                   {t.common.requestQuote}
                 </Link>
                 <a
@@ -143,9 +138,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--brand-primary)]/10 text-[var(--brand-primary)] transition-all duration-300 group-hover:bg-[var(--brand-primary)] group-hover:text-white">
                     <OtherIcon className="h-6 w-6" />
                   </div>
-                  <h3 className="mb-2 font-display text-lg font-semibold">
-                    {otherData.title}
-                  </h3>
+                  <h3 className="mb-2 font-display text-lg font-semibold">{otherData.title}</h3>
                   <p className="text-sm text-[var(--text-muted)]">
                     {otherData.shortDesc || otherData.description}
                   </p>
@@ -171,7 +164,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         description={t.cta.getQuoteNow}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.cta.contactViaWhatsapp,

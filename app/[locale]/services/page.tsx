@@ -50,7 +50,7 @@ export default async function ServicesPage({ params }: PageProps) {
         subtitle={t.services.subtitle}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.hero.cta.secondary,
@@ -82,19 +82,11 @@ export default async function ServicesPage({ params }: PageProps) {
 
       {/* Process Steps */}
       <div className="section-alt relative">
-        <ProcessSteps
-          title={t.process.title}
-          subtitle={t.process.subtitle}
-          steps={processSteps}
-        />
+        <ProcessSteps title={t.process.title} subtitle={t.process.subtitle} steps={processSteps} />
       </div>
 
       {/* FAQ */}
-      <FAQ
-        title={t.faq.title}
-        subtitle={t.faq.subtitle}
-        items={faqItems}
-      />
+      <FAQ title={t.faq.title} subtitle={t.faq.subtitle} items={faqItems} />
 
       {/* CTA */}
       <CTASection
@@ -102,7 +94,7 @@ export default async function ServicesPage({ params }: PageProps) {
         description={t.cta.getQuoteNow}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.cta.contactViaWhatsapp,

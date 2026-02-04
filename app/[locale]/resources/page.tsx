@@ -47,7 +47,7 @@ export default async function ResourcesPage({ params }: PageProps) {
         subtitle={t.resources.hero.subtitle}
         primaryCta={{
           text: t.common.requestQuote,
-          href: `/${locale}/contact`,
+          href: `/${locale}/quote`,
         }}
         secondaryCta={{
           text: t.hero.cta.secondary,
