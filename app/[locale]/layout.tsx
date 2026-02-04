@@ -11,6 +11,7 @@ import { i18nConfig, isValidLocale, getDictionary, type Locale } from "@/lib/i18
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { ConsentBanner, ConsentSettingsButton, AnalyticsProvider } from "@/components/analytics";
 
 interface LocaleLayoutProps {
   children: React.ReactNode;
@@ -80,13 +81,17 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <DeviceProvider>
           <PlayfulProvider>
             <SmoothScrollProvider>
-              <div className="relative flex min-h-screen flex-col">
-                <Header locale={locale as Locale} dictionary={dictionary} />
-                <PageTransition>
-                  <main className="flex-1">{children}</main>
-                </PageTransition>
-                <Footer locale={locale as Locale} dictionary={dictionary} />
-              </div>
+              <AnalyticsProvider>
+                <div className="relative flex min-h-screen flex-col">
+                  <Header locale={locale as Locale} dictionary={dictionary} />
+                  <PageTransition>
+                    <main className="flex-1">{children}</main>
+                  </PageTransition>
+                  <Footer locale={locale as Locale} dictionary={dictionary} />
+                </div>
+                <ConsentBanner locale={locale} />
+                <ConsentSettingsButton locale={locale} />
+              </AnalyticsProvider>
             </SmoothScrollProvider>
           </PlayfulProvider>
         </DeviceProvider>
