@@ -1,18 +1,36 @@
-import { Package, FileText, Truck, CheckCircle, ClipboardCheck } from "lucide-react";
 import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
 import { OrganizationJsonLd, LocalBusinessJsonLd } from "@/components/seo";
 import { notFound } from "next/navigation";
 import {
-  Hero,
   ProofBar,
-  MetricsStrip,
-  ServiceCard,
-  ProcessSteps,
   CaseStudyTeaser,
   FAQ,
-  CTASection,
 } from "@/components/marketing";
+import {
+  HeroCinematic,
+  ProcessCinematic,
+  MetricsCinematic,
+  ServicesSectionCinematic,
+  CTACinematic,
+} from "@/components/cinematic";
 import { services } from "@/lib/data";
+
+// Icon name mapping for services
+const serviceIconNames: Record<string, string> = {
+  domestic: "Package",
+  international: "Globe",
+  warehouse: "Warehouse",
+  consultation: "Phone",
+};
+
+// Icon names for process steps
+const processIconNames = {
+  request: "FileText",
+  pickup: "Truck",
+  process: "Package",
+  delivery: "CheckCircle",
+  confirm: "ClipboardCheck",
+};
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -45,11 +63,11 @@ export default async function HomePage({ params }: PageProps) {
 
   // Process steps
   const processSteps = [
-    { icon: FileText, ...t.process.steps.request },
-    { icon: Truck, ...t.process.steps.pickup },
-    { icon: Package, ...t.process.steps.process },
-    { icon: CheckCircle, ...t.process.steps.delivery },
-    { icon: ClipboardCheck, ...t.process.steps.confirm },
+    { iconName: processIconNames.request, ...t.process.steps.request },
+    { iconName: processIconNames.pickup, ...t.process.steps.pickup },
+    { iconName: processIconNames.process, ...t.process.steps.process },
+    { iconName: processIconNames.delivery, ...t.process.steps.delivery },
+    { iconName: processIconNames.confirm, ...t.process.steps.confirm },
   ];
 
   // Case studies
@@ -77,15 +95,26 @@ export default async function HomePage({ params }: PageProps) {
     answer: item.answer,
   }));
 
+  // Prepare services for the cinematic section
+  const cinematicServices = services.map((service) => {
+    const serviceData = t.services[service.dictionaryKey];
+    return {
+      iconName: serviceIconNames[service.slug] || "Package",
+      title: serviceData.title,
+      description: serviceData.shortDesc || serviceData.description,
+      href: `/${locale}/services/${service.slug}`,
+    };
+  });
+
   return (
     <>
       {/* JSON-LD Structured Data */}
       <OrganizationJsonLd locale={locale as Locale} />
       <LocalBusinessJsonLd locale={locale as Locale} />
 
-      {/* Hero Section */}
-      <Hero
-        badge={{ icon: Package, text: t.hero.badge }}
+      {/* Cinematic Hero Section */}
+      <HeroCinematic
+        badge={{ iconName: "Package", text: t.hero.badge }}
         title={t.hero.title.split(" ").slice(2).join(" ")}
         titleHighlight={t.hero.titleHighlight}
         subtitle={t.hero.subtitle}
@@ -103,43 +132,19 @@ export default async function HomePage({ params }: PageProps) {
       {/* Proof Bar */}
       <ProofBar title={t.proofBar.title} certifications={certifications} />
 
-      {/* Metrics Strip */}
-      <MetricsStrip metrics={metrics} />
+      {/* Cinematic Metrics Section */}
+      <MetricsCinematic metrics={metrics} />
 
-      {/* Services Section */}
-      <section className="section-alt relative py-20 lg:py-28">
-        <div className="container-custom relative z-10">
-          {/* Section Header */}
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <h2 className="mb-4 font-display text-3xl font-extrabold sm:text-4xl">
-              {t.services.title}
-            </h2>
-            <p className="text-lg text-[var(--text-muted)]">
-              {t.services.subtitle}
-            </p>
-          </div>
+      {/* Cinematic Services Section */}
+      <ServicesSectionCinematic
+        title={t.services.title}
+        subtitle={t.services.subtitle}
+        services={cinematicServices}
+        learnMoreText={t.common.learnMore}
+      />
 
-          {/* Services Grid */}
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((service) => {
-              const serviceData = t.services[service.dictionaryKey];
-              return (
-                <ServiceCard
-                  key={service.slug}
-                  icon={service.icon}
-                  title={serviceData.title}
-                  description={serviceData.shortDesc || serviceData.description}
-                  href={`/${locale}/services/${service.slug}`}
-                  learnMoreText={t.common.learnMore}
-                />
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Process Steps */}
-      <ProcessSteps
+      {/* Cinematic Process Section */}
+      <ProcessCinematic
         title={t.process.title}
         subtitle={t.process.subtitle}
         steps={processSteps}
@@ -163,8 +168,8 @@ export default async function HomePage({ params }: PageProps) {
         items={faqItems}
       />
 
-      {/* CTA Section */}
-      <CTASection
+      {/* Cinematic CTA Section */}
+      <CTACinematic
         title={t.cta.readyToShip}
         description={t.cta.getQuoteNow}
         primaryCta={{
@@ -176,7 +181,6 @@ export default async function HomePage({ params }: PageProps) {
           href: "https://wa.me/6281234567890",
           isWhatsApp: true,
         }}
-        variant="glass"
       />
     </>
   );

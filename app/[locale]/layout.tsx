@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ThemeProvider, UTMProvider } from "@/components/providers";
+import { ThemeProvider, UTMProvider, DeviceProvider, SmoothScrollProvider } from "@/components/providers";
 import { i18nConfig, isValidLocale, getDictionary, type Locale } from "@/lib/i18n";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -70,11 +70,15 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <ThemeProvider>
       <UTMProvider>
-        <div className="relative flex min-h-screen flex-col">
-          <Header locale={locale as Locale} dictionary={dictionary} />
-          <main className="flex-1">{children}</main>
-          <Footer locale={locale as Locale} dictionary={dictionary} />
-        </div>
+        <DeviceProvider>
+          <SmoothScrollProvider>
+            <div className="relative flex min-h-screen flex-col">
+              <Header locale={locale as Locale} dictionary={dictionary} />
+              <main className="flex-1">{children}</main>
+              <Footer locale={locale as Locale} dictionary={dictionary} />
+            </div>
+          </SmoothScrollProvider>
+        </DeviceProvider>
       </UTMProvider>
     </ThemeProvider>
   );

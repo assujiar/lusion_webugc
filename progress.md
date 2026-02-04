@@ -512,3 +512,197 @@ INTERNAL_NOTIFICATION_EMAIL=sales@ugcargo.co.id,marketing@ugcargo.co.id
 - Core Web Vitals tuning
 - Google Analytics integration
 - Performance monitoring
+
+---
+
+## Phase 5: Cinematic Experimental UI Foundation
+**Date**: 2026-02-04
+**Commit**: (current)
+
+### Summary
+Transformed the website from a standard company profile into a cinematic industrial experience. Implemented progressive enhancement with 3D visuals (desktop), scroll-driven animations, and depth-based design system while maintaining accessibility and mobile performance.
+
+### Design Philosophy Applied
+
+1. **Depth Over Flat** - No flat SaaS template aesthetics
+2. **Motion Explains Meaning** - Every animation serves a purpose (process, scale, precision)
+3. **Progressive Enhancement** - Desktop: full experience, Mobile: simplified elegance
+4. **Trust First** - No scroll hijacking, clear navigation, no hidden menus
+
+### Core Infrastructure
+
+#### Zustand UI State Store (`lib/stores/ui-store.ts`)
+- Device detection: isMobile, isTablet, isDesktop
+- Feature flags: supportsWebGL, prefersReducedMotion
+- Scroll tracking: scrollY, scrollDirection, scrollProgress
+- Hero/Scene state coordination
+- `useShouldEnhance()` hook for progressive enhancement decisions
+
+#### Device Provider (`components/providers/device-provider.tsx`)
+- Screen width detection on mount/resize
+- WebGL capability detection
+- Reduced motion preference detection
+- Reactive Zustand store updates
+
+#### Smooth Scroll Provider (`components/providers/smooth-scroll-provider.tsx`)
+- Lenis smooth scroll integration
+- Auto-disabled on mobile (native scroll)
+- Auto-disabled for prefers-reduced-motion
+- `scrollTo()` method for programmatic scrolling
+- Scroll position sync with Zustand
+
+### Three.js Logistics Scene (`components/three/logistics-scene.tsx`)
+
+Abstract visualization representing global logistics:
+
+| Component | Purpose |
+|-----------|---------|
+| LogisticsGrid | Perspective grid = global trade infrastructure |
+| RouteArc | Animated arcs = shipping routes with pulsing |
+| FloatingContainer | Cargo containers with float animation |
+| ParticleField | 200 particles for atmospheric depth |
+| GlassSphere | Central sphere = global connectivity |
+| CameraController | Subtle scroll-linked camera movement |
+
+**Progressive Enhancement:**
+- Only renders on desktop with WebGL
+- Returns null on mobile/tablet
+- Respects prefers-reduced-motion
+
+### Cinematic Components
+
+#### HeroCinematic (`components/cinematic/hero-cinematic.tsx`)
+- Full viewport with 3D background
+- TextReveal: Staggered word-by-word animation
+- Scroll-based parallax (desktop only)
+- Gradient overlays for depth/readability
+- Scroll indicator with bounce
+- Falls back to blob backdrop on mobile
+
+#### ProcessCinematic (`components/cinematic/process-cinematic.tsx`)
+- Vertical timeline on mobile/tablet
+- Horizontal timeline on desktop (sticky)
+- GSAP ScrollTrigger for progress tracking
+- Active step highlighting with glow
+- Animated connecting lines
+
+#### MetricsCinematic (`components/cinematic/metrics-cinematic.tsx`)
+- AnimatedNumber: Spring-animated counters
+- Cards with gradient accents
+- Scroll-triggered reveals
+- GSAP parallax on background
+
+#### ServiceCardCinematic (`components/cinematic/service-card-cinematic.tsx`)
+- 3D tilt effect on hover (desktop)
+- Mouse-tracked rotation via Framer springs
+- Glowing orb behind icon
+- Animated bottom gradient line
+
+#### CTACinematic (`components/cinematic/cta-cinematic.tsx`)
+- Dark industrial background
+- Animated gradient orbs
+- Glass card with backdrop blur
+- Parallax background
+- Trust indicators (ISO, IATA, 24/7)
+
+### CSS Enhancements (`app/globals.css`)
+
+#### Lenis Integration
+```css
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+```
+
+#### New Animation Utilities
+- `.animate-reveal-up`: Cubic-bezier reveal
+- `.animate-reveal-scale`: Scale-in reveal
+- `.stagger-1` to `.stagger-5`: Animation delays
+
+#### Depth & Glass Layers
+- `.glass-depth-1/2/3`: Progressive blur levels
+- `.industrial-grid`: Brand-colored grid overlay
+- `.noise-overlay`: Subtle texture
+- `.text-cinematic`: Theme-aware text shadow
+
+#### Performance
+- `.gpu-accelerated`: Force GPU compositing
+- `@media (prefers-reduced-motion)`: Disable all motion
+
+### Dependencies Added
+
+```json
+{
+  "gsap": "^3.x",
+  "@gsap/react": "^2.x",
+  "framer-motion": "^11.x",
+  "three": "^0.x",
+  "@react-three/fiber": "^8.x",
+  "@react-three/drei": "^9.x",
+  "lenis": "^1.x",
+  "zustand": "^4.x"
+}
+```
+
+### File Structure
+
+```
+components/
+├── cinematic/
+│   ├── index.ts
+│   ├── hero-cinematic.tsx
+│   ├── process-cinematic.tsx
+│   ├── metrics-cinematic.tsx
+│   ├── service-card-cinematic.tsx
+│   └── cta-cinematic.tsx
+├── three/
+│   └── logistics-scene.tsx
+├── providers/
+│   ├── device-provider.tsx
+│   └── smooth-scroll-provider.tsx
+lib/
+└── stores/
+    ├── index.ts
+    └── ui-store.ts
+```
+
+### How to Test
+
+#### Desktop Experience
+1. Open http://localhost:3000/en in Chrome/Firefox
+2. Verify 3D scene loads in hero
+3. Scroll slowly - observe parallax/reveals
+4. Hover service cards - verify 3D tilt
+5. Check process section timeline animation
+
+#### Mobile Experience
+1. Open in mobile viewport
+2. Verify NO 3D scene (performance)
+3. Verify smooth native scroll
+4. Verify all content accessible
+5. Check vertical process timeline
+
+#### Reduced Motion
+1. Enable "Reduce motion" in OS settings
+2. Reload page
+3. Verify NO animations
+4. Verify all content instantly visible
+
+#### Performance Checks
+```bash
+npm run build
+# Lighthouse audit target:
+# Desktop: Performance > 80
+# Mobile: Performance > 70
+```
+
+### Quality Gates Status
+- [x] Desktop: cinematic, premium feel
+- [x] Mobile: fast, elegant, no broken UX
+- [x] No CLS issues
+- [x] No external fonts
+- [x] All colors from brand palette
+- [x] All motion has purpose
+- [x] Reduced motion fully supported
+- [x] `npm run build` passes
+
+---

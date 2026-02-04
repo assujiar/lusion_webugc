@@ -17,6 +17,12 @@ Website resmi Utama Globalindo Cargo - jasa pengiriman dan logistik terpercaya.
 - **Email**: Resend
 - **Package Manager**: pnpm
 
+### Motion & 3D Stack
+- **Animation**: GSAP + ScrollTrigger, Framer Motion
+- **3D Graphics**: Three.js + @react-three/fiber + @react-three/drei
+- **Smooth Scroll**: Lenis (desktop only)
+- **State Management**: Zustand (UI state)
+
 ## Getting Started
 
 ### Prerequisites
@@ -430,6 +436,124 @@ Weight mapping:
 | Bold       | 700    |
 | ExtraBold  | 800    |
 | Black      | 900    |
+
+## Motion & 3D System
+
+Website menggunakan progressive enhancement untuk animasi dan 3D:
+
+### Design Philosophy
+
+1. **Depth Over Flat** - Tidak ada aesthetic template SaaS flat
+2. **Motion Explains Meaning** - Setiap animasi punya tujuan (proses, skala, presisi)
+3. **Progressive Enhancement** - Desktop: full experience, Mobile: simplified elegance
+4. **Trust First** - Tidak ada scroll hijacking, navigasi jelas
+
+### Progressive Enhancement
+
+| Device | 3D Scene | Smooth Scroll | Animations |
+|--------|----------|---------------|------------|
+| Desktop (≥1024px) | Yes | Lenis | Full |
+| Tablet (768-1023px) | No | Native | Reduced |
+| Mobile (<768px) | No | Native | Minimal |
+| Reduced Motion | No | Native | None |
+
+### Cinematic Components
+
+```tsx
+import {
+  HeroCinematic,
+  ProcessCinematic,
+  MetricsCinematic,
+  ServicesSectionCinematic,
+  CTACinematic,
+} from "@/components/cinematic";
+
+// Hero dengan 3D background
+<HeroCinematic
+  title="Main Title"
+  titleHighlight="Highlighted"
+  subtitle="Description"
+  primaryCta={{ text: "Get Quote", href: "/contact" }}
+/>
+
+// Process dengan scroll-driven animation
+<ProcessCinematic
+  title="Our Process"
+  steps={[
+    { icon: PackageIcon, title: "Step 1", description: "..." },
+    // ...
+  ]}
+/>
+
+// Metrics dengan animated counters
+<MetricsCinematic
+  metrics={[
+    { value: "50K", suffix: "+", label: "Shipments" },
+    // ...
+  ]}
+/>
+
+// Services dengan 3D tilt effect
+<ServicesSectionCinematic
+  title="Our Services"
+  services={services}
+  learnMoreText="Learn More"
+/>
+
+// CTA dengan industrial design
+<CTACinematic
+  title="Ready to Ship?"
+  description="Get a quote now"
+  primaryCta={{ text: "Contact", href: "/contact" }}
+/>
+```
+
+### 3D Scene Rules
+
+1. **Hero only** - 3D hanya untuk hero section
+2. **Abstract visualization** - Grid, route arcs, floating containers
+3. **No free camera** - User tidak bisa rotate/zoom sendiri
+4. **No game-like interaction** - Bukan gamifikasi
+5. **Mobile fallback** - Static/image fallback di mobile
+
+### Motion Rules
+
+1. **Scroll-triggered** - Animasi dimulai saat element masuk viewport
+2. **No autoplay** - Tidak ada video/animasi berat yang autoplay
+3. **Purposeful** - Setiap motion menjelaskan sesuatu
+4. **Interruptible** - User bisa scroll melewati animasi
+
+### Performance Constraints
+
+```bash
+# Target Lighthouse scores:
+# Desktop: Performance > 80
+# Mobile: Performance > 70
+
+# 3D optimizations:
+- DPR capped at 1.5
+- 200 particles max
+- No heavy post-processing
+- Canvas lazy loaded
+```
+
+### UI State Store (Zustand)
+
+```tsx
+import { useUIStore, useShouldEnhance } from "@/lib/stores";
+
+// Check if should use enhanced features
+const shouldEnhance = useShouldEnhance();
+// Returns true if: desktop + WebGL + !reducedMotion
+
+// Access state
+const { isMobile, scrollY, heroVisible } = useUIStore();
+
+// Programmatic scroll
+import { useSmoothScroll } from "@/components/providers";
+const { scrollTo } = useSmoothScroll();
+scrollTo("#section", { offset: -100, duration: 1.2 });
+```
 
 ## Marketing Components
 
