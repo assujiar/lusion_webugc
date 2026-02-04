@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useState, useMemo } from "react";
+import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import * as LucideIcons from "lucide-react";
 import { ArrowRight, MessageCircle } from "lucide-react";
@@ -9,6 +9,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useUIStore, useShouldEnhance } from "@/lib/stores/ui-store";
 import { cn } from "@/lib/utils";
+import { HeroWorldMapBg } from "@/components/hero/HeroWorldMapBg";
 
 // Register GSAP plugins
 if (typeof window !== "undefined") {
@@ -23,179 +24,6 @@ function getIcon(name?: string) {
     React.ComponentType<{ className?: string }>
   >;
   return icons[name] || null;
-}
-
-// Minimal animated network background - no messy map, just clean connections
-function WorldMapBackground() {
-  const { prefersReducedMotion } = useUIStore();
-  const [activeRouteIndex, setActiveRouteIndex] = useState(0);
-
-  // City nodes positioned as percentage for responsive layout
-  const nodes = useMemo(
-    () => [
-      { id: "jkt", label: "JKT", x: 75, y: 58 },
-      { id: "sin", label: "SIN", x: 70, y: 52 },
-      { id: "sha", label: "SHA", x: 78, y: 35 },
-      { id: "dxb", label: "DXB", x: 52, y: 42 },
-      { id: "rtm", label: "RTM", x: 38, y: 28 },
-      { id: "lax", label: "LAX", x: 15, y: 38 },
-      { id: "nyc", label: "NYC", x: 25, y: 32 },
-    ],
-    []
-  );
-
-  // Route corridors that animate one at a time
-  const corridors = useMemo(
-    () => [
-      [0, 1, 2], // Jakarta → Singapore → Shanghai
-      [0, 3, 4], // Jakarta → Dubai → Rotterdam
-      [2, 5, 6], // Shanghai → LA → NYC
-    ],
-    []
-  );
-
-  // Cycle through corridors
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const interval = setInterval(() => {
-      setActiveRouteIndex((prev) => (prev + 1) % corridors.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [prefersReducedMotion, corridors.length]);
-
-  const activeCorridor = corridors[activeRouteIndex];
-
-  return (
-    <div className="absolute inset-0 z-0 pointer-events-none">
-      {/* Decorative circles */}
-      <div className="absolute top-1/4 left-1/3 w-80 h-80 border border-[var(--brand-primary)]/10 rounded-full" />
-      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 border border-[var(--brand-accent)]/10 rounded-full" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 border border-[var(--brand-primary)]/5 rounded-full" />
-
-      {/* City nodes */}
-      {nodes.map((node, idx) => {
-        const isActive = activeCorridor.includes(idx);
-
-        return (
-          <div
-            key={node.id}
-            className="absolute transform -translate-x-1/2 -translate-y-1/2"
-            style={{ left: `${node.x}%`, top: `${node.y}%` }}
-          >
-            {/* Pulse ring for active nodes */}
-            {isActive && !prefersReducedMotion && (
-              <motion.div
-                className="absolute -inset-2 border-2 border-[var(--brand-primary)] rounded-full"
-                initial={{ scale: 1, opacity: 0.6 }}
-                animate={{ scale: 2.5, opacity: 0 }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
-              />
-            )}
-
-            {/* Node dot */}
-            <motion.div
-              className="w-3 h-3 rounded-full"
-              animate={{
-                backgroundColor: isActive ? "var(--brand-primary)" : "var(--border-default)",
-                scale: isActive ? 1.5 : 1,
-                boxShadow: isActive ? "0 0 20px var(--brand-primary)" : "0 0 0px transparent",
-              }}
-              transition={{ duration: 0.4 }}
-            />
-
-            {/* Label */}
-            <motion.span
-              className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] font-bold tracking-wider"
-              animate={{
-                color: isActive ? "var(--brand-primary)" : "var(--text-muted)",
-                opacity: isActive ? 1 : 0.3,
-              }}
-            >
-              {node.label}
-            </motion.span>
-          </div>
-        );
-      })}
-
-      {/* Animated route lines */}
-      <svg className="absolute inset-0 w-full h-full" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="routeLine" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="var(--brand-primary)" />
-            <stop offset="100%" stopColor="var(--brand-accent)" />
-          </linearGradient>
-        </defs>
-
-        {/* Draw lines between consecutive nodes in corridor */}
-        {activeCorridor.slice(0, -1).map((nodeIdx, i) => {
-          const from = nodes[nodeIdx];
-          const to = nodes[activeCorridor[i + 1]];
-          const midX = (from.x + to.x) / 2;
-          const midY = Math.min(from.y, to.y) - 10;
-
-          return (
-            <g key={`line-${activeRouteIndex}-${i}`}>
-              {/* Background dashed line */}
-              <path
-                d={`M ${from.x}% ${from.y}% Q ${midX}% ${midY}% ${to.x}% ${to.y}%`}
-                fill="none"
-                stroke="var(--border-default)"
-                strokeWidth="1"
-                strokeDasharray="4,4"
-                opacity="0.3"
-              />
-
-              {/* Animated solid line */}
-              {!prefersReducedMotion && (
-                <motion.path
-                  d={`M ${from.x}% ${from.y}% Q ${midX}% ${midY}% ${to.x}% ${to.y}%`}
-                  fill="none"
-                  stroke="url(#routeLine)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 0.8 }}
-                  transition={{
-                    pathLength: { duration: 1.2, delay: i * 1, ease: "easeInOut" },
-                    opacity: { duration: 0.3, delay: i * 1 },
-                  }}
-                />
-              )}
-            </g>
-          );
-        })}
-
-        {/* Moving dot along the route */}
-        {!prefersReducedMotion && activeCorridor.length > 1 && (
-          <motion.circle
-            r="4"
-            fill="var(--brand-accent)"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 1, 1, 0] }}
-            transition={{ duration: 3.5, times: [0, 0.1, 0.9, 1] }}
-            key={activeRouteIndex}
-          >
-            <animateMotion
-              dur="3.5s"
-              fill="freeze"
-              path={(() => {
-                const pathNodes = activeCorridor.map((idx) => nodes[idx]);
-                let path = `M ${pathNodes[0].x}% ${pathNodes[0].y}%`;
-                for (let i = 0; i < pathNodes.length - 1; i++) {
-                  const from = pathNodes[i];
-                  const to = pathNodes[i + 1];
-                  const midX = (from.x + to.x) / 2;
-                  const midY = Math.min(from.y, to.y) - 10;
-                  path += ` Q ${midX}% ${midY}% ${to.x}% ${to.y}%`;
-                }
-                return path;
-              })()}
-            />
-          </motion.circle>
-        )}
-      </svg>
-    </div>
-  );
 }
 
 interface HeroCinematicV2Props {
@@ -366,8 +194,8 @@ export function HeroCinematicV2({
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--brand-primary)]/5 rounded-full blur-3xl" />
       </div>
 
-      {/* World Map with animated shipping routes */}
-      <WorldMapBackground />
+      {/* World Map Background with UGC Pin */}
+      <HeroWorldMapBg />
 
       {/* Subtle grid pattern */}
       <div className="absolute inset-0 z-[1] bg-grid-pattern opacity-[0.02] pointer-events-none" />

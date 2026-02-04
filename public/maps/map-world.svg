@@ -1,12 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" fill="none">
-  <style>
-    @media (prefers-reduced-motion: reduce) {
-      .pulse-ring { animation: none !important; opacity: 0.3; }
-    }
-  </style>
-
   <!-- Continent Blobs - Decorative -->
-  <g opacity="0.1" stroke="currentColor" stroke-width="1" fill="none">
+  <g opacity="0.15" stroke="currentColor" stroke-width="1" fill="none">
     <!-- North America -->
     <path d="M80 80 Q120 60 180 70 Q240 75 280 100 Q320 130 300 180 Q280 220 240 240 Q180 260 120 240 Q60 220 50 160 Q45 100 80 80Z"/>
 
