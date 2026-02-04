@@ -129,12 +129,12 @@ export function Header({ locale, dictionary }: HeaderProps) {
           />
         )}
 
-        <div className="container-custom !px-4 lg:!px-6">
-          <div className="flex h-16 items-center justify-between relative">
-            {/* Logo - Left (flush to edge) */}
+        <div className="w-full px-4 sm:px-6">
+          <div className="grid grid-cols-[auto_1fr_auto] h-16 items-center gap-4">
+            {/* Logo - Left edge */}
             <Link
               href={`/${locale}`}
-              className="flex items-center gap-2 font-display text-xl font-bold group z-10 -ml-1"
+              className="flex items-center gap-2 font-display text-xl font-bold group shrink-0"
             >
               <motion.div
                 whileHover={!prefersReducedMotion ? { scale: 1.1, rotate: -5 } : undefined}
@@ -149,8 +149,8 @@ export function Header({ locale, dictionary }: HeaderProps) {
               </span>
             </Link>
 
-            {/* Desktop Navigation - Centered */}
-            <nav className="hidden lg:flex items-center gap-1 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            {/* Desktop Navigation - Center */}
+            <nav className="hidden lg:flex items-center justify-center gap-1">
               {navItems.map((item, index) => (
                 <motion.div
                   key={item.href}
@@ -210,8 +210,8 @@ export function Header({ locale, dictionary }: HeaderProps) {
               ))}
             </nav>
 
-            {/* Right Side Actions */}
-            <div className="flex items-center gap-2 z-10">
+            {/* Right Side Actions - Right edge */}
+            <div className="flex items-center gap-2 shrink-0">
               {/* CTA Buttons - Desktop (First in order) */}
               <div className="hidden md:flex items-center gap-2">
                 <motion.a
