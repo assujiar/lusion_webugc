@@ -43,50 +43,28 @@ function DesktopTimeline({
 }) {
   const { prefersReducedMotion } = useUIStore();
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { once: false, margin: "-100px" });
+  const isInView = useInView(containerRef, { once: false, margin: "-50px" });
 
   // Progressive activation state: tracks how many steps are currently active
-  // Initialize with steps.length for reduced motion or SSR
-  const [activeCount, setActiveCount] = useState(steps.length);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const hasStartedRef = useRef(false);
+  const [animationStep, setAnimationStep] = useState(1);
 
-  // Progressive animation: activate cards one by one, then reset
+  // Progressive animation: activate cards one by one when in view
   useEffect(() => {
-    // Clear any existing interval
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-
+    // Skip animation setup if reduced motion or not in view
     if (prefersReducedMotion || !isInView) {
-      // Keep all steps visible when reduced motion or not in view
       return;
     }
 
-    // Start animation when entering view
-    if (!hasStartedRef.current) {
-      hasStartedRef.current = true;
-      // Use setTimeout to avoid synchronous setState
-      const timeout = setTimeout(() => setActiveCount(1), 0);
-      return () => clearTimeout(timeout);
-    }
-
-    intervalRef.current = setInterval(() => {
-      setActiveCount((prev) => {
-        if (prev >= steps.length) {
-          return 1;
-        }
-        return prev + 1;
-      });
+    // Start/continue animation when in view
+    const interval = setInterval(() => {
+      setAnimationStep((prev) => (prev >= steps.length ? 1 : prev + 1));
     }, 1500);
 
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
+    return () => clearInterval(interval);
   }, [prefersReducedMotion, isInView, steps.length]);
+
+  // Compute effective active count: show all steps if reduced motion, otherwise use animation step
+  const activeCount = prefersReducedMotion ? steps.length : animationStep;
 
   return (
     <div ref={containerRef} className="hidden lg:block">
@@ -281,45 +259,28 @@ function MobileTimeline({
 }) {
   const { prefersReducedMotion } = useUIStore();
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { once: false, margin: "-50px" });
+  const isInView = useInView(containerRef, { once: false, margin: "-30px" });
 
-  // Progressive activation state - initialize with all steps visible
-  const [activeCount, setActiveCount] = useState(steps.length);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const hasStartedRef = useRef(false);
+  // Progressive activation state
+  const [animationStep, setAnimationStep] = useState(1);
 
-  // Progressive animation: activate cards one by one, then reset
+  // Progressive animation: activate cards one by one when in view
   useEffect(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-
+    // Skip animation setup if reduced motion or not in view
     if (prefersReducedMotion || !isInView) {
       return;
     }
 
-    if (!hasStartedRef.current) {
-      hasStartedRef.current = true;
-      const timeout = setTimeout(() => setActiveCount(1), 0);
-      return () => clearTimeout(timeout);
-    }
-
-    intervalRef.current = setInterval(() => {
-      setActiveCount((prev) => {
-        if (prev >= steps.length) {
-          return 1;
-        }
-        return prev + 1;
-      });
+    // Start/continue animation when in view
+    const interval = setInterval(() => {
+      setAnimationStep((prev) => (prev >= steps.length ? 1 : prev + 1));
     }, 1500);
 
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
+    return () => clearInterval(interval);
   }, [prefersReducedMotion, isInView, steps.length]);
+
+  // Compute effective active count: show all steps if reduced motion, otherwise use animation step
+  const activeCount = prefersReducedMotion ? steps.length : animationStep;
 
   return (
     <div ref={containerRef} className="lg:hidden">

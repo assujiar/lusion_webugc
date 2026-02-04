@@ -9,7 +9,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useUIStore, useShouldEnhance } from "@/lib/stores/ui-store";
 import { cn } from "@/lib/utils";
-import { HeroWorldMapBg } from "@/components/hero/HeroWorldMapBg";
+import { HeroGlobe } from "@/components/hero/HeroGlobe";
 
 // Register GSAP plugins
 if (typeof window !== "undefined") {
@@ -194,8 +194,8 @@ export function HeroCinematicV2({
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--brand-primary)]/5 rounded-full blur-3xl" />
       </div>
 
-      {/* World Map Background with UGC Pin */}
-      <HeroWorldMapBg />
+      {/* Animated Globe Background */}
+      <HeroGlobe />
 
       {/* Subtle grid pattern */}
       <div className="absolute inset-0 z-[1] bg-grid-pattern opacity-[0.02] pointer-events-none" />
