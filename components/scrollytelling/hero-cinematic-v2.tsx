@@ -46,7 +46,7 @@ interface HeroCinematicV2Props {
   taglines?: string[];
 }
 
-// Animated text with character reveal
+// Animated text with character reveal - words stay together
 function AnimatedHeadline({
   text,
   highlighted,
@@ -80,17 +80,23 @@ function AnimatedHeadline({
     );
   }, [delay, prefersReducedMotion]);
 
-  const chars = text.split("");
+  // Split into words first to prevent word-breaking
+  const words = text.split(" ");
 
   return (
-    <span ref={containerRef} className={cn("inline-block overflow-hidden", className)}>
-      {chars.map((char, i) => (
-        <span
-          key={i}
-          className={cn("char inline-block", highlighted && "text-gradient")}
-          style={{ display: char === " " ? "inline" : "inline-block" }}
-        >
-          {char === " " ? "\u00A0" : char}
+    <span ref={containerRef} className={cn("inline", className)}>
+      {words.map((word, wordIndex) => (
+        <span key={wordIndex} className="inline-block whitespace-nowrap">
+          {word.split("").map((char, charIndex) => (
+            <span
+              key={charIndex}
+              className={cn("char inline-block overflow-hidden", highlighted && "text-gradient")}
+            >
+              <span className="inline-block">{char}</span>
+            </span>
+          ))}
+          {/* Add space after each word except the last */}
+          {wordIndex < words.length - 1 && <span className="char inline-block">&nbsp;</span>}
         </span>
       ))}
     </span>

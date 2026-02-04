@@ -395,6 +395,10 @@ html.lenis body {
   h5,
   h6 {
     @apply font-display font-bold tracking-tight;
+    /* Prevent mid-word breaks in headings */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    hyphens: none;
   }
 
   h1 {
