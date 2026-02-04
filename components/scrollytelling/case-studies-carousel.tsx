@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { motion, PanInfo } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { useUIStore } from "@/lib/stores/ui-store";
 import { cn } from "@/lib/utils";
@@ -279,6 +279,7 @@ export function CaseStudiesCarousel({
   const { prefersReducedMotion, isDesktop } = useUIStore();
   const [activeIndex, setActiveIndex] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
 
   const totalCards = caseStudies.length;
 
@@ -291,19 +292,40 @@ export function CaseStudiesCarousel({
     setActiveIndex((prev) => Math.max(prev - 1, 0));
   }, []);
 
-  // Scroll to active card on desktop
+  // Scroll to active card
   useEffect(() => {
-    if (!scrollContainerRef.current || !isDesktop) return;
+    const container = isDesktop ? scrollContainerRef.current : mobileScrollRef.current;
+    if (!container) return;
 
-    const container = scrollContainerRef.current;
-    const cardWidth = container.scrollWidth / totalCards;
-    const scrollPosition = activeIndex * cardWidth;
+    const cards = container.children;
+    if (cards[activeIndex]) {
+      const card = cards[activeIndex] as HTMLElement;
+      const scrollLeft = card.offsetLeft - (container.offsetWidth - card.offsetWidth) / 2;
 
-    container.scrollTo({
-      left: scrollPosition,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
-  }, [activeIndex, isDesktop, totalCards, prefersReducedMotion]);
+      container.scrollTo({
+        left: Math.max(0, scrollLeft),
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    }
+  }, [activeIndex, isDesktop, prefersReducedMotion]);
+
+  // Track scroll position to update activeIndex (mobile)
+  useEffect(() => {
+    const container = mobileScrollRef.current;
+    if (!container || isDesktop) return;
+
+    const handleScroll = () => {
+      const scrollLeft = container.scrollLeft;
+      const cardWidth = container.scrollWidth / totalCards;
+      const newIndex = Math.round(scrollLeft / cardWidth);
+      if (newIndex !== activeIndex && newIndex >= 0 && newIndex < totalCards) {
+        setActiveIndex(newIndex);
+      }
+    };
+
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [isDesktop, totalCards, activeIndex]);
 
   // Auto-advance carousel
   useEffect(() => {
@@ -326,16 +348,6 @@ export function CaseStudiesCarousel({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [goToNext, goToPrev]);
-
-  // Touch/drag handling
-  const handleDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const threshold = 50;
-    if (info.offset.x > threshold && activeIndex > 0) {
-      goToPrev();
-    } else if (info.offset.x < -threshold && activeIndex < totalCards - 1) {
-      goToNext();
-    }
-  };
 
   return (
     <section className="relative py-16 md:py-20 lg:py-28 overflow-hidden">
@@ -393,19 +405,18 @@ export function CaseStudiesCarousel({
             ))}
           </div>
         ) : (
-          // Mobile: Swipeable cards
-          <motion.div
-            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 scrollbar-hide"
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            onDragEnd={handleDragEnd}
+          // Mobile: Swipeable cards with native scroll
+          <div
+            ref={mobileScrollRef}
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 scrollbar-hide touch-pan-x"
+            style={{ WebkitOverflowScrolling: "touch" }}
           >
             {caseStudies.map((caseStudy, index) => (
               <div key={caseStudy.id} className="flex-shrink-0 w-[85vw] max-w-[320px] snap-center">
                 <CaseStudyCard caseStudy={caseStudy} index={index} />
               </div>
             ))}
-          </motion.div>
+          </div>
         )}
 
         {/* Mobile navigation dots */}
