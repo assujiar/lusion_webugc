@@ -1,17 +1,20 @@
-'use client';
+"use client";
 
-import { useRef, useState } from 'react';
-import Link from 'next/link';
-import * as LucideIcons from 'lucide-react';
-import { ArrowRight } from 'lucide-react';
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { useUIStore } from '@/lib/stores/ui-store';
+import { useRef, useState } from "react";
+import Link from "next/link";
+import * as LucideIcons from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
+import { useUIStore } from "@/lib/stores/ui-store";
 
-// Helper to get icon component from name
-function getIcon(name: string) {
-  const icons = LucideIcons as unknown as Record<string, React.ComponentType<{ className?: string }>>;
-  const IconComponent = icons[name];
-  return IconComponent || icons.Package;
+// Dynamic icon component - defined outside render to satisfy static component rules
+function DynamicIcon({ name, className }: { name: string; className?: string }) {
+  const icons = LucideIcons as unknown as Record<
+    string,
+    React.ComponentType<{ className?: string }>
+  >;
+  const IconComponent = icons[name] || icons.Package;
+  return <IconComponent className={className} />;
 }
 
 interface ServiceCardCinematicProps {
@@ -34,7 +37,6 @@ export function ServiceCardCinematic({
   const cardRef = useRef<HTMLAnchorElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const { isDesktop, prefersReducedMotion } = useUIStore();
-  const Icon = getIcon(iconName);
 
   // Mouse tracking for 3D tilt effect
   const mouseX = useMotionValue(0);
@@ -70,7 +72,7 @@ export function ServiceCardCinematic({
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
+      viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       style={{ perspective: 1000 }}
     >
@@ -82,10 +84,7 @@ export function ServiceCardCinematic({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={handleMouseLeave}
       >
-        <motion.div
-          className="relative"
-          style={use3D ? { rotateX, rotateY } : {}}
-        >
+        <motion.div className="relative" style={use3D ? { rotateX, rotateY } : {}}>
           {/* Background gradient on hover */}
           <motion.div
             className="absolute -inset-6 lg:-inset-8 bg-gradient-to-br from-[var(--brand-primary)]/10 via-transparent to-[var(--brand-accent)]/5"
@@ -108,21 +107,20 @@ export function ServiceCardCinematic({
           <motion.div
             className="relative mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-500"
             style={{
-              background: isHovered
-                ? 'var(--brand-primary)'
-                : 'rgba(255, 70, 0, 0.1)',
+              background: isHovered ? "var(--brand-primary)" : "rgba(255, 70, 0, 0.1)",
               boxShadow: isHovered
-                ? '0 8px 30px rgba(255, 70, 0, 0.3)'
-                : '0 4px 20px rgba(255, 70, 0, 0.1)',
+                ? "0 8px 30px rgba(255, 70, 0, 0.3)"
+                : "0 4px 20px rgba(255, 70, 0, 0.1)",
             }}
             animate={{
               y: isHovered ? -5 : 0,
             }}
             transition={{ duration: 0.3 }}
           >
-            <Icon
+            <DynamicIcon
+              name={iconName}
               className={`h-7 w-7 transition-colors duration-300 ${
-                isHovered ? 'text-white' : 'text-[var(--brand-primary)]'
+                isHovered ? "text-white" : "text-[var(--brand-primary)]"
               }`}
             />
           </motion.div>
@@ -232,23 +230,25 @@ export function ServicesSectionCinematic({
           <h2 className="mb-4 font-display text-3xl font-extrabold sm:text-4xl lg:text-5xl">
             {title}
           </h2>
-          {subtitle && (
-            <p className="text-lg text-[var(--text-muted)]">{subtitle}</p>
-          )}
+          {subtitle && <p className="text-lg text-[var(--text-muted)]">{subtitle}</p>}
         </motion.div>
 
-        {/* Services Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Services - Horizontal scroll on mobile, Grid on tablet+ */}
+        <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-4">
           {services.map((service, index) => (
-            <ServiceCardCinematic
+            <div
               key={index}
-              iconName={service.iconName}
-              title={service.title}
-              description={service.description}
-              href={service.href}
-              learnMoreText={learnMoreText}
-              index={index}
-            />
+              className="flex-shrink-0 w-[80vw] snap-center sm:w-auto sm:flex-shrink"
+            >
+              <ServiceCardCinematic
+                iconName={service.iconName}
+                title={service.title}
+                description={service.description}
+                href={service.href}
+                learnMoreText={learnMoreText}
+                index={index}
+              />
+            </div>
           ))}
         </div>
       </div>
