@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <!-- Gradient for routes -->
+    <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF4600;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#FF9F1C;stop-opacity:0.3"/>
+    </linearGradient>
+
+    <!-- Glow filter -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Pulse animation -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .pulse-ring {
+          animation: pulse 2s ease-in-out infinite;
+          transform-origin: center;
+        }
+        .pulse-ring-2 {
+          animation: pulse 2s ease-in-out infinite 0.5s;
+          transform-origin: center;
+        }
+        @keyframes pulse {
+          0% { transform: scale(1); opacity: 0.6; }
+          50% { transform: scale(1.5); opacity: 0.2; }
+          100% { transform: scale(1); opacity: 0.6; }
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- World outline simplified -->
+  <g stroke="#FF4600" stroke-width="0.5" fill="none" opacity="0.2">
+    <!-- North America -->
+    <path d="M80,120 Q120,100 180,110 Q220,90 240,95 Q270,80 280,95 L280,140 Q250,180 200,190 Q150,195 100,170 Z"/>
+
+    <!-- South America -->
+    <path d="M180,220 Q200,210 210,230 Q220,280 200,320 Q180,350 160,340 Q140,310 150,260 Q160,230 180,220 Z"/>
+
+    <!-- Europe -->
+    <path d="M380,90 Q420,80 450,85 Q480,75 500,90 Q510,110 490,130 Q460,145 420,140 Q390,135 380,115 Z"/>
+
+    <!-- Africa -->
+    <path d="M400,160 Q450,150 480,170 Q490,210 480,260 Q460,300 420,310 Q380,300 370,250 Q365,200 400,160 Z"/>
+
+    <!-- Asia -->
+    <path d="M480,80 Q550,60 620,70 Q680,80 720,120 Q740,160 720,200 Q680,230 620,240 Q560,245 520,220 Q490,190 480,150 Q475,110 480,80 Z"/>
+
+    <!-- Australia -->
+    <path d="M620,280 Q680,270 720,290 Q740,320 720,350 Q680,370 640,360 Q610,340 620,300 Z"/>
+
+    <!-- Indonesia (highlighted area) -->
+    <path d="M580,240 Q620,235 660,240 Q680,250 670,265 Q640,275 600,270 Q575,260 580,240 Z" stroke="#FF4600" stroke-width="1" opacity="0.4"/>
+  </g>
+
+  <!-- Grid lines -->
+  <g stroke="#FF4600" stroke-width="0.3" opacity="0.1">
+    <!-- Horizontal lines -->
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="250" x2="800" y2="250"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+
+    <!-- Vertical lines -->
+    <line x1="100" y1="0" x2="100" y2="500"/>
+    <line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="300" y1="0" x2="300" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="500" y1="0" x2="500" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+    <line x1="700" y1="0" x2="700" y2="500"/>
+  </g>
+
+  <!-- Shipping routes from Jakarta (620, 255) -->
+  <g stroke="url(#routeGradient)" stroke-width="1.5" fill="none" filter="url(#glow)">
+    <!-- Jakarta to Los Angeles -->
+    <path d="M620,255 Q400,50 120,140" opacity="0.6"/>
+
+    <!-- Jakarta to Rotterdam -->
+    <path d="M620,255 Q550,120 440,100" opacity="0.6"/>
+
+    <!-- Jakarta to Shanghai -->
+    <path d="M620,255 Q640,150 580,110" opacity="0.6"/>
+
+    <!-- Jakarta to Sydney -->
+    <path d="M620,255 Q660,300 680,320" opacity="0.6"/>
+
+    <!-- Jakarta to Dubai -->
+    <path d="M620,255 Q560,200 500,180" opacity="0.6"/>
+  </g>
+
+  <!-- Destination dots -->
+  <g fill="#FF9F1C">
+    <!-- Los Angeles -->
+    <circle cx="120" cy="140" r="4" opacity="0.8"/>
+
+    <!-- Rotterdam -->
+    <circle cx="440" cy="100" r="4" opacity="0.8"/>
+
+    <!-- Shanghai -->
+    <circle cx="580" cy="110" r="4" opacity="0.8"/>
+
+    <!-- Sydney -->
+    <circle cx="680" cy="320" r="4" opacity="0.8"/>
+
+    <!-- Dubai -->
+    <circle cx="500" cy="180" r="4" opacity="0.8"/>
+  </g>
+
+  <!-- Jakarta marker (main hub) -->
+  <g>
+    <!-- Pulse rings -->
+    <circle class="pulse-ring" cx="620" cy="255" r="8" fill="none" stroke="#FF4600" stroke-width="2" opacity="0.6"/>
+    <circle class="pulse-ring-2" cx="620" cy="255" r="12" fill="none" stroke="#FF4600" stroke-width="1" opacity="0.4"/>
+
+    <!-- Main dot -->
+    <circle cx="620" cy="255" r="6" fill="#FF4600" filter="url(#glow)"/>
+    <circle cx="620" cy="255" r="4" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+</svg>

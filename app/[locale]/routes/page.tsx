@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
 import { routes } from "@/lib/data/routes";
 import { Hero } from "@/components/marketing";
+import { HeroGlobeWrapper } from "@/components/hero/HeroGlobeWrapper";
 import { RoutesGrid } from "./routes-grid";
 
 interface PageProps {
@@ -58,7 +59,7 @@ export default async function RoutesPage({ params }: PageProps) {
 
   return (
     <>
-      {/* Hero */}
+      {/* Hero with Globe Background */}
       <Hero
         badge={{ text: t.routes.hero.badge }}
         title={t.routes.hero.title}
@@ -72,6 +73,7 @@ export default async function RoutesPage({ params }: PageProps) {
           href: "https://wa.me/6281234567890",
           isWhatsApp: true,
         }}
+        backgroundSlot={<HeroGlobeWrapper />}
       />
 
       {/* Routes Grid with Filters */}
