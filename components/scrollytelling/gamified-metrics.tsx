@@ -334,89 +334,7 @@ function MetricCard({
   );
 }
 
-// Globe visualization placeholder (simplified)
-function GlobeVisualization({ isInView }: { isInView: boolean }) {
-  const { prefersReducedMotion, isDesktop } = useUIStore();
-
-  // Pre-defined dot positions (deterministic to satisfy render purity rules)
-  const dotPositions = [
-    { left: 35, top: 25 },
-    { left: 65, top: 30 },
-    { left: 45, top: 55 },
-    { left: 70, top: 65 },
-    { left: 25, top: 45 },
-    { left: 55, top: 75 },
-    { left: 80, top: 40 },
-    { left: 40, top: 35 },
-  ];
-
-  if (!isDesktop || prefersReducedMotion) return null;
-
-  return (
-    <motion.div
-      className="absolute right-0 top-1/2 -translate-y-1/2 w-64 h-64 lg:w-80 lg:h-80 pointer-events-none"
-      initial={{ opacity: 0, scale: 0.8, x: 50 }}
-      animate={isInView ? { opacity: 0.3, scale: 1, x: 0 } : {}}
-      transition={{ duration: 1, delay: 0.5 }}
-    >
-      {/* Simplified globe representation with circles */}
-      <div className="relative w-full h-full">
-        {/* Globe outline */}
-        <div className="absolute inset-0 rounded-full border-2 border-[var(--brand-primary)]/20" />
-        <div className="absolute inset-4 rounded-full border border-[var(--brand-primary)]/10" />
-        <div className="absolute inset-8 rounded-full border border-dashed border-[var(--brand-primary)]/10" />
-
-        {/* Latitude lines */}
-        <div className="absolute top-1/4 left-0 right-0 h-px bg-[var(--brand-primary)]/10" />
-        <div className="absolute top-1/2 left-0 right-0 h-px bg-[var(--brand-primary)]/20" />
-        <div className="absolute top-3/4 left-0 right-0 h-px bg-[var(--brand-primary)]/10" />
-
-        {/* Animated dots representing shipments */}
-        {dotPositions.map((pos, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 bg-[var(--brand-primary)] rounded-full"
-            style={{
-              left: `${pos.left}%`,
-              top: `${pos.top}%`,
-            }}
-            animate={{
-              scale: [0, 1, 0],
-              opacity: [0, 1, 0],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              delay: i * 0.3,
-            }}
-          />
-        ))}
-
-        {/* Animated route arcs */}
-        <motion.svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none">
-          <motion.path
-            d="M20 50 Q50 20 80 50"
-            stroke="var(--brand-primary)"
-            strokeWidth="0.5"
-            strokeDasharray="5 5"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={isInView ? { pathLength: 1, opacity: 0.3 } : {}}
-            transition={{ duration: 2, delay: 0.5 }}
-          />
-          <motion.path
-            d="M30 70 Q50 40 70 30"
-            stroke="var(--brand-accent)"
-            strokeWidth="0.5"
-            strokeDasharray="5 5"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={isInView ? { pathLength: 1, opacity: 0.3 } : {}}
-            transition={{ duration: 2, delay: 0.8 }}
-          />
-        </motion.svg>
-      </div>
-    </motion.div>
-  );
-}
+// Removed globe visualization to prevent overflow/overlap issues
 
 export function GamifiedMetrics({ metrics, title, subtitle }: GamifiedMetricsProps) {
   const containerRef = useRef<HTMLElement>(null);
@@ -446,18 +364,12 @@ export function GamifiedMetrics({ metrics, title, subtitle }: GamifiedMetricsPro
 
   return (
     <section ref={containerRef} className="relative py-16 lg:py-24 overflow-hidden">
-      {/* Background elements */}
-      <div className="absolute inset-0 pointer-events-none">
-        {/* Grid pattern */}
-        <div className="metrics-bg-element absolute inset-0 bg-grid-pattern opacity-20" />
-
-        {/* Gradient orbs */}
-        <div className="metrics-bg-element absolute -top-40 -left-40 w-80 h-80 bg-[var(--brand-primary)]/10 rounded-full blur-3xl" />
-        <div className="metrics-bg-element absolute -bottom-40 -right-40 w-96 h-96 bg-[var(--brand-accent)]/10 rounded-full blur-3xl" />
+      {/* Background elements - contained within section */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Gradient orbs - positioned to stay within bounds */}
+        <div className="absolute top-0 left-0 w-64 h-64 bg-[var(--brand-primary)]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+        <div className="absolute bottom-0 right-0 w-72 h-72 bg-[var(--brand-accent)]/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
       </div>
-
-      {/* Globe visualization */}
-      <GlobeVisualization isInView={isInView} />
 
       <div className="container-custom relative">
         {/* Section Header */}

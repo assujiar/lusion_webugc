@@ -308,13 +308,10 @@ export function ServicesTeaser({ title, subtitle, services, learnMoreText }: Ser
 
   return (
     <section ref={sectionRef} className="section-alt relative py-20 lg:py-28 overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-0 w-64 h-64 bg-[var(--brand-primary)]/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-[var(--brand-accent)]/5 rounded-full blur-3xl" />
-
-        {/* Industrial grid */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+      {/* Background decoration - contained */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-0 left-0 w-64 h-64 bg-[var(--brand-primary)]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/4" />
+        <div className="absolute bottom-0 right-0 w-72 h-72 bg-[var(--brand-accent)]/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/4" />
       </div>
 
       <div className="container-custom relative z-10">

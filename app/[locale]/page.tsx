@@ -260,8 +260,8 @@ export default async function HomePage({ params }: PageProps) {
         destinationLabel={locale === "id" ? "Tujuan" : "Destination"}
       />
 
-      {/* Case Studies Carousel - 3D perspective */}
-      <div className="section-alt relative">
+      {/* Case Studies Carousel */}
+      <div className="section-alt">
         <CaseStudiesCarousel
           title={t.caseStudies.title}
           subtitle={t.caseStudies.subtitle}
