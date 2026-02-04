@@ -18,6 +18,7 @@ Website resmi Utama Globalindo Cargo - jasa pengiriman dan logistik terpercaya.
 - **Package Manager**: pnpm
 
 ### Motion & 3D Stack
+
 - **Animation**: GSAP + ScrollTrigger, Framer Motion
 - **3D Graphics**: Three.js + @react-three/fiber + @react-three/drei
 - **Smooth Scroll**: Lenis (desktop only)
@@ -231,7 +232,13 @@ newugcweb/
 │   ├── seo/                # SEO components
 │   │   └── json-ld.tsx     # Structured data
 │   ├── ui/                 # shadcn/ui components
-│   └── shared/             # Shared components
+│   ├── shared/             # Shared components
+│   └── core/               # Core playful components
+│       ├── index.ts        # Exports
+│       ├── preloader.tsx   # Cinematic preloader
+│       ├── blob-cluster.tsx # Animated gradient blobs
+│       ├── industrial-grid.tsx # Animated grid background
+│       └── skeleton.tsx    # Playful skeleton loaders
 ├── lib/
 │   ├── data/               # Static data definitions
 │   │   ├── services.ts     # Service slugs & icons
@@ -248,8 +255,13 @@ newugcweb/
 │   ├── utm/                # UTM tracking
 │   │   └── index.ts        # UTM capture & storage
 │   ├── utils.ts            # Utility functions
+│   ├── motion.ts           # GSAP & Framer Motion utilities
 │   ├── env.ts              # Environment validation
 │   ├── rate-limit.ts       # Rate limiting utility
+│   ├── stores/             # Zustand state stores
+│   │   ├── index.ts        # Exports
+│   │   ├── ui-store.ts     # Core UI state
+│   │   └── ui-playful-store.ts # Playful features state
 │   └── validations/        # Zod schemas
 │       └── quote.ts        # Quote wizard validation
 ├── messages/               # Translation dictionaries
@@ -388,19 +400,20 @@ Gunakan CSS classes yang sudah theme-aware:
 
 Brand colors (HEX values, tidak boleh diubah):
 
-| Name            | HEX       | Usage                          |
-| --------------- | --------- | ------------------------------ |
-| Red-Orange      | `#FF4600` | Primary action                 |
-| Sinopia         | `#DC2F02` | Danger/critical                |
-| Amber           | `#F58220` | Secondary highlight            |
-| Vivid Amber     | `#FF9F1C` | Hover/secondary CTA            |
-| Cinnabar        | `#E35935` | Warm accent/alert              |
-| Vivid Tangerine | `#FF6B33` | Gradient pair/warm CTA         |
-| Space Black     | `#0B1220` | Dark base                      |
-| Midnight Navy   | `#0F1A2D` | Dark surface                   |
-| White           | `#FFFFFF` | Light base                     |
+| Name            | HEX       | Usage                  |
+| --------------- | --------- | ---------------------- |
+| Red-Orange      | `#FF4600` | Primary action         |
+| Sinopia         | `#DC2F02` | Danger/critical        |
+| Amber           | `#F58220` | Secondary highlight    |
+| Vivid Amber     | `#FF9F1C` | Hover/secondary CTA    |
+| Cinnabar        | `#E35935` | Warm accent/alert      |
+| Vivid Tangerine | `#FF6B33` | Gradient pair/warm CTA |
+| Space Black     | `#0B1220` | Dark base              |
+| Midnight Navy   | `#0F1A2D` | Dark surface           |
+| White           | `#FFFFFF` | Light base             |
 
 CSS Variables tersedia:
+
 - `var(--brand-red-orange)`
 - `var(--brand-sinopia)`
 - `var(--brand-amber)`
@@ -418,6 +431,7 @@ Menggunakan Lufga font (local, bukan Google Fonts):
 - **Font Display** (`font-display`): Headings, hero text (weight 700-900)
 
 Tailwind classes:
+
 ```html
 <p class="font-sans font-normal">Body text</p>
 <h1 class="font-display font-bold">Heading</h1>
@@ -425,17 +439,17 @@ Tailwind classes:
 ```
 
 Weight mapping:
-| Style      | Weight |
+| Style | Weight |
 | ---------- | ------ |
-| Thin       | 100    |
-| ExtraLight | 200    |
-| Light      | 300    |
-| Regular    | 400    |
-| Medium     | 500    |
-| SemiBold   | 600    |
-| Bold       | 700    |
-| ExtraBold  | 800    |
-| Black      | 900    |
+| Thin | 100 |
+| ExtraLight | 200 |
+| Light | 300 |
+| Regular | 400 |
+| Medium | 500 |
+| SemiBold | 600 |
+| Bold | 700 |
+| ExtraBold | 800 |
+| Black | 900 |
 
 ## Motion & 3D System
 
@@ -450,12 +464,12 @@ Website menggunakan progressive enhancement untuk animasi dan 3D:
 
 ### Progressive Enhancement
 
-| Device | 3D Scene | Smooth Scroll | Animations |
-|--------|----------|---------------|------------|
-| Desktop (≥1024px) | Yes | Lenis | Full |
-| Tablet (768-1023px) | No | Native | Reduced |
-| Mobile (<768px) | No | Native | Minimal |
-| Reduced Motion | No | Native | None |
+| Device              | 3D Scene | Smooth Scroll | Animations |
+| ------------------- | -------- | ------------- | ---------- |
+| Desktop (≥1024px)   | Yes      | Lenis         | Full       |
+| Tablet (768-1023px) | No       | Native        | Reduced    |
+| Mobile (<768px)     | No       | Native        | Minimal    |
+| Reduced Motion      | No       | Native        | None       |
 
 ### Cinematic Components
 
@@ -553,6 +567,117 @@ const { isMobile, scrollY, heroVisible } = useUIStore();
 import { useSmoothScroll } from "@/components/providers";
 const { scrollTo } = useSmoothScroll();
 scrollTo("#section", { offset: -100, duration: 1.2 });
+```
+
+### Playful UI Store
+
+```tsx
+import { useUIPlayfulStore, useShouldEnablePlayful } from "@/lib/stores";
+
+// Check if playful features should be enabled
+const { enableBlobs, enableGridMorph, enable3D } = useShouldEnablePlayful();
+
+// Access playful state
+const { isExplorationMode, setExplorationMode, hasSeenPreloader } = useUIPlayfulStore();
+```
+
+## Playful Features (Enhancement Cycle)
+
+### Preloader
+
+Cinematic preloader that shows once per session:
+
+- Logo transforms into logistics lines
+- Progress bar indicator
+- Respects `prefers-reduced-motion`
+
+```tsx
+// Preloader is automatically rendered via PlayfulProvider
+// Clear session storage to see it again during development
+```
+
+### Exploration Mode
+
+Experimental navigation where nav items scatter across screen:
+
+```tsx
+// Toggle via compass icon in header (desktop only)
+// Or programmatically:
+const { isExplorationMode, setExplorationMode } = useUIPlayfulStore();
+setExplorationMode(true); // Enable
+// Press Escape or click item to exit
+```
+
+### Background Effects
+
+Animated organic backgrounds for sections:
+
+```tsx
+import { BlobCluster, IndustrialGrid } from "@/components/core";
+
+// Blob cluster with preset variants
+<BlobCluster variant="hero" /> // hero, default, subtle, footer
+
+// Animated grid background
+<IndustrialGrid variant="default" scrollAnimated />
+```
+
+### Skeleton Loaders
+
+Playful loading states:
+
+```tsx
+import {
+  Skeleton,
+  TextSkeleton,
+  CardSkeleton,
+  GridSkeleton,
+  PageSkeleton,
+} from "@/components/core";
+
+// Basic shimmer
+<Skeleton className="h-40 w-full" />
+
+// Text lines
+<TextSkeleton lines={3} width="lg" />
+
+// Full page loading
+<PageSkeleton variant="playful" sections={3} />
+```
+
+### Motion Utilities
+
+Reusable animation presets:
+
+```tsx
+import {
+  fadeInUp,
+  staggerContainer,
+  transitions,
+  easing,
+  createTimeline,
+} from "@/lib/motion";
+
+// Framer Motion variants
+<motion.div variants={fadeInUp}>Content</motion.div>
+
+// Stagger container
+<motion.div variants={staggerContainer}>
+  <motion.div variants={fadeInUp}>Item 1</motion.div>
+  <motion.div variants={fadeInUp}>Item 2</motion.div>
+</motion.div>
+
+// Transition presets
+<motion.div
+  whileHover={{ scale: 1.02 }}
+  transition={transitions.spring}
+>
+  Hover me
+</motion.div>
+
+// GSAP timeline
+const tl = createTimeline({ onComplete: () => console.log('done') });
+tl.to(element, { opacity: 1, duration: 0.5 });
 ```
 
 ## Marketing Components
