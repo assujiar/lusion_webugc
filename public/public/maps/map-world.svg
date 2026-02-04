@@ -130,18 +130,15 @@
     </circle>
 
     <!-- Clickable pin -->
-    <a xlink:href="https://www.google.com/maps/search/?api=1&amp;query=-6.238769,106.845263"
-       href="https://www.google.com/maps/search/?api=1&amp;query=-6.238769,106.845263"
+    <a xlink:href="https://maps.app.goo.gl/RVqb4zbScCHz7cTq6"
+       href="https://maps.app.goo.gl/RVqb4zbScCHz7cTq6"
        target="_blank"
        rel="noopener noreferrer">
       <title>UGC Logistics — PT Utama Globalindo Cargo</title>
 
-      <!-- IMPORTANT:
-           Browser only can load this if the file exists under /public.
-           Copy components/maps/map-point.svg -> public/components/maps/map-point.svg
-      -->
-      <image href="/components/maps/map-point.svg"
-             xlink:href="/components/maps/map-point.svg"
+
+      <image href="/public/maps/map-point.svg"
+             xlink:href="/public/maps/map-point.svg"
              x="784.7924" y="241.3299"
              width="24" height="28"
              opacity="0.98"/>
