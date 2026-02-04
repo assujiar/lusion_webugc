@@ -176,6 +176,9 @@ export function useShouldEnablePlayful() {
   };
 }
 
+// Track if WebGL detection has already been performed to prevent repeated calls
+let webglDetectionDone = false;
+
 /**
  * Hook to detect and set WebGL capabilities
  * Call this in a useEffect on mount
@@ -184,6 +187,12 @@ export function useDetectWebGLCapabilities() {
   const { setSupports3D, setWebGLTier, setGPUInfo, setMotionIntensity } = useUIPlayfulStore();
 
   const detect = () => {
+    // Prevent repeated detection which causes WebGL context accumulation
+    if (webglDetectionDone) {
+      return;
+    }
+    webglDetectionDone = true;
+
     // Check for WebGL support
     const canvas = document.createElement("canvas");
     const gl = (canvas.getContext("webgl2") ||
@@ -226,6 +235,12 @@ export function useDetectWebGLCapabilities() {
       }
     } catch {
       setWebGLTier(1); // Assume basic on error
+    }
+
+    // Clean up WebGL context to prevent context leak
+    const loseContextExt = gl.getExtension("WEBGL_lose_context");
+    if (loseContextExt) {
+      loseContextExt.loseContext();
     }
 
     // Check for reduced motion preference
