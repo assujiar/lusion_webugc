@@ -129,12 +129,12 @@ export function Header({ locale, dictionary }: HeaderProps) {
           />
         )}
 
-        <div className="container-custom">
+        <div className="container-custom !px-4 lg:!px-6">
           <div className="flex h-16 items-center justify-between relative">
-            {/* Logo - Left */}
+            {/* Logo - Left (flush to edge) */}
             <Link
               href={`/${locale}`}
-              className="flex items-center gap-2 font-display text-xl font-bold group z-10"
+              className="flex items-center gap-2 font-display text-xl font-bold group z-10 -ml-1"
             >
               <motion.div
                 whileHover={!prefersReducedMotion ? { scale: 1.1, rotate: -5 } : undefined}
