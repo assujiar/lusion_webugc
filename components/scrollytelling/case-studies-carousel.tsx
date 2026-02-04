@@ -29,73 +29,156 @@ interface CaseStudiesCarouselProps {
   viewAllHref: string;
 }
 
-// Individual case study card
-function CaseStudyCard({ caseStudy }: { caseStudy: CaseStudy }) {
+// Individual case study card with 3D hover effects
+function CaseStudyCard({ caseStudy, index }: { caseStudy: CaseStudy; index: number }) {
   const { prefersReducedMotion } = useUIStore();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [rotateX, setRotateX] = useState(0);
+  const [rotateY, setRotateY] = useState(0);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || !cardRef.current) return;
+
+    const card = cardRef.current;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    // Calculate rotation (max 10 degrees)
+    const rotateXVal = ((y - centerY) / centerY) * -8;
+    const rotateYVal = ((x - centerX) / centerX) * 8;
+
+    setRotateX(rotateXVal);
+    setRotateY(rotateYVal);
+  };
+
+  const handleMouseLeave = () => {
+    setRotateX(0);
+    setRotateY(0);
+  };
 
   return (
     <motion.div
-      className="h-full surface-card overflow-hidden"
-      whileHover={!prefersReducedMotion ? { y: -5 } : undefined}
-      transition={{ duration: 0.3 }}
+      ref={cardRef}
+      className="h-full perspective-1000"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
     >
-      <div className="relative p-6 lg:p-8 h-full flex flex-col">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-primary)]/5 to-transparent pointer-events-none" />
-
-        {/* Quote icon */}
-        <div className="relative mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--brand-primary)]/10 flex-shrink-0">
-          <Quote className="h-5 w-5 text-[var(--brand-primary)]" />
+      <motion.div
+        className="relative h-full surface-card overflow-hidden rounded-2xl border border-[var(--border-default)]"
+        style={{
+          transformStyle: "preserve-3d",
+        }}
+        animate={{
+          rotateX: rotateX,
+          rotateY: rotateY,
+          scale: rotateX !== 0 || rotateY !== 0 ? 1.02 : 1,
+        }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      >
+        {/* Animated gradient background */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-primary)]/8 via-transparent to-[var(--brand-accent)]/5" />
+          {/* Shine effect on hover */}
+          <motion.div
+            className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent"
+            style={{
+              transform: `translateX(${rotateY * 10}px) translateY(${rotateX * -10}px)`,
+            }}
+          />
         </div>
 
-        {/* Industry badge */}
-        <div className="relative mb-4">
-          <span className="inline-block px-3 py-1 text-xs font-medium bg-[var(--brand-primary)]/10 text-[var(--brand-primary)] rounded-full">
-            {caseStudy.industry}
-          </span>
-        </div>
-
-        {/* Quote */}
-        <blockquote className="relative mb-6 flex-1">
-          <p className="text-base lg:text-lg text-[var(--text)] leading-relaxed line-clamp-4">
-            &ldquo;{caseStudy.quote}&rdquo;
-          </p>
-        </blockquote>
-
-        {/* Metric highlight */}
-        {caseStudy.metric && (
-          <div className="relative mb-6 p-4 rounded-xl bg-[var(--brand-primary)]/5 border border-[var(--brand-primary)]/10">
-            <div className="font-display text-2xl lg:text-3xl font-black text-[var(--brand-primary)]">
-              {caseStudy.metric.value}
-            </div>
-            <div className="text-sm text-[var(--text-muted)]">{caseStudy.metric.label}</div>
-          </div>
-        )}
-
-        {/* Author info */}
-        <div className="relative flex items-center gap-4">
-          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-accent)] flex items-center justify-center text-white font-bold flex-shrink-0">
-            {caseStudy.author.charAt(0)}
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="font-semibold text-[var(--text)] truncate">{caseStudy.author}</div>
-            <div className="text-sm text-[var(--text-muted)] truncate">
-              {caseStudy.role}, {caseStudy.company}
+        <div className="relative p-6 lg:p-8 h-full flex flex-col">
+          {/* Quote icon with glow */}
+          <div className="relative mb-4 inline-flex">
+            <div className="absolute inset-0 bg-[var(--brand-primary)]/20 rounded-full blur-xl" />
+            <div className="relative h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-accent)] flex text-white shadow-lg">
+              <Quote className="h-6 w-6" />
             </div>
           </div>
-        </div>
 
-        {/* Read more link */}
-        <div className="relative mt-6 pt-4 border-t border-[var(--border-default)]">
-          <Link
-            href={caseStudy.href}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[var(--brand-primary)] hover:underline"
+          {/* Industry badge */}
+          <div className="relative mb-4">
+            <span className="inline-block px-4 py-1.5 text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[var(--brand-primary)]/10 to-[var(--brand-accent)]/10 text-[var(--brand-primary)] rounded-full border border-[var(--brand-primary)]/20">
+              {caseStudy.industry}
+            </span>
+          </div>
+
+          {/* Quote */}
+          <blockquote className="relative mb-6 flex-1">
+            <p className="text-base lg:text-lg text-[var(--text)] leading-relaxed font-medium line-clamp-4">
+              &ldquo;{caseStudy.quote}&rdquo;
+            </p>
+          </blockquote>
+
+          {/* Metric highlight with animation */}
+          {caseStudy.metric && (
+            <motion.div
+              className="relative mb-6 p-5 rounded-xl overflow-hidden"
+              style={{
+                background:
+                  "linear-gradient(135deg, var(--brand-primary)/10 0%, var(--brand-accent)/5 100%)",
+              }}
+              whileHover={!prefersReducedMotion ? { scale: 1.02 } : undefined}
+            >
+              {/* Animated background */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[var(--brand-primary)]/5 to-[var(--brand-accent)]/10" />
+
+              <div className="relative">
+                <div className="font-display text-3xl lg:text-4xl font-black bg-gradient-to-r from-[var(--brand-primary)] to-[var(--brand-accent)] bg-clip-text text-transparent">
+                  {caseStudy.metric.value}
+                </div>
+                <div className="text-sm text-[var(--text-muted)] mt-1">
+                  {caseStudy.metric.label}
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {/* Author info with avatar */}
+          <div className="relative flex items-center gap-4 p-3 rounded-xl bg-[var(--surface-muted)]/50">
+            {/* Avatar with gradient border */}
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-accent)] rounded-full blur-sm opacity-50" />
+              <div className="relative w-12 h-12 rounded-full bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-accent)] flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                {caseStudy.author.charAt(0)}
+              </div>
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="font-bold text-[var(--text)] truncate">{caseStudy.author}</div>
+              <div className="text-sm text-[var(--text-muted)] truncate">{caseStudy.role}</div>
+              <div className="text-xs text-[var(--brand-primary)] truncate font-medium">
+                {caseStudy.company}
+              </div>
+            </div>
+          </div>
+
+          {/* Read more link with hover effect */}
+          <motion.div
+            className="relative mt-6 pt-4 border-t border-[var(--border-default)]"
+            whileHover={!prefersReducedMotion ? { x: 5 } : undefined}
           >
-            Read full story
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+            <Link
+              href={caseStudy.href}
+              className="inline-flex items-center gap-2 text-sm font-bold text-[var(--brand-primary)] group"
+            >
+              Read full story
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
         </div>
-      </div>
+
+        {/* Corner accent */}
+        <div className="absolute top-0 right-0 w-20 h-20 overflow-hidden pointer-events-none">
+          <div className="absolute -top-10 -right-10 w-20 h-20 bg-gradient-to-br from-[var(--brand-primary)]/20 to-transparent rotate-45" />
+        </div>
+      </motion.div>
     </motion.div>
   );
 }
@@ -304,16 +387,9 @@ export function CaseStudiesCarousel({
             style={{ scrollSnapType: "x mandatory" }}
           >
             {caseStudies.map((caseStudy, index) => (
-              <motion.div
-                key={caseStudy.id}
-                className="flex-shrink-0 w-[380px] snap-start"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <CaseStudyCard caseStudy={caseStudy} />
-              </motion.div>
+              <div key={caseStudy.id} className="flex-shrink-0 w-[380px] snap-start">
+                <CaseStudyCard caseStudy={caseStudy} index={index} />
+              </div>
             ))}
           </div>
         ) : (
@@ -325,16 +401,9 @@ export function CaseStudiesCarousel({
             onDragEnd={handleDragEnd}
           >
             {caseStudies.map((caseStudy, index) => (
-              <motion.div
-                key={caseStudy.id}
-                className="flex-shrink-0 w-[85vw] max-w-[320px] snap-center"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <CaseStudyCard caseStudy={caseStudy} />
-              </motion.div>
+              <div key={caseStudy.id} className="flex-shrink-0 w-[85vw] max-w-[320px] snap-center">
+                <CaseStudyCard caseStudy={caseStudy} index={index} />
+              </div>
             ))}
           </motion.div>
         )}

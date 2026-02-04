@@ -54,12 +54,12 @@ export function AnimatedProgressBar({ currentStep, totalSteps, labels, locale }:
     <div
       ref={containerRef}
       className={cn(
-        "w-full",
-        isMobile && "sticky top-0 z-20 bg-[var(--bg)]/95 backdrop-blur-sm py-4 -mx-4 px-4"
+        "w-full mb-16 sm:mb-20",
+        isMobile && "sticky top-0 z-20 bg-[var(--bg)]/95 backdrop-blur-sm py-4 -mx-4 px-4 mb-12"
       )}
     >
       {/* Progress Track */}
-      <div className="relative">
+      <div className="relative pb-12 sm:pb-8">
         {/* Background Track */}
         <div className="h-2 w-full rounded-full bg-[var(--border-default)] overflow-hidden">
           {/* Animated Progress Fill */}
