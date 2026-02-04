@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
 import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
-import { Hero, CTASection } from "@/components/marketing";
+import { CTASection } from "@/components/marketing";
+import { ServiceHero } from "@/components/scrollytelling";
 import { getServiceBySlug, getAllServiceSlugs, services } from "@/lib/data";
 
 interface PageProps {
@@ -16,6 +17,53 @@ export async function generateStaticParams() {
   return locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
+// Long-tail SEO keywords per service
+const serviceSeoData: Record<
+  string,
+  { keywords: { id: string; en: string }; longDesc: { id: string; en: string } }
+> = {
+  domestic: {
+    keywords: {
+      id: "jasa pengiriman domestik, ekspedisi kargo Indonesia, angkutan barang antar pulau, freight forwarder lokal",
+      en: "domestic freight Indonesia, inter-island cargo shipping, local freight forwarder, Indonesia logistics",
+    },
+    longDesc: {
+      id: "Layanan pengiriman kargo domestik terpercaya ke seluruh Indonesia. Jangkau 500+ kota dengan layanan door-to-door.",
+      en: "Trusted domestic cargo shipping service across Indonesia. Reach 500+ cities with door-to-door delivery.",
+    },
+  },
+  international: {
+    keywords: {
+      id: "freight forwarder internasional, ekspor impor Indonesia, pengiriman luar negeri, jasa cargo internasional",
+      en: "international freight forwarder, Indonesia import export, overseas shipping, international cargo service",
+    },
+    longDesc: {
+      id: "Solusi freight forwarding internasional lengkap untuk ekspor impor. Jaringan global ke 150+ negara.",
+      en: "Complete international freight forwarding solutions for import export. Global network to 150+ countries.",
+    },
+  },
+  warehouse: {
+    keywords: {
+      id: "jasa gudang Jakarta, warehouse logistik, penyimpanan barang industri, fulfillment center Indonesia",
+      en: "Jakarta warehouse services, logistics warehouse, industrial storage, Indonesia fulfillment center",
+    },
+    longDesc: {
+      id: "Layanan pergudangan modern dengan fasilitas lengkap di Jakarta dan kota besar Indonesia.",
+      en: "Modern warehousing services with complete facilities in Jakarta and major Indonesian cities.",
+    },
+  },
+  consultation: {
+    keywords: {
+      id: "konsultan logistik Indonesia, supply chain consulting, optimasi rantai pasok, solusi logistik bisnis",
+      en: "Indonesia logistics consultant, supply chain consulting, logistics optimization, business logistics solutions",
+    },
+    longDesc: {
+      id: "Konsultasi ahli untuk optimasi supply chain dan solusi logistik bisnis Anda.",
+      en: "Expert consultation for supply chain optimization and business logistics solutions.",
+    },
+  },
+};
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isValidLocale(locale)) return {};
@@ -23,9 +71,36 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!service) return {};
   const dict = await getDictionary(locale as Locale);
   const serviceData = dict.services[service.dictionaryKey];
+  const seoData = serviceSeoData[slug];
+  const keywords = seoData?.keywords[locale as "id" | "en"] || "";
+  const longDesc = seoData?.longDesc[locale as "id" | "en"] || serviceData.description;
+
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://ugcargo.co.id";
+
   return {
-    title: serviceData.title,
-    description: serviceData.description,
+    title: `${serviceData.title} | UG Cargo - ${locale === "id" ? "Freight Forwarder Terpercaya" : "Trusted Freight Forwarder"}`,
+    description: longDesc,
+    keywords: keywords,
+    alternates: {
+      canonical: `${baseUrl}/${locale}/services/${slug}`,
+      languages: {
+        id: `${baseUrl}/id/services/${slug}`,
+        en: `${baseUrl}/en/services/${slug}`,
+      },
+    },
+    openGraph: {
+      title: serviceData.title,
+      description: longDesc,
+      url: `${baseUrl}/${locale}/services/${slug}`,
+      siteName: "UG Cargo",
+      type: "website",
+      locale: locale === "id" ? "id_ID" : "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: serviceData.title,
+      description: longDesc,
+    },
   };
 }
 
@@ -50,9 +125,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   return (
     <>
-      {/* Hero */}
-      <Hero
-        badge={{ icon: Icon, text: serviceData.title }}
+      {/* Kinetic Hero with animated icon decorations */}
+      <ServiceHero
+        iconName={service.slug}
+        badge={serviceData.title}
         title={serviceData.title}
         subtitle={serviceData.description}
         primaryCta={{
@@ -64,7 +140,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           href: "https://wa.me/6281234567890",
           isWhatsApp: true,
         }}
-        align="left"
+        variant="service"
       />
 
       {/* Features Section */}
