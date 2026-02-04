@@ -455,8 +455,42 @@ html.lenis body {
     @apply inline-flex items-center justify-center gap-2 font-medium transition-all duration-200;
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
     @apply disabled:pointer-events-none disabled:opacity-50;
+    @apply relative overflow-hidden;
     border-radius: var(--btn-radius);
     box-shadow: var(--btn-shadow);
+  }
+
+  /* Ripple effect for buttons */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at var(--ripple-x, 50%) var(--ripple-y, 50%),
+      rgba(255, 255, 255, 0.3) 0%,
+      transparent 60%
+    );
+    opacity: 0;
+    transform: scale(0);
+    transition:
+      transform 0.5s ease-out,
+      opacity 0.4s ease-out;
+    pointer-events: none;
+  }
+
+  .btn:active::after {
+    opacity: 1;
+    transform: scale(2.5);
+    transition:
+      transform 0s,
+      opacity 0s;
+  }
+
+  /* Disable ripple for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .btn::after {
+      display: none;
+    }
   }
 
   .btn-sm {
