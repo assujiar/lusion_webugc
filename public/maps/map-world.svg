@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500">
   <!-- World Map - Simplified continent shapes -->
-  <g fill="currentColor" opacity="0.15">
+  <g fill="#1a1a2e" opacity="0.12">
     <!-- North America -->
     <path d="M50 120 L80 80 L120 70 L160 65 L200 70 L240 85 L260 75 L280 80 L290 100 L280 120 L290 140 L280 160 L260 180 L240 200 L220 210 L180 220 L160 230 L140 225 L120 235 L100 230 L80 220 L60 200 L50 180 L45 150 Z"/>
     <!-- Greenland -->

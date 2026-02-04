@@ -34,7 +34,7 @@ interface HeroWorldMapBgProps {
   opacity?: number;
 }
 
-export function HeroWorldMapBg({ className, opacity = 0.15 }: HeroWorldMapBgProps) {
+export function HeroWorldMapBg({ className, opacity = 0.6 }: HeroWorldMapBgProps) {
   const { prefersReducedMotion } = useUIStore();
 
   return (
@@ -50,7 +50,7 @@ export function HeroWorldMapBg({ className, opacity = 0.15 }: HeroWorldMapBgProp
           fill
           sizes="100vw"
           aria-hidden="true"
-          className={cn("object-cover pointer-events-none select-none", "dark:opacity-[0.08]")}
+          className="object-cover pointer-events-none select-none"
           style={{ opacity }}
           priority={false}
           unoptimized
