@@ -1,0 +1,166 @@
+<!-- File: public/maps/map-world.svg -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1000 500"
+     preserveAspectRatio="xMidYMid meet"
+     role="img"
+     aria-label="World map with UGC Logistics pin">
+
+  <defs>
+    <!-- soft glow -->
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- subtle grid -->
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="currentColor" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background (transparent by default, but keep grid subtle) -->
+  <rect x="0" y="0" width="1000" height="500" fill="url(#grid)" opacity="0.9"/>
+
+  <!-- World map (decorative blobs, optimized for hero background) -->
+  <g id="world" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.4">
+    <!-- North America -->
+    <path d="M115,120
+             C120,80 160,60 210,65
+             C250,70 270,95 300,95
+             C345,95 375,80 405,100
+             C430,115 420,150 395,165
+             C365,185 340,210 300,210
+             C250,210 220,200 190,185
+             C155,170 110,155 115,120 Z"/>
+
+    <!-- Greenland -->
+    <path d="M335,65
+             C350,45 380,40 400,55
+             C418,68 408,92 386,95
+             C360,98 325,92 335,65 Z" stroke-opacity="0.11"/>
+
+    <!-- South America -->
+    <path d="M305,245
+             C335,235 370,250 380,280
+             C392,318 372,350 360,380
+             C345,418 315,435 295,415
+             C270,390 280,355 290,320
+             C297,295 280,260 305,245 Z"/>
+
+    <!-- Europe -->
+    <path d="M460,125
+             C470,98 505,92 530,105
+             C555,118 555,145 535,155
+             C515,165 495,175 472,165
+             C450,155 448,142 460,125 Z" stroke-opacity="0.18"/>
+
+    <!-- Africa -->
+    <path d="M495,175
+             C520,165 555,175 565,205
+             C580,250 560,285 545,320
+             C528,360 495,375 470,350
+             C445,325 452,290 465,255
+             C475,228 465,190 495,175 Z"/>
+
+    <!-- Middle East / West Asia bridge -->
+    <path d="M545,170
+             C565,160 590,170 600,190
+             C610,212 598,228 580,232
+             C560,236 540,220 540,198
+             C540,185 538,175 545,170 Z" stroke-opacity="0.12"/>
+
+    <!-- Asia -->
+    <path d="M565,120
+             C600,85 660,70 720,78
+             C780,86 820,112 865,120
+             C915,128 940,150 930,185
+             C920,220 880,235 850,245
+             C820,255 790,275 740,270
+             C690,265 660,252 625,235
+             C595,220 560,195 555,165
+             C552,145 552,133 565,120 Z"/>
+
+    <!-- Japan / Korea bump -->
+    <path d="M860,165
+             C872,152 890,156 895,172
+             C900,190 885,202 872,198
+             C860,194 852,176 860,165 Z" stroke-opacity="0.11"/>
+
+    <!-- Australia -->
+    <path d="M830,320
+             C855,300 900,300 930,325
+             C955,345 948,380 920,395
+             C890,412 845,410 825,385
+             C808,365 810,340 830,320 Z"/>
+
+    <!-- Antarctica -->
+    <path d="M80,455
+             C180,430 300,440 420,448
+             C560,458 680,462 820,445
+             C900,435 950,448 970,470
+             C840,490 650,492 500,490
+             C320,488 170,480 80,455 Z"
+          stroke-opacity="0.09"/>
+  </g>
+
+  <!-- UGC marker -->
+  <!-- Equirectangular projection on 1000x500:
+       x = (lng + 180)/360 * 1000  => 796.7924
+       y = (90 - lat)/180 * 500    => 267.3299
+       Point = (796.79, 267.33)
+  -->
+  <g id="ugc" filter="url(#softGlow)">
+    <!-- pulse rings -->
+    <circle cx="796.7924" cy="267.3299" r="4.8" fill="currentColor" fill-opacity="0.55">
+      <animate attributeName="fill-opacity" values="0.55;0.15;0.55" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <circle cx="796.7924" cy="267.3299" r="6" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2">
+      <animate attributeName="r" values="6;16" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.35;0" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <circle cx="796.7924" cy="267.3299" r="6" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.2">
+      <animate attributeName="r" values="10;22" dur="2.3s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.25;0" dur="2.3s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Clickable pin -->
+    <a xlink:href="https://www.google.com/maps/search/?api=1&amp;query=-6.238769,106.845263"
+       href="https://www.google.com/maps/search/?api=1&amp;query=-6.238769,106.845263"
+       target="_blank"
+       rel="noopener noreferrer">
+      <title>UGC Logistics — PT Utama Globalindo Cargo</title>
+
+      <!-- IMPORTANT:
+           Browser only can load this if the file exists under /public.
+           Copy components/maps/map-point.svg -> public/components/maps/map-point.svg
+      -->
+      <image href="/components/maps/map-point.svg"
+             xlink:href="/components/maps/map-point.svg"
+             x="784.7924" y="241.3299"
+             width="24" height="28"
+             opacity="0.98"/>
+
+      <!-- optional label -->
+      <text x="806.7924" y="258.3299"
+            font-family="Inter, Arial, sans-serif"
+            font-size="12"
+            fill="currentColor"
+            fill-opacity="0.55">
+        UGC Logistics
+      </text>
+    </a>
+  </g>
+
+  <!-- Reduced motion -->
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      animate { display: none; }
+    }
+  </style>
+</svg>
