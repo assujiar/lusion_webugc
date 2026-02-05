@@ -1,10 +1,16 @@
-import { Package, Globe, Warehouse, Phone } from "lucide-react";
+import { Package, Globe, Warehouse, Plane, FileCheck, Container } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export interface Service {
   slug: string;
   icon: LucideIcon;
-  dictionaryKey: "domestic" | "international" | "warehouse" | "consultation";
+  dictionaryKey:
+    | "domestic"
+    | "international"
+    | "importDTD"
+    | "charter"
+    | "warehouse"
+    | "projectCargo";
 }
 
 export const services: Service[] = [
@@ -19,14 +25,24 @@ export const services: Service[] = [
     dictionaryKey: "international",
   },
   {
+    slug: "import-dtd",
+    icon: FileCheck,
+    dictionaryKey: "importDTD",
+  },
+  {
+    slug: "charter",
+    icon: Plane,
+    dictionaryKey: "charter",
+  },
+  {
     slug: "warehouse",
     icon: Warehouse,
     dictionaryKey: "warehouse",
   },
   {
-    slug: "consultation",
-    icon: Phone,
-    dictionaryKey: "consultation",
+    slug: "project-cargo",
+    icon: Container,
+    dictionaryKey: "projectCargo",
   },
 ];
 

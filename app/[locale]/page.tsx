@@ -17,8 +17,10 @@ import { services } from "@/lib/data";
 const serviceIconNames: Record<string, string> = {
   domestic: "Package",
   international: "Globe",
+  "import-dtd": "FileCheck",
+  charter: "Plane",
   warehouse: "Warehouse",
-  consultation: "Phone",
+  "project-cargo": "Container",
 };
 
 // Icon names for journey steps
@@ -168,32 +170,25 @@ export default async function HomePage({ params }: PageProps) {
   }));
 
   // Services with enhanced data for flip cards
+  const serviceStats: Record<string, { value: string; label: string }> = {
+    domestic: { value: "34", label: "Provinces" },
+    international: { value: "150+", label: "Countries" },
+    "import-dtd": { value: "99%", label: "Clearance rate" },
+    charter: { value: "24/7", label: "Availability" },
+    warehouse: { value: "10K+", label: "sqm capacity" },
+    "project-cargo": { value: "500+", label: "Tons handled" },
+  };
+
   const cinematicServices = services.map((service) => {
     const serviceData = t.services[service.dictionaryKey];
+    const stat = serviceStats[service.slug] || { value: "100%", label: "Success rate" };
     return {
       iconName: serviceIconNames[service.slug] || "Package",
       title: serviceData.title,
       description: serviceData.shortDesc || serviceData.description,
       href: `/${locale}/services/${service.slug}`,
       features: serviceData.features || [],
-      stat: {
-        value:
-          service.slug === "domestic"
-            ? "24h"
-            : service.slug === "international"
-              ? "150+"
-              : service.slug === "warehouse"
-                ? "10K+"
-                : "100%",
-        label:
-          service.slug === "domestic"
-            ? "Express delivery"
-            : service.slug === "international"
-              ? "Countries"
-              : service.slug === "warehouse"
-                ? "sqm capacity"
-                : "Success rate",
-      },
+      stat,
     };
   });
 
