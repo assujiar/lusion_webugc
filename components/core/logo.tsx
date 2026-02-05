@@ -44,7 +44,8 @@ export function Logo({
   const dimensions = sizeConfig[size];
 
   // Build logo path based on variant and theme
-  const logoPath = `/logos/ugc/logougc${variant === "primary" ? "primer" : "sekunder"}for${isDark ? "dark" : "light"}theme.webp`;
+  // Note: "fordarktheme" logo is dark-colored (for light backgrounds), "forlighttheme" is light-colored (for dark backgrounds)
+  const logoPath = `/logos/ugc/logougc${variant === "primary" ? "primer" : "sekunder"}for${isDark ? "light" : "dark"}theme.webp`;
 
   if (!mounted) {
     // Return placeholder during SSR to avoid hydration mismatch
@@ -111,7 +112,8 @@ export function LogoIcon({
   };
 
   const dimensions = iconSizes[size];
-  const logoPath = `/logos/ugc/logougcsekunderfor${isDark ? "dark" : "light"}theme.webp`;
+  // Note: "fordarktheme" logo is dark-colored (for light backgrounds), "forlighttheme" is light-colored (for dark backgrounds)
+  const logoPath = `/logos/ugc/logougcsekunderfor${isDark ? "light" : "dark"}theme.webp`;
 
   if (!mounted) {
     return (
