@@ -79,7 +79,7 @@ export function Footer({ locale, dictionary }: FooterProps) {
               </motion.div>
               <span>
                 <span className="text-gradient">UGC</span>
-                <span className="text-[var(--text-secondary)] font-medium"> Cargo</span>
+                <span className="text-[var(--text-secondary)] font-medium"> Logistics</span>
               </span>
             </Link>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
@@ -179,9 +179,7 @@ export function Footer({ locale, dictionary }: FooterProps) {
               >
                 <MapPin className="h-5 w-5 text-[var(--brand-primary)] shrink-0 mt-0.5" />
                 <span className="text-sm text-[var(--text-muted)]">
-                  Jl. Raya Industri No. 123
-                  <br />
-                  Jakarta Utara, 14450
+                  {t.contact.info.address.value}
                 </span>
               </motion.li>
               <motion.li
@@ -191,10 +189,10 @@ export function Footer({ locale, dictionary }: FooterProps) {
               >
                 <Phone className="h-5 w-5 text-[var(--brand-primary)] shrink-0" />
                 <a
-                  href="tel:+6281234567890"
+                  href={`tel:${t.contact.info.phone.value.replace(/\s/g, '')}`}
                   className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200"
                 >
-                  +62 812-3456-7890
+                  {t.contact.info.phone.value}
                 </a>
               </motion.li>
               <motion.li
@@ -204,10 +202,10 @@ export function Footer({ locale, dictionary }: FooterProps) {
               >
                 <Mail className="h-5 w-5 text-[var(--brand-primary)] shrink-0" />
                 <a
-                  href="mailto:info@ugcargo.com"
+                  href={`mailto:${t.contact.info.email.value}`}
                   className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200"
                 >
-                  info@ugcargo.com
+                  {t.contact.info.email.value}
                 </a>
               </motion.li>
             </ul>

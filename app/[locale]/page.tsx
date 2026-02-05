@@ -1,7 +1,7 @@
 import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
 import { OrganizationJsonLd, LocalBusinessJsonLd } from "@/components/seo";
 import { notFound } from "next/navigation";
-import { ProofBar, FAQ } from "@/components/marketing";
+import { ProofBar, FAQ, GlobalAlliances } from "@/components/marketing";
 import { CTACinematic } from "@/components/cinematic";
 import {
   HeroCinematicV2,
@@ -226,6 +226,15 @@ export default async function HomePage({ params }: PageProps) {
 
       {/* Proof Bar */}
       <ProofBar title={t.proofBar.title} certifications={certifications} />
+
+      {/* Global Alliances Section */}
+      <GlobalAlliances
+        title={t.globalAlliances.title}
+        description={t.globalAlliances.description}
+        networks={t.globalAlliances.networks}
+        impact={t.globalAlliances.impact}
+        tagline={t.globalAlliances.tagline}
+      />
 
       {/* Gamified Metrics - Dashboard mini style */}
       <GamifiedMetrics
