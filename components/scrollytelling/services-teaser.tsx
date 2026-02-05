@@ -100,7 +100,7 @@ function ServiceFlipCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="relative aspect-[4/5]"
+      className="relative aspect-[5/7]"
       style={{ perspective: 1000 }}
     >
       <motion.div
@@ -122,13 +122,11 @@ function ServiceFlipCard({
       >
         {/* Front Face */}
         <div
-          className={cn(
-            "absolute inset-0 backface-hidden",
-            "rounded-2xl overflow-hidden",
-            "shadow-2xl shadow-black/20 dark:shadow-black/40",
-            "ring-1 ring-black/5 dark:ring-white/10"
-          )}
-          style={{ backfaceVisibility: "hidden" }}
+          className={cn("absolute inset-0 backface-hidden", "rounded-2xl overflow-hidden")}
+          style={{
+            backfaceVisibility: "hidden",
+            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 12px 24px -8px rgba(0, 0, 0, 0.2)",
+          }}
         >
           {/* Background Image */}
           {image && (
@@ -158,7 +156,11 @@ function ServiceFlipCard({
           <div className="absolute inset-0 p-6 lg:p-8 flex flex-col justify-end">
             {/* Icon container */}
             <motion.div
-              className="relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-500 bg-white dark:bg-slate-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10"
+              className="relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-500"
+              style={{
+                backgroundColor: "white",
+                boxShadow: "0 4px 14px rgba(0,0,0,0.15), 0 2px 6px rgba(0,0,0,0.1)",
+              }}
               animate={{
                 y: isHovered && !isFlipped ? -5 : 0,
                 scale: isHovered && !isFlipped ? 1.1 : 1,
@@ -223,12 +225,12 @@ function ServiceFlipCard({
           className={cn(
             "absolute inset-0 backface-hidden",
             "rounded-2xl overflow-hidden p-6 lg:p-8",
-            "bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-sinopia)]",
-            "shadow-2xl shadow-black/30"
+            "bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-sinopia)]"
           )}
           style={{
             backfaceVisibility: "hidden",
             transform: "rotateY(180deg)",
+            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 12px 24px -8px rgba(0, 0, 0, 0.2)",
           }}
         >
           {/* Back content */}
