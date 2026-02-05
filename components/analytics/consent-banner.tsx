@@ -88,7 +88,7 @@ function Toggle({
       onClick={() => !disabled && onChange(!checked)}
       className={cn(
         "relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200",
-        checked ? "bg-[var(--brand-primary)]" : "bg-[var(--surface-muted)]",
+        checked ? "bg-[var(--brand-primary)]" : "bg-slate-300 dark:bg-slate-600",
         disabled && "opacity-50 cursor-not-allowed"
       )}
     >
@@ -166,7 +166,7 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
         className="fixed bottom-0 left-0 right-0 z-[100] p-4 md:p-6 max-h-[85vh] overflow-y-auto"
       >
         <div className="mx-auto max-w-4xl">
-          <div className="relative bg-[var(--surface)] border border-[var(--border-default)] rounded-2xl shadow-2xl overflow-hidden">
+          <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
             {/* Decorative gradient */}
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[var(--brand-primary)] via-[var(--brand-accent)] to-[var(--brand-primary)]" />
 
@@ -181,10 +181,10 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
                   <Cookie className="h-6 w-6 text-[var(--brand-primary)]" />
                 </motion.div>
                 <div className="flex-1">
-                  <h3 className="font-display font-bold text-lg text-[var(--text)] mb-1">
+                  <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">
                     {t.title}
                   </h3>
-                  <p className="text-sm text-[var(--text-muted)]">{t.description}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{t.description}</p>
                 </div>
               </div>
 
@@ -198,7 +198,7 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t border-[var(--border-default)] pt-4 mt-4 space-y-3">
+                    <div className="border-t border-slate-200 dark:border-slate-700 pt-4 mt-4 space-y-3">
                       {categories.map((category) => {
                         const categoryT = t.categories[category];
                         const isNecessary = category === "necessary";
@@ -207,10 +207,10 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
                         return (
                           <div
                             key={category}
-                            className="flex items-center justify-between gap-4 p-3 rounded-lg bg-[var(--surface-muted)]/50"
+                            className="flex items-center justify-between gap-4 p-3 rounded-lg bg-slate-100 dark:bg-slate-800"
                           >
                             <div className="flex items-center gap-3 flex-1">
-                              <div className="w-8 h-8 rounded-lg bg-[var(--surface)] flex items-center justify-center">
+                              <div className="w-8 h-8 rounded-lg bg-white dark:bg-slate-700 flex items-center justify-center">
                                 {isNecessary ? (
                                   <Shield className="h-4 w-4 text-[var(--brand-primary)]" />
                                 ) : (
@@ -225,7 +225,7 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
                                 )}
                               </div>
                               <div>
-                                <p className="text-sm font-medium text-[var(--text)]">
+                                <p className="text-sm font-medium text-slate-900 dark:text-white">
                                   {categoryT.title}
                                   {isNecessary && (
                                     <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">
@@ -233,7 +233,7 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
                                     </span>
                                   )}
                                 </p>
-                                <p className="text-xs text-[var(--text-muted)]">
+                                <p className="text-xs text-slate-600 dark:text-slate-400">
                                   {categoryT.description}
                                 </p>
                               </div>
@@ -256,7 +256,7 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
                 {/* Customize toggle */}
                 <button
                   onClick={() => setShowDetails(!showDetails)}
-                  className="flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+                  className="flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
                 >
                   {showDetails ? (
                     <>
@@ -279,7 +279,7 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
                     <>
                       <button
                         onClick={rejectAll}
-                        className="px-4 py-2.5 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--border-default)] rounded-lg transition-colors"
+                        className="px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-600 rounded-lg transition-colors"
                       >
                         {t.rejectAll}
                       </button>
@@ -296,7 +296,7 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
                     <>
                       <button
                         onClick={rejectAll}
-                        className="px-4 py-2.5 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--border-default)] rounded-lg transition-colors"
+                        className="px-4 py-2.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-600 rounded-lg transition-colors"
                       >
                         {t.rejectAll}
                       </button>
