@@ -123,6 +123,16 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
     return () => cancelAnimationFrame(frame);
   }, [preferences]);
 
+  // Prevent body scroll when banner is shown
+  useEffect(() => {
+    if (mounted && !hasConsented) {
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = "";
+      };
+    }
+  }, [mounted, hasConsented]);
+
   // Don't show if already consented or not mounted
   if (!mounted || hasConsented) {
     return null;
@@ -153,7 +163,7 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
         animate={{ opacity: 1, y: 0 }}
         exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 100 }}
         transition={{ type: "spring", damping: 25, stiffness: 200 }}
-        className="fixed bottom-0 left-0 right-0 z-[100] p-4 md:p-6"
+        className="fixed bottom-0 left-0 right-0 z-[100] p-4 md:p-6 max-h-[85vh] overflow-y-auto"
       >
         <div className="mx-auto max-w-4xl">
           <div className="relative bg-[var(--surface)] border border-[var(--border-default)] rounded-2xl shadow-2xl overflow-hidden">
