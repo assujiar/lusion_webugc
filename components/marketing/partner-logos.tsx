@@ -95,17 +95,17 @@ export function PartnerLogos({ title, description, tagline }: PartnerLogosProps)
             <motion.div
               key={partner.name}
               className={cn(
-                "group relative aspect-square rounded-2xl overflow-hidden cursor-default",
-                // Glassmorphism base
-                "bg-white/5 dark:bg-white/5",
-                "backdrop-blur-md",
+                "group relative aspect-square rounded-full overflow-hidden cursor-default",
+                // Glassmorphism base - 85% opacity
+                "bg-white/85 dark:bg-slate-800/85",
+                "backdrop-blur-xl",
                 // Claymorphism shadows
-                "shadow-[8px_8px_16px_rgba(0,0,0,0.1),-4px_-4px_12px_rgba(255,255,255,0.1)]",
+                "shadow-[8px_8px_16px_rgba(0,0,0,0.1),-4px_-4px_12px_rgba(255,255,255,0.8)]",
                 "dark:shadow-[8px_8px_16px_rgba(0,0,0,0.3),-4px_-4px_12px_rgba(255,255,255,0.05)]",
                 // Border
-                "border border-white/20 dark:border-white/10",
+                "border border-white/40 dark:border-white/10",
                 // Hover effects
-                "hover:shadow-[12px_12px_24px_rgba(0,0,0,0.15),-6px_-6px_18px_rgba(255,255,255,0.15)]",
+                "hover:shadow-[12px_12px_24px_rgba(0,0,0,0.15),-6px_-6px_18px_rgba(255,255,255,0.9)]",
                 "dark:hover:shadow-[12px_12px_24px_rgba(0,0,0,0.4),-6px_-6px_18px_rgba(255,255,255,0.08)]",
                 "hover:border-[var(--brand-primary)]/30",
                 "transition-all duration-300"
