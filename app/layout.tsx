@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { fontVariables } from "@/components/fonts/lufga";
 import "./globals.css";
 
@@ -24,6 +25,7 @@ export default function RootLayout({
     <html suppressHydrationWarning>
       <body className={`${fontVariables} font-sans antialiased`}>
         {children}
+        <Analytics />
       </body>
     </html>
   );
