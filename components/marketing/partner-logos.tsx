@@ -120,8 +120,8 @@ export function PartnerLogos({ title, description, tagline }: PartnerLogosProps)
               <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               {/* Logo Container */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-4 lg:p-6">
-                <div className="relative w-full h-16 lg:h-20 mb-3">
+              <div className="absolute inset-0 flex items-center justify-center p-6 lg:p-8">
+                <div className="relative w-3/4 h-3/4">
                   <Image
                     src={partner.logo}
                     alt={partner.fullName}
@@ -131,9 +131,6 @@ export function PartnerLogos({ title, description, tagline }: PartnerLogosProps)
                     sizes="(max-width: 640px) 40vw, (max-width: 1024px) 25vw, 20vw"
                   />
                 </div>
-                <span className="text-xs lg:text-sm font-medium text-[var(--text-muted)] text-center group-hover:text-[var(--text-secondary)] transition-colors line-clamp-2">
-                  {partner.fullName}
-                </span>
               </div>
 
               {/* Shine effect on hover */}

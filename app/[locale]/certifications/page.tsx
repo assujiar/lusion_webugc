@@ -69,8 +69,8 @@ export default async function PartnersPage({ params }: PageProps) {
                   className="group relative rounded-3xl overflow-hidden cursor-default bg-white/85 dark:bg-slate-800/85 backdrop-blur-xl shadow-[8px_8px_16px_rgba(0,0,0,0.1),-4px_-4px_12px_rgba(255,255,255,0.8)] dark:shadow-[8px_8px_16px_rgba(0,0,0,0.3),-4px_-4px_12px_rgba(255,255,255,0.05)] border border-white/40 dark:border-white/10 hover:shadow-[12px_12px_24px_rgba(0,0,0,0.15),-6px_-6px_18px_rgba(255,255,255,0.9)] dark:hover:shadow-[12px_12px_24px_rgba(0,0,0,0.4),-6px_-6px_18px_rgba(255,255,255,0.08)] hover:border-[var(--brand-primary)]/30 transition-all duration-300 hover:-translate-y-1"
                 >
                   {/* Logo Section */}
-                  <div className="aspect-[4/3] relative flex items-center justify-center p-6">
-                    <div className="relative w-full h-16">
+                  <div className="aspect-[4/3] relative flex items-center justify-center p-4">
+                    <div className="relative w-full h-24">
                       <Image
                         src={logo}
                         alt={partnerData.fullName}
