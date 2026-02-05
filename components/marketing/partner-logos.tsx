@@ -90,12 +90,12 @@ export function PartnerLogos({ title, description, tagline }: PartnerLogosProps)
         </motion.div>
 
         {/* Partner Logos Grid - Claymorphism + Glassmorphism Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+        <div className="grid grid-cols-4 sm:grid-cols-4 lg:grid-cols-8 gap-3 lg:gap-4 max-w-4xl mx-auto">
           {partners.map((partner, index) => (
             <motion.div
               key={partner.name}
               className={cn(
-                "group relative aspect-square rounded-full overflow-hidden cursor-default",
+                "group relative aspect-square rounded-full overflow-hidden cursor-default w-20 h-20 lg:w-24 lg:h-24 mx-auto",
                 // Glassmorphism base - 85% opacity
                 "bg-white/85 dark:bg-slate-800/85",
                 "backdrop-blur-xl",
