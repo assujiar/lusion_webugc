@@ -120,8 +120,8 @@ export function PartnerLogos({ title, description, tagline }: PartnerLogosProps)
               <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               {/* Logo Container */}
-              <div className="absolute inset-0 flex items-center justify-center p-6 lg:p-8">
-                <div className="relative w-3/4 h-3/4">
+              <div className="absolute inset-0 flex items-center justify-center p-3 lg:p-4">
+                <div className="relative w-[85%] h-[85%]">
                   <Image
                     src={partner.logo}
                     alt={partner.fullName}
