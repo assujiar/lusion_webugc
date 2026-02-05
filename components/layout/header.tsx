@@ -312,25 +312,11 @@ export function Header({ locale, dictionary }: HeaderProps) {
           </div>
         </div>
 
-        {/* Mobile Menu Backdrop */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              className="fixed inset-0 bg-black/50 backdrop-blur-md z-40 lg:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              onClick={() => setMobileMenuOpen(false)}
-            />
-          )}
-        </AnimatePresence>
-
         {/* Mobile Menu */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              className="lg:hidden border-t border-white/10 relative z-50 bg-white dark:bg-slate-900 shadow-xl"
+              className="lg:hidden border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-xl"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -393,6 +379,20 @@ export function Header({ locale, dictionary }: HeaderProps) {
           )}
         </AnimatePresence>
       </motion.header>
+
+      {/* Mobile Menu Backdrop - Outside header to properly blur page content */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            onClick={() => setMobileMenuOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 }
