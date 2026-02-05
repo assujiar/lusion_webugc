@@ -7,7 +7,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard,
   FileText,
-  Layers,
   Map,
   Image,
   Users,
@@ -31,11 +30,10 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { label: "Leads", href: "/admin/leads", icon: Users },
   { label: "Posts", href: "/admin/posts", icon: FileText },
-  { label: "Pages", href: "/admin/pages", icon: Layers },
   { label: "Routes", href: "/admin/routes", icon: Map },
   { label: "Media", href: "/admin/media", icon: Image },
-  { label: "Users", href: "/admin/users", icon: Users },
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
