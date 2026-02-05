@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "UGC Logistics | Jasa Cargo & Freight Forwarding Terpercaya Indonesia",
+    "title": "UGC Logistics | Jasa Forwarder & Cargo Terpercaya Sejak 1995",
     "titleTemplate": "%s | UGC Logistics Indonesia",
-    "description": "UGC Logistics - Partner logistik terpercaya untuk jasa cargo domestik & internasional, freight forwarding, sea freight, air freight, dan pergudangan. Melayani 150+ negara dengan standar operasional terukur dan update real-time. Minta penawaran sekarang.",
-    "keywords": "jasa cargo Indonesia, freight forwarding Indonesia, ekspedisi Jakarta, pengiriman cargo domestik, pengiriman internasional Indonesia, sea freight Indonesia, air freight Indonesia, customs clearance Jakarta, gudang fulfillment, logistik B2B Indonesia, forwarder terpercaya, jasa pengiriman barang, ekspedisi murah Jakarta, cargo laut Indonesia, cargo udara Indonesia, import export Indonesia, PPJK Jakarta, jasa kirim container, LCL FCL Indonesia, trucking Jakarta, distribusi nasional, cold chain logistics, warehouse management, supply chain Indonesia, door to door delivery, jasa angkut barang, pengiriman antar pulau, logistik e-commerce, third party logistics 3PL, freight forwarder Jakarta Surabaya Medan"
+    "description": "PT Utama Globalindo Cargo - One Stop Logistics Solution sejak 1995. Jasa freight forwarding, customs clearance, charter pesawat, project cargo, dan import borongan. Jaringan global IATA & WCA.",
+    "keywords": "jasa forwarder Jakarta, freight forwarding Indonesia, logistik terpercaya, ekspedisi cargo Jakarta, import borongan, jasa PPJK, pengurusan bea cukai, charter pesawat kargo, sewa pesawat cargo Indonesia, project cargo, kirim alat berat, kargo oversized, sea freight Indonesia, air freight Indonesia, FCL LCL Indonesia, customs clearance Jakarta, undername import, gudang fulfillment, 3PL Indonesia, distribusi domestik, trucking FTL LTL, cargo udara, cargo laut, door to door delivery, WCA network Indonesia, IATA cargo agent, forwarder bersertifikat, logistik B2B, supply chain Indonesia, one stop logistics solution"
   },
   "common": {
     "home": "Beranda",
@@ -40,23 +40,23 @@
     "consultation": "Konsultasi"
   },
   "hero": {
-    "badge": "Trusted Logistics Partner",
-    "title": "Pengiriman Tepat Waktu dengan Standar Profesional",
-    "titleHighlight": "Solusi Logistik Terpercaya",
-    "subtitle": "Dari pengambilan hingga pengiriman, setiap tahap terdokumentasi dengan jelas. Satu PIC dedicated, update status real-time, dan dokumen lengkap sebelum barang tiba.",
+    "badge": "One Stop Logistics Solution",
+    "title": "Terukur, Terkoneksi, Terpercaya",
+    "titleHighlight": "Solusi Logistik Satu Pintu",
+    "subtitle": "Menghubungkan bisnis Anda ke pasar domestik dan global. Dari distribusi ritel hingga kargo proyek masif, kami hadirkan kepastian dalam setiap pengiriman.",
     "cta": {
-      "primary": "Minta Penawaran",
-      "secondary": "Hubungi via WhatsApp"
+      "primary": "Konsultasikan Kebutuhan Anda",
+      "secondary": "Jelajahi Layanan Kami"
     },
-    "micro": "Respons cepat dalam hitungan menit. Hubungi tim kami sekarang."
+    "micro": "Berpengalaman lebih dari 25 tahun melayani kebutuhan logistik Indonesia."
   },
   "proofBar": {
-    "title": "Dipercaya 500+ perusahaan di seluruh Indonesia",
+    "title": "Terhubung dengan Jaringan Logistik Global",
     "certifications": {
-      "iso9001": "Dedicated PIC",
-      "iata": "Real-time Tracking",
-      "customs": "Dokumentasi Lengkap",
-      "insurance": "Asuransi Terjamin"
+      "iso9001": "IATA Certified",
+      "iata": "WCA Network",
+      "customs": "PPJK Bersertifikat",
+      "insurance": "Sejak 1995"
     }
   },
   "metrics": {
@@ -65,76 +65,119 @@
     "clients": "Klien Aktif",
     "onTime": "Tepat Waktu"
   },
+  "globalAlliances": {
+    "title": "Konektivitas Tanpa Batas Melalui Aliansi Global",
+    "description": "UGC Logistics beroperasi dengan pendekatan yang jelas: memastikan setiap pengiriman lintas wilayah berjalan lewat jalur yang terukur, dapat dipertanggungjawabkan, dan punya jalur eskalasi yang rapi. Karena itu kami terhubung dengan ekosistem industri dan jaringan logistik internasional untuk memperluas akses lane, mempercepat koordinasi antar-negara, dan menjaga standar handling yang konsisten.",
+    "networks": "Afiliasi dan jaringan yang mendukung operasi UGC Logistics meliputi: IATA, ALFI/ILFA, INFA (GAFEKSI), WCA Family of Logistic Networks, WCAworld, JCTRANS (JC Premium), IGLN, serta kemitraan operasional dengan Seajet Logistics.",
+    "impact": "Dampaknya buat bisnis Anda sederhana: opsi routing lebih luas, counterpart lebih kredibel, dan koordinasi antar pihak lebih cepat—tanpa mengorbankan kontrol biaya, akurasi dokumen, dan kepastian proses.",
+    "tagline": "Satu PIC. Satu alur kerja. Satu standar layanan."
+  },
   "trustIndicators": {
     "title": "Mengapa Perusahaan Memilih UGC Logistics",
     "items": {
       "pic": {
-        "title": "Dedicated Account Manager",
-        "description": "Satu titik kontak yang menangani seluruh kebutuhan pengiriman Anda"
+        "title": "Satu PIC per Shipment",
+        "description": "Tidak perlu mencari siapa yang harus dihubungi. Satu titik kontak yang menangani seluruh kebutuhan pengiriman Anda."
       },
       "status": {
-        "title": "Tracking Real-Time",
-        "description": "Pantau posisi barang 24/7 melalui sistem tracking terintegrasi"
+        "title": "Jalur Eskalasi Terstruktur",
+        "description": "Setiap pengiriman memiliki jalur yang terukur, dapat dipertanggungjawabkan, dan prosedur eskalasi yang jelas."
       },
       "docs": {
-        "title": "Dokumentasi Profesional",
-        "description": "Semua dokumen disiapkan dan diverifikasi sebelum pengiriman"
+        "title": "Dokumentasi Presisi",
+        "description": "Pengurusan dokumen pabean (PIB/PEB) yang akurat untuk meminimalisir risiko red line dan delay."
       },
       "escalation": {
-        "title": "Penanganan Prioritas",
-        "description": "Tim responsif dengan prosedur eskalasi yang terstandar"
+        "title": "Jaringan Global Terpercaya",
+        "description": "Terhubung dengan IATA, WCA, dan partner global untuk akses lane lebih luas dan counterpart kredibel."
       }
     }
   },
   "services": {
-    "title": "Layanan Logistik Terintegrasi untuk Bisnis Anda",
-    "subtitle": "Solusi cargo, forwarding, dan pergudangan dengan standar profesional dan transparansi penuh",
+    "title": "Satu Mitra untuk Seluruh Kebutuhan Rantai Pasok",
+    "subtitle": "Dari distribusi domestik hingga solusi aviasi khusus, kami hadirkan layanan logistik komprehensif dengan standar profesional",
     "domestic": {
       "title": "Distribusi Domestik",
-      "shortDesc": "Pengiriman darat seluruh Indonesia dengan armada terverifikasi dan tracking real-time.",
-      "description": "Layanan Full Truck Load (FTL) dan Less Than Truck Load (LTL) ke seluruh wilayah Indonesia. Didukung jaringan 5 cabang utama dan mitra terpercaya di 34 provinsi.",
+      "shortDesc": "Konektivitas nusantara yang efisien via udara, laut, dan darat.",
+      "description": "Mendistribusikan produk ke seluruh pelosok Indonesia dengan opsi yang disesuaikan budget dan urgensi Anda. Airfreight untuk pengiriman tercepat antar-pulau, Ocean Freight via FCL/LCL untuk volume besar, dan Land Transport dengan armada truk fleksibel (FTL/LTL).",
       "features": [
-        "FTL & LTL seluruh Indonesia",
-        "Jadwal pickup fleksibel",
-        "Estimasi waktu tiba akurat",
-        "GPS tracking real-time",
-        "Layanan door-to-door"
+        "Airfreight antar-pulau tercepat",
+        "Ocean Freight FCL & LCL",
+        "Land Transport FTL & LTL",
+        "Jangkauan 34 provinsi",
+        "Real-time tracking"
       ]
     },
     "international": {
-      "title": "Sea & Air Freight",
-      "shortDesc": "Pengiriman internasional ke 150+ negara dengan dokumentasi lengkap dan customs clearance.",
-      "description": "Layanan FCL/LCL untuk kargo laut dan express service untuk kargo udara. Tim berpengalaman menangani dokumentasi ekspor-impor dan koordinasi dengan bea cukai.",
+      "title": "International Freight Forwarding",
+      "shortDesc": "Gerbang Anda menuju pasar global dengan fleksibilitas moda transportasi.",
+      "description": "Layanan ekspor dan impor komprehensif yang menghubungkan Indonesia dengan dunia. Export via kargo udara dan laut (FCL/LCL) untuk memastikan produk Anda sampai ke pembeli mancanegara tepat waktu. Import dengan manajemen pengiriman dari luar negeri melalui jaringan agen global yang handal.",
       "features": [
-        "FCL & LCL sea freight",
-        "Air freight express & regular",
-        "Customs clearance terintegrasi",
+        "Export Air & Sea Freight",
+        "Import FCL & LCL",
+        "Jaringan agen global",
         "Dokumentasi ekspor-impor lengkap",
         "Door-to-port & door-to-door"
       ]
     },
-    "warehouse": {
-      "title": "Pergudangan & Fulfillment",
-      "shortDesc": "Solusi penyimpanan modern dengan sistem WMS terintegrasi dan proses yang teraudit.",
-      "description": "Fasilitas gudang strategis dengan kapasitas 10.000+ sqm. Sistem Warehouse Management System (WMS) untuk visibilitas inventory real-time dan proses fulfillment yang efisien.",
+    "importDTD": {
+      "title": "Import DTD & Customs Clearance",
+      "shortDesc": "Navigasi pabean tanpa hambatan dengan solusi end-to-end.",
+      "description": "Hilangkan kekhawatiran birokrasi pabean. Layanan End-to-End Customs Clearance dengan pengurusan dokumen pabean yang presisi (PIB/PEB) untuk meminimalisir risiko red line. Tersedia juga Import Borongan (All-in): solusi praktis satu harga yang mencakup ongkos kirim, pajak, dan perizinan hingga barang tiba di depan pintu Anda.",
       "features": [
-        "Proses inbound & outbound terstandar",
-        "Pick, pack & labeling service",
-        "Inventory management real-time",
-        "Cross-docking & consolidation",
-        "Laporan berkala & audit trail"
+        "End-to-End Customs Clearance",
+        "Import Borongan (All-in)",
+        "Pengurusan PIB/PEB presisi",
+        "Minimalisir risiko red line",
+        "Door-to-Door delivery"
       ]
     },
-    "consultation": {
-      "title": "Customs & Konsultasi",
-      "shortDesc": "Layanan kepabeanan dan konsultasi untuk optimasi rantai pasok bisnis Anda.",
-      "description": "Tim PPJK bersertifikat siap membantu pengurusan dokumen kepabeanan. Ditambah layanan konsultasi untuk analisis rute, efisiensi biaya, dan improvement operasional.",
+    "charter": {
+      "title": "Blockspace & Aircraft Charter",
+      "shortDesc": "Prioritas dan kecepatan tertinggi untuk kebutuhan mendesak.",
+      "description": "Ketika waktu adalah aset paling berharga, kami menyediakan solusi aviasi premium. Blockspace untuk jaminan ketersediaan ruang kargo di penerbangan komersial, bahkan saat peak season. Aircraft Charter untuk penyewaan pesawat penuh (Internasional & Domestik) untuk kargo mendesak, bantuan kemanusiaan, atau kebutuhan korporat khusus.",
       "features": [
-        "Analisis rute & cost optimization",
-        "Pengurusan customs clearance",
-        "Koordinasi multi-stakeholder",
-        "Rekomendasi improvement",
-        "Dokumentasi & compliance"
+        "Blockspace guaranteed",
+        "Full Aircraft Charter",
+        "Domestik & Internasional",
+        "Urgent cargo handling",
+        "Humanitarian & corporate needs"
+      ]
+    },
+    "warehouse": {
+      "title": "Warehousing & Fulfillment (3PL)",
+      "shortDesc": "Manajemen stok yang terintegrasi untuk pertumbuhan bisnis.",
+      "description": "Lebih dari sekadar gudang penyimpanan. Layanan 3PL kami membantu Anda mengelola inventaris, proses picking & packing, hingga distribusi akhir ke pelanggan, sehingga Anda bisa fokus pada pertumbuhan bisnis inti.",
+      "features": [
+        "Inventory management",
+        "Picking & packing",
+        "Distribusi akhir",
+        "Integrasi sistem",
+        "Laporan real-time"
+      ]
+    },
+    "projectCargo": {
+      "title": "Project Cargo & Heavy Duty",
+      "shortDesc": "Solusi untuk tantangan terberat: oversized dan alat berat.",
+      "description": "Ahli dalam menangani kargo oversized, alat berat pertambangan, hingga komponen infrastruktur energi. Kami melakukan survei rute, rekayasa pengangkutan, dan pengawalan untuk memastikan kargo proyek tiba dengan aman di lokasi tersulit sekalipun.",
+      "features": [
+        "Kargo oversized",
+        "Heavy equipment mining",
+        "Komponen infrastruktur",
+        "Route survey & engineering",
+        "Escort & handling khusus"
+      ]
+    },
+    "additionalServices": {
+      "title": "Layanan Tambahan (On-Demand)",
+      "shortDesc": "Layanan pendukung sesuai permintaan spesifik Anda.",
+      "description": "Sebagai wujud komitmen UGC Logistics menjadi One Stop Logistics Solution, kami menyediakan layanan pendukung yang dapat disesuaikan dengan permintaan spesifik Anda.",
+      "features": [
+        "Cargo Insurance",
+        "Undername (Sewa Bendera)",
+        "Packing & Crating",
+        "Consolidation",
+        "Real-time Tracking"
       ]
     }
   },
@@ -254,64 +297,64 @@
     }
   },
   "cta": {
-    "readyToShip": "Siap Mengirim? Hubungi Kami Sekarang",
-    "getQuoteNow": "Dapatkan penawaran terbaik untuk kebutuhan logistik bisnis Anda. Tim kami siap merespons dalam hitungan jam.",
-    "contactViaWhatsapp": "Hubungi via WhatsApp",
+    "readyToShip": "Kirim Detail Shipment Anda",
+    "getQuoteNow": "Kirim detail shipment Anda (origin–destination, commodity, volume/weight, target ETA). Kami susun opsi service dan rute yang paling rasional—bukan sekadar 'bisa kirim'.",
+    "contactViaWhatsapp": "Diskusikan via WhatsApp",
     "consultation": {
-      "title": "Konsultasi Gratis",
-      "description": "Diskusikan kebutuhan logistik Anda dengan tim ahli kami. Kami akan membantu menganalisis rute optimal, efisiensi biaya, dan solusi terbaik untuk bisnis Anda."
+      "title": "Konsultasikan Kebutuhan Anda",
+      "description": "Tim kami siap menganalisis lane, cost driver, dan opsi improvement. Pendekatan consultative untuk solusi logistik yang tepat sasaran."
     }
   },
   "about": {
     "metadata": {
-      "title": "Tentang UGC Logistics | Freight Forwarding & Cargo",
-      "description": "Kenal UGC Logistics: cara kerja, standar komunikasi, dan fokus eksekusi untuk shipment B2B."
+      "title": "Tentang UGC Logistics | One Stop Logistics Solution Sejak 1995",
+      "description": "PT Utama Globalindo Cargo - lebih dari 25 tahun pengalaman menyederhanakan proses logistik Indonesia. Jaringan global WCA & IATA."
     },
     "hero": {
-      "badge": "Tentang Kami",
-      "title": "Kami bikin shipment terasa terkontrol",
-      "subtitle": "Banyak vendor bisa angkut barang. Tidak banyak yang rapi di komunikasi, dokumen, dan eskalasi. Kami main di situ."
+      "badge": "Sejak 1995",
+      "title": "Integritas dalam Setiap Mil, Presisi dalam Setiap Dokumen",
+      "subtitle": "PT Utama Globalindo Cargo (UGC Logistics) berdiri di atas fondasi kepercayaan yang telah kami bangun selama lebih dari dua dekade."
     },
     "story": {
-      "title": "Cara kami bekerja",
-      "content": "Kami menstandardisasi hal yang biasanya bikin capek tim ops: brief awal, checkpoint status, format update, dan closing shipment.",
-      "content2": "Hasilnya: keputusan lebih cepat, miskom minim, dan timeline lebih jelas. Bukan janji, tapi proses yang bisa kamu pegang."
+      "title": "Perjalanan Kami",
+      "content": "Bermula dari sebuah visi untuk menyederhanakan proses logistik di Indonesia pada tahun 1995, kami telah bertransformasi menjadi penyedia solusi rantai pasok menyeluruh (One Stop Logistics Solution).",
+      "content2": "Kami memahami bahwa setiap kontainer yang kami kirimkan membawa reputasi bisnis Anda. Oleh karena itu, kami tidak hanya menawarkan jasa angkut, tetapi sebuah kemitraan strategis."
     },
     "vision": {
-      "title": "Apa yang membedakan kami",
-      "content": "PIC jelas per shipment. Update status terstruktur. Dokumen tidak nyusul-nyusul. Escalation path jelas kalau ada issue. Opsi solusi kalau timeline berubah."
+      "title": "Filosofi Kami",
+      "content": "Dengan dukungan jaringan global seperti WCA dan IATA, kami membawa standar internasional ke dalam penanganan lokal yang personal. Filosofi 'We Care What We Deliver' adalah komitmen kami untuk memberikan visibilitas penuh, kejujuran status, dan solusi nyata."
     },
     "mission": {
-      "title": "Standar Operasional Kami",
+      "title": "Apa yang Membedakan Kami",
       "items": [
-        "Satu PIC per shipment - tidak perlu cari siapa yang harus dihubungi",
-        "Update status terstruktur - bukan chat random",
-        "Dokumen siap sebelum delivery - tidak nyusul-nyusul",
-        "Escalation path jelas - ada alur yang pasti kalau ada issue"
+        "Pengalaman lebih dari 25 tahun - kredibilitas yang teruji waktu",
+        "Layanan niche: Charter Pesawat dan Import Borongan yang jarang tersedia di forwarder standar",
+        "Jaringan aliansi global: IATA, WCA, IGLN, dan partner internasional",
+        "Tim PPJK bersertifikat untuk pengurusan kepabeanan yang presisi"
       ]
     },
     "values": {
       "title": "Nilai-Nilai Kami",
       "integrity": {
-        "title": "Transparansi",
-        "description": "Status jelas, tidak ada yang disembunyikan"
+        "title": "Integritas",
+        "description": "Transparansi penuh dalam setiap proses dan dokumentasi"
       },
       "excellence": {
-        "title": "Eksekusi",
-        "description": "Fokus pada delivery, bukan janji"
+        "title": "Keandalan",
+        "description": "Konsistensi layanan yang dapat diandalkan sejak 1995"
       },
       "innovation": {
-        "title": "Konsistensi",
-        "description": "Proses yang sama untuk setiap shipment"
+        "title": "Solusi",
+        "description": "Pendekatan consultative, bukan sekadar transaksional"
       },
       "partnership": {
-        "title": "Komunikasi",
-        "description": "Update terstruktur, bukan chat random"
+        "title": "Kemitraan",
+        "description": "We Care What We Deliver - setiap kargo adalah reputasi Anda"
       }
     },
     "compliance": {
-      "title": "Perizinan & Kepatuhan",
-      "description": "[FILL: daftar izin/sertifikasi yang benar]"
+      "title": "Lokasi & Kepatuhan",
+      "description": "Kantor pusat di Jakarta Selatan (Tebet) dengan fasilitas gudang di area penyangga Jakarta. Terdaftar sebagai anggota IATA, ALFI/ILFA, INFA (GAFEKSI), dan WCA Family of Logistic Networks."
     }
   },
   "certifications": {
@@ -358,75 +401,75 @@
   },
   "contact": {
     "metadata": {
-      "title": "Kontak & Minta Penawaran Cargo | UGC Logistics",
-      "description": "Hubungi UGC Logistics untuk penawaran cargo domestik/internasional, forwarding, atau gudang. Isi form, kami follow-up."
+      "title": "Hubungi UGC Logistics | Minta Penawaran Cargo & Forwarding",
+      "description": "Konsultasikan kebutuhan logistik Anda. Kirim detail shipment (origin, destination, commodity, volume) untuk opsi routing terbaik."
     },
     "hero": {
       "badge": "Hubungi Kami",
-      "title": "Brief dulu. Biar kami jawabnya tepat.",
-      "subtitle": "Isi detail yang kamu punya. Kalau belum lengkap, tidak apa — kami follow-up untuk melengkapi."
+      "title": "Mulai Pengiriman Anda dengan Opsi Terbaik",
+      "subtitle": "Kirim detail shipment Anda (origin–destination, commodity, volume/weight, target ETA). Kami susun opsi service dan rute yang paling rasional—bukan sekadar 'bisa kirim'."
     },
     "form": {
-      "title": "Kirim Pesan",
+      "title": "Kirim Detail Shipment",
       "name": "Nama Lengkap",
       "nameHelper": "Nama PIC yang bisa dihubungi",
       "email": "Email",
       "emailHelper": "Untuk kirim penawaran tertulis",
       "phone": "Nomor WhatsApp",
-      "phoneHelper": "Biar cepat klarifikasi",
+      "phoneHelper": "Untuk klarifikasi cepat",
       "company": "Nama Perusahaan",
       "companyHelper": "Nama perusahaan / bisnis",
-      "subject": "Kebutuhan",
-      "message": "Pesan",
-      "messageHelper": "Tulis origin, destination, berat/dimensi, timeline, handling khusus.",
-      "submit": "Kirim",
+      "subject": "Jenis Layanan",
+      "message": "Detail Shipment",
+      "messageHelper": "Origin, destination, commodity, volume/weight, target ETA, handling khusus",
+      "submit": "Kirim Permintaan",
       "subjects": {
-        "quote": "Domestic Shipping",
-        "support": "Sea Freight",
-        "partnership": "Air Freight",
-        "careers": "Warehouse",
-        "other": "Customs / Lainnya"
+        "quote": "Distribusi Domestik",
+        "support": "International Freight",
+        "partnership": "Import DTD / Borongan",
+        "careers": "Charter / Project Cargo",
+        "other": "Warehouse / Lainnya"
       },
-      "success": "Terkirim.",
-      "successBody": "Tim kami akan follow-up dalam waktu kerja.",
-      "error": "Gagal mengirim. Coba lagi atau chat WhatsApp.",
+      "success": "Permintaan Terkirim",
+      "successBody": "Tim kami akan menganalisis dan mengirimkan opsi routing terbaik.",
+      "error": "Gagal mengirim. Coba lagi atau hubungi via WhatsApp.",
       "validation": {
         "required": "Field ini wajib diisi.",
-        "emailInvalid": "Email tidak valid.",
-        "phoneInvalid": "Nomor tidak valid."
+        "emailInvalid": "Format email tidak valid.",
+        "phoneInvalid": "Format nomor tidak valid."
       }
     },
     "info": {
-      "title": "Informasi Kontak",
+      "title": "Kantor Pusat",
       "address": {
-        "label": "Alamat Kantor",
-        "value": "[FILL: alamat kantor]"
+        "label": "Alamat",
+        "value": "Jl. Prof Dr. Soepomo SH No. 45BZ, Blok C, Tebet, Jakarta Selatan 12810, Indonesia"
       },
       "phone": {
         "label": "Telepon",
-        "value": "[FILL: nomor telepon]"
+        "value": "+62 21 8314574"
       },
       "whatsapp": {
         "label": "WhatsApp",
-        "value": "[FILL: nomor WhatsApp]"
+        "value": "+62 812 8888 9999"
       },
       "email": {
         "label": "Email",
-        "value": "[FILL: email]"
+        "value": "info@ugclogistics.co.id"
       },
       "hours": {
         "label": "Jam Operasional",
-        "value": "[FILL: jam operasional]"
+        "value": "Senin - Jumat: 08:00 - 17:00 WIB"
       }
     },
     "branches": {
-      "title": "Cabang Kami",
+      "title": "Jaringan Operasional",
       "items": {
-        "jakarta": "Jakarta (Kantor Pusat)",
+        "jakarta": "Jakarta Selatan (Kantor Pusat)",
+        "bekasi": "Bekasi (Gudang & Distribusi)",
         "surabaya": "Surabaya",
         "medan": "Medan",
-        "makassar": "Makassar",
-        "balikpapan": "Balikpapan"
+        "makassar": "Makassar"
       }
     }
   },
@@ -618,15 +661,15 @@
     }
   },
   "footer": {
-    "headline": "Partner Logistik Terpercaya untuk Bisnis Anda",
-    "description": "Solusi cargo, freight forwarding, dan pergudangan dengan standar profesional. Melayani seluruh Indonesia dan 150+ negara.",
-    "quickLinks": "Tautan Cepat",
+    "headline": "One Stop Logistics Solution Sejak 1995",
+    "description": "PT Utama Globalindo Cargo - Solusi logistik komprehensif dari distribusi domestik hingga aircraft charter. Terhubung dengan jaringan global IATA & WCA.",
+    "quickLinks": "Layanan",
     "contactUs": "Hubungi Kami",
     "followUs": "Ikuti Kami",
     "address": "Alamat",
     "phone": "Telepon",
     "email": "Email",
-    "copyright": "© {year} UGC Logistics. Seluruh hak cipta dilindungi undang-undang.",
+    "copyright": "© {year} PT Utama Globalindo Cargo. Seluruh hak cipta dilindungi undang-undang.",
     "privacyPolicy": "Kebijakan Privasi",
     "termsOfService": "Syarat & Ketentuan"
   },

@@ -110,8 +110,19 @@ export interface Dictionary {
     subtitle: string;
     domestic: ServiceData;
     international: ServiceData;
+    importDTD: ServiceData;
+    charter: ServiceData;
     warehouse: ServiceData;
-    consultation: ServiceData;
+    projectCargo: ServiceData;
+    additionalServices?: ServiceData;
+    consultation?: ServiceData;
+  };
+  globalAlliances?: {
+    title: string;
+    description: string;
+    networks: string;
+    impact: string;
+    tagline: string;
   };
   industries: {
     title: string;
@@ -287,13 +298,7 @@ export interface Dictionary {
     };
     branches: {
       title: string;
-      items: {
-        jakarta: string;
-        surabaya: string;
-        medan: string;
-        makassar: string;
-        balikpapan: string;
-      };
+      items: Record<string, string>;
     };
   };
   resources: {
