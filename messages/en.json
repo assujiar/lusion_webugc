@@ -358,46 +358,61 @@
       "description": "Headquarters in South Jakarta (Tebet) with warehouse facilities in Jakarta buffer zones. Registered member of IATA, ALFI/ILFA, INFA (GAFEKSI), and WCA Family of Logistic Networks."
     }
   },
-  "certifications": {
+  "partners": {
     "metadata": {
-      "title": "Certifications & Standards",
-      "description": "Certifications and quality standards that guarantee the best logistics service from Utama Globalindo Cargo."
+      "title": "Global Alliances & Partners | UGC Logistics",
+      "description": "UGC Logistics global alliance network: IATA, WCA, ALFI/ILFA, INFA, IGLN, JCTRANS, and Seajet Logistics. Broader lane access and credible counterparts."
     },
     "hero": {
-      "badge": "Quality Assured",
-      "title": "Certified & Meeting International Standards",
-      "subtitle": "Our commitment to quality is proven through various certifications from national and international bodies."
+      "badge": "Global Network",
+      "title": "Global Alliances & Trusted Partners",
+      "subtitle": "Connected with industrial ecosystems and international logistics networks to expand lane access and accelerate cross-border coordination."
     },
     "items": {
-      "iso9001": {
-        "name": "ISO 9001:2015",
-        "issuer": "TUV Rheinland",
-        "description": "Quality management system to ensure consistency and continuous improvement in our services."
-      },
-      "iso14001": {
-        "name": "ISO 14001:2015",
-        "issuer": "TUV Rheinland",
-        "description": "Environmental management system for environmentally friendly and sustainable operations."
-      },
       "iata": {
-        "name": "IATA Cargo Agent",
-        "issuer": "IATA",
-        "description": "Official air cargo agent certification from International Air Transport Association."
+        "name": "IATA",
+        "fullName": "International Air Transport Association",
+        "description": "Official air cargo agent with access to global airline networks for reliable air cargo shipping."
       },
-      "aeo": {
-        "name": "AEO (Authorized Economic Operator)",
-        "issuer": "Customs Authority",
-        "description": "Authenticated economic operator status for streamlined customs processes."
+      "wca": {
+        "name": "WCA Family",
+        "fullName": "WCA Family of Logistic Networks",
+        "description": "World's largest network of independent forwarders with 10,000+ members in 190+ countries."
       },
-      "gdp": {
-        "name": "GDP Compliance",
-        "issuer": "BPOM",
-        "description": "Good Distribution Practice compliance for pharmaceutical product distribution."
+      "wcaworld": {
+        "name": "WCAworld",
+        "fullName": "WCAworld Network",
+        "description": "Global collaboration platform for freight forwarders with verified quality standards."
+      },
+      "alfi": {
+        "name": "ALFI/ILFA",
+        "fullName": "Indonesia Logistics and Forwarders Association",
+        "description": "Official Indonesian freight forwarder association for industry standardization and advocacy."
+      },
+      "infa": {
+        "name": "INFA (GAFEKSI)",
+        "fullName": "Indonesian National Freight Forwarders Association",
+        "description": "National forwarder association for industry coordination across Indonesia."
+      },
+      "igln": {
+        "name": "IGLN",
+        "fullName": "IGLN Network",
+        "description": "Independent Global Logistics Network for strategic cross-continental partnerships."
+      },
+      "jctrans": {
+        "name": "JCTRANS",
+        "fullName": "JCTRANS (JC Premium)",
+        "description": "Leading B2B logistics platform in Asia with verified counterpart network."
+      },
+      "seajet": {
+        "name": "Seajet Logistics",
+        "fullName": "Seajet Logistics Partnership",
+        "description": "Strategic operational partnership for sea freight and project cargo services."
       }
     },
     "commitment": {
-      "title": "Our Commitment",
-      "description": "Certifications are not just documents for us, but real proof of commitment to providing the best service. We regularly undergo audits and continuous improvement."
+      "title": "Impact on Your Business",
+      "description": "Broader routing options, more credible counterparts, and faster multi-party coordination—without sacrificing cost control, document accuracy, or process certainty. One PIC. One workflow. One service standard."
     }
   },
   "contact": {

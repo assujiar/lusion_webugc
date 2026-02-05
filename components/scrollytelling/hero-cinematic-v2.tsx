@@ -198,7 +198,6 @@ export function HeroCinematicV2({
           playsInline
           preload="auto"
           className="absolute inset-0 w-full h-full object-cover"
-          poster="/videos/herovideo-poster.jpg"
         >
           <source src="/videos/herovideo.webm" type="video/webm" />
         </video>

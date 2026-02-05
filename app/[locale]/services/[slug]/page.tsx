@@ -24,42 +24,62 @@ const serviceSeoData: Record<
 > = {
   domestic: {
     keywords: {
-      id: "jasa pengiriman domestik, ekspedisi kargo Indonesia, angkutan barang antar pulau, freight forwarder lokal",
-      en: "domestic freight Indonesia, inter-island cargo shipping, local freight forwarder, Indonesia logistics",
+      id: "jasa pengiriman domestik, ekspedisi kargo Indonesia, angkutan barang antar pulau, freight forwarder lokal, trucking FTL LTL, cargo udara domestik",
+      en: "domestic freight Indonesia, inter-island cargo shipping, local freight forwarder, Indonesia logistics, FTL LTL trucking, domestic air cargo",
     },
     longDesc: {
-      id: "Layanan pengiriman kargo domestik terpercaya ke seluruh Indonesia. Jangkau 500+ kota dengan layanan door-to-door.",
-      en: "Trusted domestic cargo shipping service across Indonesia. Reach 500+ cities with door-to-door delivery.",
+      id: "Distribusi domestik ke seluruh Indonesia via Airfreight, Ocean Freight FCL/LCL, dan Land Transport FTL/LTL. Jangkauan 34 provinsi.",
+      en: "Domestic distribution across Indonesia via Airfreight, Ocean Freight FCL/LCL, and Land Transport FTL/LTL. Coverage to 34 provinces.",
     },
   },
   international: {
     keywords: {
-      id: "freight forwarder internasional, ekspor impor Indonesia, pengiriman luar negeri, jasa cargo internasional",
-      en: "international freight forwarder, Indonesia import export, overseas shipping, international cargo service",
+      id: "freight forwarder internasional, ekspor impor Indonesia, pengiriman luar negeri, jasa cargo internasional, sea freight, air freight",
+      en: "international freight forwarder, Indonesia import export, overseas shipping, international cargo service, sea freight, air freight",
     },
     longDesc: {
-      id: "Solusi freight forwarding internasional lengkap untuk ekspor impor. Jaringan global ke 150+ negara.",
-      en: "Complete international freight forwarding solutions for import export. Global network to 150+ countries.",
+      id: "Layanan ekspor impor komprehensif via Air dan Ocean Freight (FCL/LCL). Jaringan agen global ke 150+ negara.",
+      en: "Comprehensive export import services via Air and Ocean Freight (FCL/LCL). Global agent network to 150+ countries.",
+    },
+  },
+  "import-dtd": {
+    keywords: {
+      id: "import borongan, jasa PPJK, customs clearance Jakarta, pengurusan bea cukai, undername import, door to door import",
+      en: "all-in import Indonesia, customs broker PPJK, customs clearance Jakarta, import clearance, undername service, door to door import",
+    },
+    longDesc: {
+      id: "Layanan Import Door-to-Door dan Customs Clearance end-to-end. Termasuk Import Borongan (All-in) dengan harga satu paket.",
+      en: "Import Door-to-Door and end-to-end Customs Clearance services. Including All-in Import with one-price solution.",
+    },
+  },
+  charter: {
+    keywords: {
+      id: "charter pesawat kargo, sewa pesawat cargo Indonesia, blockspace cargo, urgent cargo handling, humanitarian logistics",
+      en: "aircraft charter cargo, cargo plane rental Indonesia, blockspace cargo, urgent cargo handling, humanitarian logistics",
+    },
+    longDesc: {
+      id: "Solusi aviasi premium: Blockspace untuk jaminan ruang kargo dan Aircraft Charter penuh untuk kebutuhan mendesak.",
+      en: "Premium aviation solutions: Blockspace for guaranteed cargo space and full Aircraft Charter for urgent requirements.",
     },
   },
   warehouse: {
     keywords: {
-      id: "jasa gudang Jakarta, warehouse logistik, penyimpanan barang industri, fulfillment center Indonesia",
-      en: "Jakarta warehouse services, logistics warehouse, industrial storage, Indonesia fulfillment center",
+      id: "jasa gudang Jakarta, warehouse logistik, fulfillment center Indonesia, 3PL Indonesia, inventory management",
+      en: "Jakarta warehouse services, logistics warehouse, Indonesia fulfillment center, 3PL Indonesia, inventory management",
     },
     longDesc: {
-      id: "Layanan pergudangan modern dengan fasilitas lengkap di Jakarta dan kota besar Indonesia.",
-      en: "Modern warehousing services with complete facilities in Jakarta and major Indonesian cities.",
+      id: "Layanan 3PL terintegrasi: manajemen inventaris, picking & packing, hingga distribusi akhir ke pelanggan.",
+      en: "Integrated 3PL services: inventory management, picking & packing, to final distribution to customers.",
     },
   },
-  consultation: {
+  "project-cargo": {
     keywords: {
-      id: "konsultan logistik Indonesia, supply chain consulting, optimasi rantai pasok, solusi logistik bisnis",
-      en: "Indonesia logistics consultant, supply chain consulting, logistics optimization, business logistics solutions",
+      id: "project cargo Indonesia, kirim alat berat, kargo oversized, heavy lift logistics, pengiriman mesin industri",
+      en: "project cargo Indonesia, heavy equipment shipping, oversized cargo, heavy lift logistics, industrial machinery transport",
     },
     longDesc: {
-      id: "Konsultasi ahli untuk optimasi supply chain dan solusi logistik bisnis Anda.",
-      en: "Expert consultation for supply chain optimization and business logistics solutions.",
+      id: "Ahli menangani kargo oversized, alat berat pertambangan, dan komponen infrastruktur dengan survei rute dan pengawalan.",
+      en: "Experts in handling oversized cargo, mining heavy equipment, and infrastructure components with route surveys and escorting.",
     },
   },
 };

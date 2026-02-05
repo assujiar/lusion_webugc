@@ -8,3 +8,5 @@ export { FAQ } from "./faq";
 export { CTASection } from "./cta-section";
 export { CaseStudyTeaser } from "./case-study-teaser";
 export { SectionHeader } from "./section-header";
+export { GlobalAlliances } from "./global-alliances";
+export { PartnerLogos } from "./partner-logos";

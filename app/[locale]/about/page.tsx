@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Target, Eye, Lightbulb, Users, Shield } from "lucide-react";
 import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
-import { Hero, MetricsStrip, CTASection } from "@/components/marketing";
+import { Hero, MetricsStrip, CTASection, PartnerLogos } from "@/components/marketing";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -28,9 +28,9 @@ export default async function AboutPage({ params }: PageProps) {
   const t = await getDictionary(locale as Locale);
 
   const metrics = [
-    { value: "15", suffix: "+", label: locale === "id" ? "Tahun Pengalaman" : "Years Experience" },
-    { value: "500", suffix: "+", label: locale === "id" ? "Karyawan" : "Employees" },
-    { value: "10K", suffix: "+", label: locale === "id" ? "Klien Dilayani" : "Clients Served" },
+    { value: "25", suffix: "+", label: locale === "id" ? "Tahun Pengalaman" : "Years Experience" },
+    { value: "8", suffix: "+", label: locale === "id" ? "Jaringan Global" : "Global Networks" },
+    { value: "150", suffix: "+", label: locale === "id" ? "Negara Tujuan" : "Countries" },
     { value: "34", label: locale === "id" ? "Provinsi" : "Provinces" },
   ];
 
@@ -127,6 +127,13 @@ export default async function AboutPage({ params }: PageProps) {
           </div>
         </div>
       </section>
+
+      {/* Partner Logos */}
+      <PartnerLogos
+        title={t.globalAlliances.title}
+        description={t.globalAlliances.description}
+        tagline={t.globalAlliances.tagline}
+      />
 
       {/* CTA */}
       <CTASection

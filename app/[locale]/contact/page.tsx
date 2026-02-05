@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { MapPin, Phone, Mail, Clock, MessageCircle, Building } from "lucide-react";
 import { getDictionary, type Locale, isValidLocale } from "@/lib/i18n";
 import { Hero } from "@/components/marketing";
+import { ContactForm } from "@/components/contact";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -28,11 +29,34 @@ export default async function ContactPage({ params }: PageProps) {
   const t = await getDictionary(locale as Locale);
 
   const contactInfo = [
-    { icon: MapPin, label: t.contact.info.address.label, value: t.contact.info.address.value },
-    { icon: Phone, label: t.contact.info.phone.label, value: t.contact.info.phone.value, href: "tel:+622112345678" },
-    { icon: MessageCircle, label: t.contact.info.whatsapp.label, value: t.contact.info.whatsapp.value, href: "https://wa.me/6281234567890" },
-    { icon: Mail, label: t.contact.info.email.label, value: t.contact.info.email.value, href: "mailto:info@ugcargo.co.id" },
-    { icon: Clock, label: t.contact.info.hours.label, value: t.contact.info.hours.value },
+    {
+      icon: MapPin,
+      label: t.contact.info.address.label,
+      value: t.contact.info.address.value,
+    },
+    {
+      icon: Phone,
+      label: t.contact.info.phone.label,
+      value: t.contact.info.phone.value,
+      href: `tel:${t.contact.info.phone.value.replace(/\s/g, "")}`,
+    },
+    {
+      icon: MessageCircle,
+      label: t.contact.info.whatsapp.label,
+      value: t.contact.info.whatsapp.value,
+      href: `https://wa.me/${t.contact.info.whatsapp.value.replace(/[^0-9]/g, "")}`,
+    },
+    {
+      icon: Mail,
+      label: t.contact.info.email.label,
+      value: t.contact.info.email.value,
+      href: `mailto:${t.contact.info.email.value}`,
+    },
+    {
+      icon: Clock,
+      label: t.contact.info.hours.label,
+      value: t.contact.info.hours.value,
+    },
   ];
 
   const branches = Object.entries(t.contact.branches.items);
@@ -50,7 +74,7 @@ export default async function ContactPage({ params }: PageProps) {
         }}
         secondaryCta={{
           text: t.cta.contactViaWhatsapp,
-          href: "https://wa.me/6281234567890",
+          href: `https://wa.me/${t.contact.info.whatsapp.value.replace(/[^0-9]/g, "")}`,
           isWhatsApp: true,
         }}
       />
@@ -64,80 +88,7 @@ export default async function ContactPage({ params }: PageProps) {
               <h2 className="mb-6 font-display text-2xl font-extrabold sm:text-3xl">
                 {t.contact.form.title}
               </h2>
-              <form className="space-y-5">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-2 block text-sm font-medium">
-                      {t.contact.form.name}
-                    </label>
-                    <input
-                      type="text"
-                      className="input-field"
-                      placeholder={t.contact.form.name}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-2 block text-sm font-medium">
-                      {t.contact.form.email}
-                    </label>
-                    <input
-                      type="email"
-                      className="input-field"
-                      placeholder={t.contact.form.email}
-                      required
-                    />
-                  </div>
-                </div>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-2 block text-sm font-medium">
-                      {t.contact.form.phone}
-                    </label>
-                    <input
-                      type="tel"
-                      className="input-field"
-                      placeholder={t.contact.form.phone}
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-2 block text-sm font-medium">
-                      {t.contact.form.company}
-                    </label>
-                    <input
-                      type="text"
-                      className="input-field"
-                      placeholder={t.contact.form.company}
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="mb-2 block text-sm font-medium">
-                    {t.contact.form.subject}
-                  </label>
-                  <select className="input-field" required>
-                    <option value="">{t.contact.form.subject}</option>
-                    <option value="quote">{t.contact.form.subjects.quote}</option>
-                    <option value="support">{t.contact.form.subjects.support}</option>
-                    <option value="partnership">{t.contact.form.subjects.partnership}</option>
-                    <option value="careers">{t.contact.form.subjects.careers}</option>
-                    <option value="other">{t.contact.form.subjects.other}</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-2 block text-sm font-medium">
-                    {t.contact.form.message}
-                  </label>
-                  <textarea
-                    className="input-field min-h-[150px] resize-y"
-                    placeholder={t.contact.form.message}
-                    required
-                  />
-                </div>
-                <button type="submit" className="btn btn-primary btn-lg w-full sm:w-auto">
-                  {t.contact.form.submit}
-                </button>
-              </form>
+              <ContactForm locale={locale} translations={t.contact.form} />
             </div>
 
             {/* Contact Info */}
@@ -153,9 +104,7 @@ export default async function ContactPage({ params }: PageProps) {
                         <item.icon className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-sm font-medium text-[var(--text-muted)]">
-                          {item.label}
-                        </p>
+                        <p className="text-sm font-medium text-[var(--text-muted)]">{item.label}</p>
                         {item.href ? (
                           <a
                             href={item.href}
@@ -182,10 +131,7 @@ export default async function ContactPage({ params }: PageProps) {
                 </h3>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {branches.map(([key, name]) => (
-                    <div
-                      key={key}
-                      className="rounded-lg bg-[var(--bg-muted)] px-4 py-2 text-sm"
-                    >
+                    <div key={key} className="rounded-lg bg-[var(--bg-muted)] px-4 py-2 text-sm">
                       {name}
                     </div>
                   ))}
