@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "Jasa Cargo & Freight Forwarding Indonesia | UGC Logistics",
-    "titleTemplate": "%s | UGC Logistics",
-    "description": "Jasa cargo domestik & internasional, freight forwarding, dan gudang. Minta penawaran cepat, lacak kiriman, dan dapatkan eksekusi yang rapi untuk kebutuhan B2B.",
-    "keywords": "jasa cargo Indonesia, freight forwarding Indonesia, ekspedisi Jakarta, pengiriman domestik, pengiriman internasional, sea freight Indonesia, air freight Indonesia, customs clearance, gudang fulfillment, logistik B2B, forwarder Indonesia"
+    "title": "UGC Logistics | Jasa Cargo & Freight Forwarding Terpercaya Indonesia",
+    "titleTemplate": "%s | UGC Logistics Indonesia",
+    "description": "UGC Logistics - Partner logistik terpercaya untuk jasa cargo domestik & internasional, freight forwarding, sea freight, air freight, dan pergudangan. Melayani 150+ negara dengan standar operasional terukur dan update real-time. Minta penawaran sekarang.",
+    "keywords": "jasa cargo Indonesia, freight forwarding Indonesia, ekspedisi Jakarta, pengiriman cargo domestik, pengiriman internasional Indonesia, sea freight Indonesia, air freight Indonesia, customs clearance Jakarta, gudang fulfillment, logistik B2B Indonesia, forwarder terpercaya, jasa pengiriman barang, ekspedisi murah Jakarta, cargo laut Indonesia, cargo udara Indonesia, import export Indonesia, PPJK Jakarta, jasa kirim container, LCL FCL Indonesia, trucking Jakarta, distribusi nasional, cold chain logistics, warehouse management, supply chain Indonesia, door to door delivery, jasa angkut barang, pengiriman antar pulau, logistik e-commerce, third party logistics 3PL, freight forwarder Jakarta Surabaya Medan"
   },
   "common": {
     "home": "Beranda",
@@ -40,23 +40,23 @@
     "consultation": "Konsultasi"
   },
   "hero": {
-    "badge": "Freight Command Center",
-    "title": "Cargo & Forwarding yang Bisa Kamu Pegang Update-nya",
-    "titleHighlight": "Cargo & Forwarding",
-    "subtitle": "Bukan sekadar kirim. Kami rapikan alur dari pickup sampai delivered: PIC jelas, status jelas, dokumen jelas.",
+    "badge": "Trusted Logistics Partner",
+    "title": "Pengiriman Tepat Waktu dengan Standar Profesional",
+    "titleHighlight": "Solusi Logistik Terpercaya",
+    "subtitle": "Dari pengambilan hingga pengiriman, setiap tahap terdokumentasi dengan jelas. Satu PIC dedicated, update status real-time, dan dokumen lengkap sebelum barang tiba.",
     "cta": {
       "primary": "Minta Penawaran",
-      "secondary": "Chat WhatsApp"
+      "secondary": "Hubungi via WhatsApp"
     },
-    "micro": "Butuh jawaban cepat? Chat WhatsApp sekarang."
+    "micro": "Respons cepat dalam hitungan menit. Hubungi tim kami sekarang."
   },
   "proofBar": {
-    "title": "Dipakai tim operasional yang butuh kepastian",
+    "title": "Dipercaya 500+ perusahaan di seluruh Indonesia",
     "certifications": {
-      "iso9001": "One PIC per shipment",
-      "iata": "Status update terstruktur",
-      "customs": "Dokumen rapi",
-      "insurance": "Escalation jelas"
+      "iso9001": "Dedicated PIC",
+      "iata": "Real-time Tracking",
+      "customs": "Dokumentasi Lengkap",
+      "insurance": "Asuransi Terjamin"
     }
   },
   "metrics": {
@@ -66,200 +66,200 @@
     "onTime": "Tepat Waktu"
   },
   "trustIndicators": {
-    "title": "Kenapa Tim Ops Pilih Kami",
+    "title": "Mengapa Perusahaan Memilih UGC Logistics",
     "items": {
       "pic": {
-        "title": "Satu PIC per Shipment",
-        "description": "Tidak perlu cari siapa yang harus dihubungi"
+        "title": "Dedicated Account Manager",
+        "description": "Satu titik kontak yang menangani seluruh kebutuhan pengiriman Anda"
       },
       "status": {
-        "title": "Update Status Terstruktur",
-        "description": "Bukan chat random, tapi checkpoint yang jelas"
+        "title": "Tracking Real-Time",
+        "description": "Pantau posisi barang 24/7 melalui sistem tracking terintegrasi"
       },
       "docs": {
-        "title": "Dokumen Tidak Nyusul",
-        "description": "Semua dokumen siap sebelum delivery"
+        "title": "Dokumentasi Profesional",
+        "description": "Semua dokumen disiapkan dan diverifikasi sebelum pengiriman"
       },
       "escalation": {
-        "title": "Escalation Path Jelas",
-        "description": "Kalau ada issue, ada alur yang pasti"
+        "title": "Penanganan Prioritas",
+        "description": "Tim responsif dengan prosedur eskalasi yang terstandar"
       }
     }
   },
   "services": {
-    "title": "Pilih jalur yang tepat. Kami yang rapihin eksekusinya.",
-    "subtitle": "Layanan cargo dan forwarding untuk bisnis yang butuh kontrol",
+    "title": "Layanan Logistik Terintegrasi untuk Bisnis Anda",
+    "subtitle": "Solusi cargo, forwarding, dan pergudangan dengan standar profesional dan transparansi penuh",
     "domestic": {
       "title": "Distribusi Domestik",
-      "shortDesc": "FTL/LTL. Cocok untuk distribusi antar kota, repeat shipment, atau pindah gudang.",
-      "description": "FTL/LTL sesuai kebutuhan. Pickup terjadwal, kontrol lead time, dan update status terstruktur untuk setiap pengiriman domestik.",
+      "shortDesc": "Pengiriman darat seluruh Indonesia dengan armada terverifikasi dan tracking real-time.",
+      "description": "Layanan Full Truck Load (FTL) dan Less Than Truck Load (LTL) ke seluruh wilayah Indonesia. Didukung jaringan 5 cabang utama dan mitra terpercaya di 34 provinsi.",
       "features": [
-        "FTL & LTL sesuai kebutuhan",
-        "Pickup terjadwal",
-        "Kontrol lead time",
-        "Real-time tracking",
-        "Door-to-door service"
+        "FTL & LTL seluruh Indonesia",
+        "Jadwal pickup fleksibel",
+        "Estimasi waktu tiba akurat",
+        "GPS tracking real-time",
+        "Layanan door-to-door"
       ]
     },
     "international": {
       "title": "Sea & Air Freight",
-      "shortDesc": "Sea/Air. Dokumen dan timeline jadi fokus utama.",
-      "description": "FCL/LCL untuk sea freight, express untuk air freight. Kontrol dokumen, timeline kapal/pesawat, dan customs clearance.",
+      "shortDesc": "Pengiriman internasional ke 150+ negara dengan dokumentasi lengkap dan customs clearance.",
+      "description": "Layanan FCL/LCL untuk kargo laut dan express service untuk kargo udara. Tim berpengalaman menangani dokumentasi ekspor-impor dan koordinasi dengan bea cukai.",
       "features": [
-        "FCL/LCL sea freight",
-        "Air freight express",
-        "Customs clearance",
-        "Dokumentasi ekspor/impor",
+        "FCL & LCL sea freight",
+        "Air freight express & regular",
+        "Customs clearance terintegrasi",
+        "Dokumentasi ekspor-impor lengkap",
         "Door-to-port & door-to-door"
       ]
     },
     "warehouse": {
-      "title": "Warehousing",
-      "shortDesc": "Storage + outbound. Cocok untuk supply chain yang butuh kontrol.",
-      "description": "Inbound, storage, picking, outbound. Proses bisa diaudit, inventory real-time, dan integrasi dengan sistem Anda.",
+      "title": "Pergudangan & Fulfillment",
+      "shortDesc": "Solusi penyimpanan modern dengan sistem WMS terintegrasi dan proses yang teraudit.",
+      "description": "Fasilitas gudang strategis dengan kapasitas 10.000+ sqm. Sistem Warehouse Management System (WMS) untuk visibilitas inventory real-time dan proses fulfillment yang efisien.",
       "features": [
-        "Inbound & outbound processing",
-        "Pick & pack service",
-        "Inventory real-time",
-        "Cross-docking",
-        "Proses bisa diaudit"
+        "Proses inbound & outbound terstandar",
+        "Pick, pack & labeling service",
+        "Inventory management real-time",
+        "Cross-docking & consolidation",
+        "Laporan berkala & audit trail"
       ]
     },
     "consultation": {
-      "title": "Customs & Forwarding",
-      "shortDesc": "Review lane, cost driver, dan opsi improvement.",
-      "description": "Alur dokumen, clearance, koordinasi end-to-end. Plus konsultasi untuk optimasi lane dan cost.",
+      "title": "Customs & Konsultasi",
+      "shortDesc": "Layanan kepabeanan dan konsultasi untuk optimasi rantai pasok bisnis Anda.",
+      "description": "Tim PPJK bersertifikat siap membantu pengurusan dokumen kepabeanan. Ditambah layanan konsultasi untuk analisis rute, efisiensi biaya, dan improvement operasional.",
       "features": [
-        "Analisis lane & cost driver",
-        "Customs clearance support",
-        "Koordinasi multi-pihak",
-        "Opsi improvement",
-        "Dokumentasi lengkap"
+        "Analisis rute & cost optimization",
+        "Pengurusan customs clearance",
+        "Koordinasi multi-stakeholder",
+        "Rekomendasi improvement",
+        "Dokumentasi & compliance"
       ]
     }
   },
   "industries": {
-    "title": "Cocok untuk bisnis yang nggak bisa telat",
-    "subtitle": "Punya handling khusus? Tulis di form, biar kami set expectation dari awal.",
+    "title": "Solusi Logistik untuk Berbagai Industri",
+    "subtitle": "Pengalaman melayani beragam sektor dengan kebutuhan penanganan khusus dan standar compliance yang ketat",
     "ecommerce": {
       "title": "E-Commerce & Retail",
-      "shortDesc": "B2B fulfillment untuk marketplace dan distribusi retail.",
-      "description": "Storage, pick-pack, dan distribusi untuk e-commerce B2B. Proses terdokumentasi dan timeline terkontrol."
+      "shortDesc": "Fulfillment B2B terintegrasi untuk marketplace dan distribusi retail modern.",
+      "description": "Layanan warehousing, pick-pack, dan distribusi untuk bisnis e-commerce dan retail. Sistem terintegrasi dengan platform marketplace untuk pemrosesan order yang cepat dan akurat."
     },
     "manufacturing": {
-      "title": "Manufaktur",
-      "shortDesc": "Supply chain untuk produksi yang butuh kepastian timeline.",
-      "description": "Distribusi raw material dan finished goods dengan jadwal yang bisa dipegang. Cocok untuk JIT delivery."
+      "title": "Manufaktur & Industri",
+      "shortDesc": "Supply chain management untuk kebutuhan produksi yang membutuhkan ketepatan waktu.",
+      "description": "Distribusi raw material dan finished goods dengan jadwal yang presisi. Mendukung sistem Just-In-Time (JIT) dan manajemen inventory yang efisien."
     },
     "fmcg": {
       "title": "FMCG & Consumer Goods",
-      "shortDesc": "Distribusi cepat dengan kontrol suhu jika diperlukan.",
-      "description": "Distribusi nasional untuk produk FMCG. Tersedia cold chain untuk produk yang butuh kontrol suhu."
+      "shortDesc": "Distribusi nasional dengan opsi cold chain untuk produk sensitif suhu.",
+      "description": "Jaringan distribusi nasional untuk produk consumer goods. Fasilitas cold chain tersedia untuk produk makanan, minuman, dan barang yang memerlukan kontrol suhu."
     },
     "healthcare": {
-      "title": "Farmasi & Healthcare",
-      "shortDesc": "Handling sesuai SOP untuk produk sensitif.",
-      "description": "Pengiriman produk farmasi dan alat kesehatan dengan SOP handling yang ketat dan dokumentasi lengkap."
+      "title": "Farmasi & Kesehatan",
+      "shortDesc": "Penanganan sesuai GDP dan standar ketat untuk produk farmasi dan alat kesehatan.",
+      "description": "Pengiriman produk farmasi dan medical devices dengan kepatuhan Good Distribution Practice (GDP). Dokumentasi lengkap dan chain of custody yang terjamin."
     },
     "automotive": {
       "title": "Otomotif & Spare Parts",
-      "shortDesc": "Distribusi komponen dengan tracking terintegrasi.",
-      "description": "Distribusi spare parts dan komponen otomotif. Tracking terintegrasi dan dokumentasi delivery rapi."
+      "shortDesc": "Distribusi komponen presisi dengan sistem tracking dan inventory management.",
+      "description": "Solusi logistik untuk spare parts dan komponen otomotif. Tracking terintegrasi, manajemen inventory, dan delivery documentation yang rapi."
     },
     "construction": {
-      "title": "Konstruksi & Material",
-      "shortDesc": "Pengiriman material berat dengan armada khusus.",
-      "description": "Pengiriman material konstruksi dan heavy equipment. Tim berpengalaman untuk handling berat."
+      "title": "Konstruksi & Heavy Equipment",
+      "shortDesc": "Pengiriman material berat dan heavy equipment dengan armada dan tim spesialis.",
+      "description": "Pengiriman material konstruksi, mesin, dan heavy equipment. Tim berpengalaman dengan peralatan khusus untuk penanganan beban berat dan oversized cargo."
     }
   },
   "process": {
-    "title": "Alur kerja yang enak dioperasionalin",
-    "subtitle": "Dari brief sampai close, semua step jelas",
+    "title": "Proses Kerja yang Terstruktur dan Transparan",
+    "subtitle": "Setiap tahap terdokumentasi dengan jelas, dari permintaan hingga konfirmasi pengiriman",
     "steps": {
       "request": {
-        "title": "Brief",
-        "description": "Lane, dimensi, timeline, handling. Kamu kirim data, kami analisis."
+        "title": "Konsultasi",
+        "description": "Sampaikan kebutuhan pengiriman Anda. Tim kami menganalisis rute, dimensi, dan penanganan yang diperlukan."
       },
       "pickup": {
-        "title": "Quote",
-        "description": "Opsi harga + opsi lead time (kalau tersedia). Kamu pilih yang cocok."
+        "title": "Penawaran",
+        "description": "Terima penawaran transparan dengan opsi layanan dan estimasi waktu. Pilih yang sesuai kebutuhan."
       },
       "process": {
-        "title": "Execution",
-        "description": "Pickup/booking, dokumen, monitoring. Semua sesuai timeline yang disepakati."
+        "title": "Eksekusi",
+        "description": "Proses pickup, dokumentasi, dan booking sesuai jadwal yang disepakati. Semua termonitor."
       },
       "delivery": {
-        "title": "Updates",
-        "description": "Status terstruktur, bukan chat random. Kamu tahu posisi barang kapan saja."
+        "title": "Monitoring",
+        "description": "Update status berkala melalui sistem tracking. Ketahui posisi barang kapan saja, di mana saja."
       },
       "confirm": {
-        "title": "Close",
-        "description": "POD/konfirmasi, evaluasi. Siap untuk shipment berikutnya."
+        "title": "Konfirmasi",
+        "description": "Bukti pengiriman (POD) dan laporan lengkap. Evaluasi untuk peningkatan layanan berkelanjutan."
       }
     }
   },
   "caseStudies": {
-    "title": "Kisah Sukses Klien",
-    "subtitle": "Bagaimana kami membantu bisnis berkembang",
+    "title": "Dipercaya Perusahaan Terkemuka",
+    "subtitle": "Lihat bagaimana UGC Logistics membantu klien mencapai efisiensi operasional",
     "viewAll": "Lihat Semua Studi Kasus",
     "items": {
       "retailClient": {
-        "company": "PT Retail Nusantara",
+        "company": "Perusahaan Retail Nasional",
         "industry": "E-Commerce & Retail",
-        "quote": "Biaya logistik kami turun 30% dan kecepatan pengiriman meningkat drastis sejak bermitra dengan UGC.",
-        "result": "Penghematan 30% biaya logistik"
+        "quote": "Sejak bermitra dengan UGC Logistics, biaya logistik kami turun 30% dengan peningkatan signifikan pada kecepatan pengiriman ke seluruh Indonesia.",
+        "result": "Efisiensi biaya 30%"
       },
       "manufacturingClient": {
-        "company": "PT Industri Maju",
-        "industry": "Manufaktur",
-        "quote": "Supply chain kami jadi lebih efisien. Downtime produksi berkurang signifikan.",
-        "result": "Zero downtime 6 bulan berturut-turut"
+        "company": "Perusahaan Manufaktur",
+        "industry": "Manufaktur & Industri",
+        "quote": "Supply chain management yang terstruktur dari UGC memastikan raw material tiba tepat waktu. Zero downtime produksi selama 6 bulan berturut-turut.",
+        "result": "Zero production downtime"
       },
       "healthcareClient": {
-        "company": "PT Pharma Sehat",
-        "industry": "Farmasi & Healthcare",
-        "quote": "Pengiriman obat dan alat kesehatan kami selalu tepat waktu dengan kontrol suhu yang terjamin.",
-        "result": "100% compliance cold chain"
+        "company": "Perusahaan Farmasi",
+        "industry": "Farmasi & Kesehatan",
+        "quote": "UGC Logistics memahami pentingnya cold chain untuk produk farmasi. Setiap pengiriman terdokumentasi dengan baik dan 100% comply dengan standar GDP.",
+        "result": "100% GDP compliance"
       }
     }
   },
   "faq": {
-    "title": "Pertanyaan Umum",
-    "subtitle": "Jawaban untuk pertanyaan yang sering diajukan",
+    "title": "Pertanyaan yang Sering Diajukan",
+    "subtitle": "Informasi lengkap seputar layanan logistik UGC",
     "items": {
       "coverage": {
-        "question": "Apa bedanya forwarder vs ekspedisi?",
-        "answer": "Forwarder biasanya ngurus alur end-to-end (booking, dokumen, clearance bila perlu). Ekspedisi lebih fokus ke transport. Kalau kamu butuh koordinasi multi pihak, forwarder biasanya lebih cocok."
+        "question": "Apa perbedaan freight forwarder dengan ekspedisi biasa?",
+        "answer": "Freight forwarder menangani koordinasi end-to-end termasuk booking, dokumentasi, customs clearance, dan komunikasi multi-pihak. Ekspedisi umumnya fokus pada transportasi saja. Untuk kebutuhan pengiriman kompleks dengan banyak stakeholder, freight forwarder seperti UGC Logistics memberikan solusi yang lebih komprehensif."
       },
       "tracking": {
-        "question": "Bagaimana cara cek resi / tracking?",
-        "answer": "Masuk ke halaman Lacak Kiriman, masukkan nomor tracking. Kalau formatnya salah, sistem bilang jelas. Kalau kamu belum punya nomor, minta ke PIC."
+        "question": "Bagaimana cara melacak status pengiriman?",
+        "answer": "Akses halaman Lacak Kiriman dan masukkan nomor tracking yang diberikan. Sistem akan menampilkan status real-time beserta riwayat perjalanan barang. Jika mengalami kendala, hubungi PIC Anda atau tim customer service kami."
       },
       "insurance": {
-        "question": "Bisa request penawaran cepat?",
-        "answer": "Bisa. Isi form 'Minta Penawaran' dengan detail minimal (origin, destination, dimensi/berat, timeline). Kalau datanya kurang, kami akan follow-up."
+        "question": "Apakah tersedia asuransi untuk pengiriman?",
+        "answer": "Ya, kami menyediakan opsi asuransi cargo untuk semua jenis pengiriman. Nilai pertanggungan disesuaikan dengan nilai barang dan jenis risiko. Tim kami akan membantu menentukan coverage yang tepat untuk kebutuhan Anda."
       },
       "pricing": {
-        "question": "Bagaimana sistem penghitungan biaya?",
-        "answer": "Biaya dihitung berdasarkan berat aktual atau volume (mana yang lebih besar), lane, dan jenis layanan. Hubungi kami dengan data lengkap untuk penawaran akurat."
+        "question": "Bagaimana sistem perhitungan biaya pengiriman?",
+        "answer": "Biaya dihitung berdasarkan berat aktual atau volumetrik (mana yang lebih besar), rute pengiriman, mode transportasi, dan layanan tambahan yang diperlukan. Hubungi tim kami dengan detail lengkap untuk mendapatkan penawaran yang akurat."
       },
       "time": {
         "question": "Berapa lama estimasi waktu pengiriman?",
-        "answer": "Tergantung lane dan mode. Isi form dengan tujuan dan timeline kebutuhan, kami kasih opsi yang masuk akal untuk kondisimu."
+        "answer": "Waktu pengiriman bervariasi tergantung rute dan mode transportasi. Domestik: 1-7 hari. Sea freight: 7-30 hari. Air freight: 2-5 hari. Kami akan memberikan estimasi akurat berdasarkan detail pengiriman Anda."
       },
       "documents": {
         "question": "Dokumen apa saja yang diperlukan untuk ekspor/impor?",
-        "answer": "Untuk ekspor: Invoice, packing list, surat jalan. Untuk impor: Invoice, packing list, B/L atau AWB, dan dokumen izin sesuai jenis barang. Tim kami bantu pengurusan dokumen."
+        "answer": "Untuk ekspor: Commercial Invoice, Packing List, dan PEB. Untuk impor: Commercial Invoice, Packing List, Bill of Lading/AWB, dan dokumen perizinan sesuai jenis barang. Tim PPJK kami siap membantu pengurusan seluruh dokumentasi."
       }
     }
   },
   "cta": {
-    "readyToShip": "Kirim barangnya. Biar operasionalnya rapi.",
-    "getQuoteNow": "Isi detail shipment. Kami balas dengan opsi yang masuk akal.",
-    "contactViaWhatsapp": "Chat WhatsApp",
+    "readyToShip": "Siap Mengirim? Hubungi Kami Sekarang",
+    "getQuoteNow": "Dapatkan penawaran terbaik untuk kebutuhan logistik bisnis Anda. Tim kami siap merespons dalam hitungan jam.",
+    "contactViaWhatsapp": "Hubungi via WhatsApp",
     "consultation": {
-      "title": "Butuh Konsultasi?",
-      "description": "Tim kami siap bantu analisis lane, cost driver, dan opsi improvement untuk pengirimanmu."
+      "title": "Konsultasi Gratis",
+      "description": "Diskusikan kebutuhan logistik Anda dengan tim ahli kami. Kami akan membantu menganalisis rute optimal, efisiensi biaya, dan solusi terbaik untuk bisnis Anda."
     }
   },
   "about": {
@@ -618,15 +618,15 @@
     }
   },
   "footer": {
-    "headline": "Kirim barang tanpa drama operasional.",
-    "description": "Brief yang jelas, eksekusi rapi, update bisa dipegang.",
+    "headline": "Partner Logistik Terpercaya untuk Bisnis Anda",
+    "description": "Solusi cargo, freight forwarding, dan pergudangan dengan standar profesional. Melayani seluruh Indonesia dan 150+ negara.",
     "quickLinks": "Tautan Cepat",
     "contactUs": "Hubungi Kami",
     "followUs": "Ikuti Kami",
     "address": "Alamat",
     "phone": "Telepon",
     "email": "Email",
-    "copyright": "© {year} UGC Logistics. Hak cipta dilindungi.",
+    "copyright": "© {year} UGC Logistics. Seluruh hak cipta dilindungi undang-undang.",
     "privacyPolicy": "Kebijakan Privasi",
     "termsOfService": "Syarat & Ketentuan"
   },
