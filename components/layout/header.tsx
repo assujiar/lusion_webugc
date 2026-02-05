@@ -91,6 +91,17 @@ export function Header({ locale, dictionary }: HeaderProps) {
     }
   }, [isExplorationMode]);
 
+  // Close mobile menu on scroll
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      const handleScroll = () => {
+        setMobileMenuOpen(false);
+      };
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      return () => window.removeEventListener("scroll", handleScroll);
+    }
+  }, [mobileMenuOpen]);
+
   return (
     <>
       {/* Exploration Mode Backdrop */}
@@ -269,7 +280,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
               {/* Mobile Menu Button */}
               <motion.button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="btn btn-ghost btn-sm p-2 lg:hidden"
+                className="btn btn-ghost btn-sm p-2 lg:hidden text-slate-700 dark:text-slate-200"
                 aria-label={mobileMenuOpen ? t.common.close : t.common.menu}
                 whileTap={!prefersReducedMotion ? { scale: 0.9 } : undefined}
               >
@@ -282,7 +293,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
                       exit={{ rotate: 90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <X className="h-6 w-6" />
+                      <X className="h-6 w-6 text-slate-700 dark:text-white" />
                     </motion.div>
                   ) : (
                     <motion.div
@@ -319,7 +330,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              className="lg:hidden border-t border-[var(--border-default)] relative z-50 bg-[var(--bg-base)]"
+              className="lg:hidden border-t border-white/10 relative z-50 bg-white dark:bg-slate-900 shadow-xl"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
@@ -337,7 +348,7 @@ export function Header({ locale, dictionary }: HeaderProps) {
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="link-subtle px-4 py-3 text-base font-medium rounded-lg hover:bg-[var(--surface-muted)] transition-all duration-200 block"
+                        className="px-4 py-3 text-base font-medium rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 block"
                       >
                         {item.label}
                       </Link>
@@ -345,15 +356,17 @@ export function Header({ locale, dictionary }: HeaderProps) {
                   ))}
                 </nav>
 
-                <div className="divider-gradient" />
+                <div className="my-3 h-px bg-slate-200 dark:bg-slate-700" />
 
                 {/* Mobile Language Switch */}
                 <div className="flex items-center justify-between px-4 py-2">
-                  <span className="text-sm text-[var(--text-muted)]">{t.common.language}</span>
+                  <span className="text-sm text-slate-500 dark:text-slate-400">
+                    {t.common.language}
+                  </span>
                   <LanguageSwitch locale={locale} />
                 </div>
 
-                <div className="divider-gradient" />
+                <div className="my-3 h-px bg-slate-200 dark:bg-slate-700" />
 
                 {/* Mobile CTA Buttons */}
                 <div className="flex flex-col gap-2 px-4 pt-2">
