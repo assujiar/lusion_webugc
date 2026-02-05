@@ -36,7 +36,8 @@ export function Preloader({ onComplete }: PreloaderProps) {
   }, []);
 
   const isDark = resolvedTheme === "dark";
-  const logoPath = `/logos/ugc/logougcprimerfor${isDark ? "dark" : "light"}theme.webp`;
+  // Note: "fordarktheme" logo is dark-colored (for light backgrounds), "forlighttheme" is light-colored (for dark backgrounds)
+  const logoPath = `/logos/ugc/logougcprimerfor${isDark ? "light" : "dark"}theme.webp`;
 
   const handleComplete = useCallback(() => {
     completePreloader();

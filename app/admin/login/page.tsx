@@ -63,7 +63,7 @@ export default function AdminLoginPage() {
           <div className="mb-12">
             <Link href="/" className="inline-flex items-center gap-4">
               <Image
-                src="/logos/ugc/logougcprimerfordarktheme.webp"
+                src="/logos/ugc/logougcprimerforlighttheme.webp"
                 alt="UGC Logistics"
                 width={180}
                 height={72}
