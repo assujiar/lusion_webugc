@@ -99,7 +99,7 @@
     "domestic": {
       "title": "Domestic Distribution",
       "shortDesc": "Efficient archipelago connectivity via air, sea, and land.",
-      "description": "Distributing products across Indonesia with options tailored to your budget and urgency. Airfreight for fastest inter-island delivery, Ocean Freight via FCL/LCL for large volumes, and Land Transport with flexible trucking (FTL/LTL).",
+      "description": "Distributing products across Indonesia with options tailored to your budget and urgency. Airfreight for fastest inter-island delivery, Ocean Freight via FCL (Full Container Load) or LCL (Less than Container Load) for cost efficiency on large volumes, and Land Transport with flexible trucking available as FTL (Full Truck Load/Charter) for exclusivity or LTL (Less than Truck Load) for economical partial shipments.",
       "features": [
         "Fastest inter-island airfreight",
         "Ocean Freight FCL & LCL",
@@ -111,7 +111,7 @@
     "international": {
       "title": "International Freight Forwarding",
       "shortDesc": "Your gateway to global markets with flexible transport modes.",
-      "description": "Comprehensive export and import services connecting Indonesia with the world. Export via air and ocean cargo (FCL/LCL) ensuring your products reach international buyers on time. Import with shipment management from overseas through our reliable global agent network.",
+      "description": "Comprehensive export and import services connecting Indonesia with the world. Export via Air and Ocean cargo (FCL/LCL) ensuring your products reach international buyers on time. Import with shipment management of raw materials or finished goods from overseas through our reliable global agent network.",
       "features": [
         "Export Air & Sea Freight",
         "Import FCL & LCL",
@@ -123,7 +123,7 @@
     "importDTD": {
       "title": "Import DTD & Customs Clearance",
       "shortDesc": "Seamless customs navigation with end-to-end solutions.",
-      "description": "Eliminate customs bureaucracy worries. End-to-End Customs Clearance service with precise customs document handling (PIB/PEB) to minimize red-line risks. Also available: Import Borongan (All-in)—a practical one-price solution covering shipping costs, taxes, and permits until goods arrive at your doorstep.",
+      "description": "Eliminate customs bureaucracy worries. End-to-End Customs Clearance service with precise customs document handling (PIB/PEB) to minimize red-line risks. Also available: Import Borongan (All-in)—a practical one-price solution covering shipping costs, taxes, and permits until goods arrive at your doorstep (Door-to-Door).",
       "features": [
         "End-to-End Customs Clearance",
         "Import Borongan (All-in)",
@@ -169,15 +169,16 @@
       ]
     },
     "additionalServices": {
-      "title": "Additional Services (On-Demand)",
+      "title": "Additional Services (One Stop Logistics Solution)",
       "shortDesc": "Support services tailored to your specific requests.",
       "description": "As part of UGC Logistics' commitment to being a One-Stop Logistics Solution, we provide supplementary services that can be customized to your specific requirements.",
       "features": [
-        "Cargo Insurance",
-        "Undername (Import License)",
-        "Packing & Crating",
-        "Consolidation",
-        "Real-time Tracking"
+        "Cargo Insurance - Comprehensive asset protection against damage or loss risks during transit",
+        "Undername (Import License) - Legal facility for import/export for companies without full permits",
+        "Packing & Crating - Professional packaging services (including fumigated wood) for physical cargo safety",
+        "Door-to-Door Delivery - Pickup service from origin to direct delivery at the final recipient",
+        "Consolidation - Combining shipments from multiple suppliers for shipping cost efficiency",
+        "Real-time Tracking - Shipment status visibility for your peace of mind"
       ]
     }
   },
@@ -308,53 +309,53 @@
   "about": {
     "metadata": {
       "title": "About UGC Logistics | One Stop Logistics Solution Since 1995",
-      "description": "PT Utama Globalindo Cargo - trusted logistics partner since 1995. Over two decades of experience in freight forwarding, customs clearance, and comprehensive logistics solutions."
+      "description": "PT Utama Globalindo Cargo - over 25 years of experience simplifying logistics processes in Indonesia. Global network with WCA & IATA."
     },
     "hero": {
-      "badge": "About Us",
+      "badge": "Since 1995",
       "title": "Integrity in Every Mile, Precision in Every Document",
-      "subtitle": "PT Utama Globalindo Cargo (UGC Logistics) was built on a foundation of trust we've established over more than two decades. Since 1995, we've evolved from a local forwarding service into a comprehensive logistics partner serving diverse business segments across Indonesia."
+      "subtitle": "PT Utama Globalindo Cargo (UGC Logistics) was built on a foundation of trust we've established over more than two decades."
     },
     "story": {
-      "title": "Our Journey Since 1995",
-      "content": "We started as a small team with a big vision—to provide reliable logistics services that businesses can truly depend on. Through the years, we've grown our network, refined our processes, and expanded our services while keeping one thing constant: our commitment to every shipment we handle.",
-      "content2": "Today, UGC Logistics operates with global connections through IATA, WCA, and other international networks. But our strength remains the same: understanding that every cargo represents our client's business promise to their customers."
+      "title": "Our Journey",
+      "content": "Starting from a vision to simplify logistics processes in Indonesia in 1995, we have transformed into a comprehensive supply chain solution provider (One Stop Logistics Solution).",
+      "content2": "We understand that every container we ship carries your business reputation. Therefore, we don't just offer freight services, but a strategic partnership."
     },
     "vision": {
-      "title": "We Care What We Deliver",
-      "content": "This philosophy guides everything we do. It's not just about moving boxes—it's about understanding that your cargo carries your reputation, your customer commitments, and your business growth. That's why we treat every shipment with the same level of care and precision, regardless of size or complexity."
+      "title": "Our Philosophy",
+      "content": "With support from global networks like WCA and IATA, we bring international standards to personal local handling. The philosophy 'We Care What We Deliver' is our commitment to providing full visibility, honest status updates, and real solutions."
     },
     "mission": {
-      "title": "Our Operating Standards",
+      "title": "What Sets Us Apart",
       "items": [
-        "One PIC per shipment - single point of accountability you can always reach",
-        "Structured communication - clear updates, not scattered messages",
-        "Precision documentation - every PIB/PEB handled accurately",
-        "Measurable escalation paths - defined procedures when challenges arise"
+        "Over 25 years of experience - time-tested credibility",
+        "Niche services: Aircraft Charter and All-in Import rarely available from standard forwarders",
+        "Global alliance network: IATA, WCA, IGLN, and international partners",
+        "Certified customs broker team for precise customs handling"
       ]
     },
     "values": {
       "title": "Our Values",
       "integrity": {
         "title": "Integrity",
-        "description": "Transparent in every process, honest in every communication"
+        "description": "Full transparency in every process and documentation"
       },
       "excellence": {
-        "title": "Excellence",
-        "description": "Continuous improvement in service quality and efficiency"
+        "title": "Reliability",
+        "description": "Consistent, dependable service since 1995"
       },
       "innovation": {
-        "title": "Reliability",
-        "description": "Consistent performance you can plan your business around"
+        "title": "Solutions",
+        "description": "Consultative approach, not just transactional"
       },
       "partnership": {
         "title": "Partnership",
-        "description": "Your success is our success - we grow together"
+        "description": "We Care What We Deliver - every cargo is your reputation"
       }
     },
     "compliance": {
-      "title": "Licensing & Compliance",
-      "description": "IATA Cargo Agent | Licensed Customs Broker (PPJK) | WCA Network Member | ALFI/ILFA | INFA (GAFEKSI)"
+      "title": "Location & Compliance",
+      "description": "Headquarters in South Jakarta (Tebet) with warehouse facilities in Jakarta buffer zones. Registered member of IATA, ALFI/ILFA, INFA (GAFEKSI), and WCA Family of Logistic Networks."
     }
   },
   "certifications": {
@@ -401,16 +402,16 @@
   },
   "contact": {
     "metadata": {
-      "title": "Contact & Request a Cargo Quote | UGC Logistics",
-      "description": "Contact UGC Logistics for domestic/international cargo, forwarding, customs clearance, or warehousing. Get a quote tailored to your shipping requirements."
+      "title": "Contact UGC Logistics | Request Cargo & Forwarding Quote",
+      "description": "Consult your logistics needs. Send shipment details (origin, destination, commodity, volume) for the best routing options."
     },
     "hero": {
       "badge": "Contact Us",
       "title": "Start Your Shipment with the Best Options",
-      "subtitle": "Send your shipment details (origin–destination, commodity, volume/weight, target ETA). We'll compile the most rational service and route options—not just 'can ship', but what actually fits your needs."
+      "subtitle": "Send your shipment details (origin–destination, commodity, volume/weight, target ETA). We'll compile the most rational service and route options—not just 'can ship'."
     },
     "form": {
-      "title": "Send Message",
+      "title": "Send Shipment Details",
       "name": "Full Name",
       "nameHelper": "PIC we can contact",
       "email": "Email",
@@ -419,39 +420,39 @@
       "phoneHelper": "For quick clarification",
       "company": "Company Name",
       "companyHelper": "Company / business name",
-      "subject": "Service Needed",
+      "subject": "Service Type",
       "message": "Shipment Details",
-      "messageHelper": "Include origin, destination, commodity, weight/dimensions, timeline, and any special handling requirements.",
+      "messageHelper": "Origin, destination, commodity, volume/weight, target ETA, special handling",
       "submit": "Send Request",
       "subjects": {
         "quote": "Domestic Distribution",
-        "support": "International Freight (Export/Import)",
-        "partnership": "Import DTD / Customs Clearance",
-        "careers": "Charter / Blockspace",
-        "other": "Warehouse / Project Cargo / Other"
+        "support": "International Freight",
+        "partnership": "Import DTD / All-in",
+        "careers": "Charter / Project Cargo",
+        "other": "Warehouse / Other"
       },
-      "success": "Request Received.",
-      "successBody": "Our team will analyze your requirements and respond within business hours.",
-      "error": "Failed to send. Please try again or chat via WhatsApp.",
+      "success": "Request Sent",
+      "successBody": "Our team will analyze and send you the best routing options.",
+      "error": "Failed to send. Try again or contact via WhatsApp.",
       "validation": {
         "required": "This field is required.",
-        "emailInvalid": "Invalid email address.",
-        "phoneInvalid": "Invalid phone number."
+        "emailInvalid": "Invalid email format.",
+        "phoneInvalid": "Invalid phone format."
       }
     },
     "info": {
-      "title": "Contact Information",
+      "title": "Head Office",
       "address": {
-        "label": "Head Office",
+        "label": "Address",
         "value": "Jl. Prof Dr. Soepomo SH No. 45BZ, Blok C, Tebet, Jakarta Selatan 12810, Indonesia"
       },
       "phone": {
         "label": "Phone",
-        "value": "+62 21 8378 3788"
+        "value": "+62 21 8314574"
       },
       "whatsapp": {
         "label": "WhatsApp",
-        "value": "+62 812 8899 6600"
+        "value": "+62 812 8888 9999"
       },
       "email": {
         "label": "Email",
@@ -463,13 +464,13 @@
       }
     },
     "branches": {
-      "title": "Our Branches",
+      "title": "Operational Network",
       "items": {
-        "jakarta": "Jakarta (Head Office)",
+        "jakarta": "South Jakarta (Head Office)",
+        "bekasi": "Bekasi (Warehouse & Distribution)",
         "surabaya": "Surabaya",
         "medan": "Medan",
-        "makassar": "Makassar",
-        "balikpapan": "Balikpapan"
+        "makassar": "Makassar"
       }
     }
   },
@@ -662,13 +663,13 @@
   },
   "footer": {
     "headline": "One Stop Logistics Solution Since 1995",
-    "description": "PT Utama Globalindo Cargo - Your trusted partner for freight forwarding, customs clearance, warehousing, and comprehensive logistics solutions. Connected globally through IATA, WCA, and international networks.",
-    "quickLinks": "Quick Links",
+    "description": "PT Utama Globalindo Cargo - Comprehensive logistics solutions from domestic distribution to aircraft charter. Connected globally through IATA & WCA.",
+    "quickLinks": "Services",
     "contactUs": "Contact Us",
     "followUs": "Follow Us",
-    "address": "Jl. Prof Dr. Soepomo SH No. 45BZ, Blok C, Tebet, Jakarta Selatan 12810",
-    "phone": "+62 21 8378 3788",
-    "email": "info@ugclogistics.co.id",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
     "copyright": "© {year} PT Utama Globalindo Cargo. All rights reserved.",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service"
