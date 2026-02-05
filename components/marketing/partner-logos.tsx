@@ -95,17 +95,17 @@ export function PartnerLogos({ title, description, tagline }: PartnerLogosProps)
             <motion.div
               key={partner.name}
               className={cn(
-                "group relative aspect-square rounded-2xl overflow-hidden cursor-default",
-                // Glassmorphism base
-                "bg-white/5 dark:bg-white/5",
-                "backdrop-blur-md",
+                "group relative aspect-square rounded-full overflow-hidden cursor-default",
+                // Glassmorphism base - 85% opacity
+                "bg-white/85 dark:bg-slate-800/85",
+                "backdrop-blur-xl",
                 // Claymorphism shadows
-                "shadow-[8px_8px_16px_rgba(0,0,0,0.1),-4px_-4px_12px_rgba(255,255,255,0.1)]",
+                "shadow-[8px_8px_16px_rgba(0,0,0,0.1),-4px_-4px_12px_rgba(255,255,255,0.8)]",
                 "dark:shadow-[8px_8px_16px_rgba(0,0,0,0.3),-4px_-4px_12px_rgba(255,255,255,0.05)]",
                 // Border
-                "border border-white/20 dark:border-white/10",
+                "border border-white/40 dark:border-white/10",
                 // Hover effects
-                "hover:shadow-[12px_12px_24px_rgba(0,0,0,0.15),-6px_-6px_18px_rgba(255,255,255,0.15)]",
+                "hover:shadow-[12px_12px_24px_rgba(0,0,0,0.15),-6px_-6px_18px_rgba(255,255,255,0.9)]",
                 "dark:hover:shadow-[12px_12px_24px_rgba(0,0,0,0.4),-6px_-6px_18px_rgba(255,255,255,0.08)]",
                 "hover:border-[var(--brand-primary)]/30",
                 "transition-all duration-300"
@@ -120,8 +120,8 @@ export function PartnerLogos({ title, description, tagline }: PartnerLogosProps)
               <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               {/* Logo Container */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-4 lg:p-6">
-                <div className="relative w-full h-16 lg:h-20 mb-3">
+              <div className="absolute inset-0 flex items-center justify-center p-6 lg:p-8">
+                <div className="relative w-3/4 h-3/4">
                   <Image
                     src={partner.logo}
                     alt={partner.fullName}
@@ -131,9 +131,6 @@ export function PartnerLogos({ title, description, tagline }: PartnerLogosProps)
                     sizes="(max-width: 640px) 40vw, (max-width: 1024px) 25vw, 20vw"
                   />
                 </div>
-                <span className="text-xs lg:text-sm font-medium text-[var(--text-muted)] text-center group-hover:text-[var(--text-secondary)] transition-colors line-clamp-2">
-                  {partner.fullName}
-                </span>
               </div>
 
               {/* Shine effect on hover */}
