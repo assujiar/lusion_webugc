@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Package, Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 import type { Locale, Dictionary } from "@/lib/i18n";
 import { useUIStore } from "@/lib/stores/ui-store";
 import { IndustrialGrid } from "@/components/core/industrial-grid";
 import { BlobCluster } from "@/components/core/blob-cluster";
+import { Logo } from "@/components/core/logo";
 import { cn } from "@/lib/utils";
 import { transitions, fadeInUp, staggerContainer } from "@/lib/motion";
 
@@ -67,20 +68,13 @@ export function Footer({ locale, dictionary }: FooterProps) {
         >
           {/* Brand Column */}
           <motion.div className="lg:col-span-1" variants={fadeInUp}>
-            <Link
-              href={`/${locale}`}
-              className="flex items-center gap-2 font-display text-xl font-bold mb-4 group"
-            >
+            <Link href={`/${locale}`} className="inline-block mb-4">
               <motion.div
-                whileHover={!prefersReducedMotion ? { scale: 1.1, rotate: -5 } : undefined}
+                whileHover={!prefersReducedMotion ? { scale: 1.05 } : undefined}
                 transition={transitions.spring}
               >
-                <Package className="h-7 w-7 text-[var(--brand-primary)]" />
+                <Logo variant="primary" size="md" className="h-10 sm:h-12" />
               </motion.div>
-              <span>
-                <span className="text-gradient">UGC</span>
-                <span className="text-[var(--text-secondary)] font-medium"> Logistics</span>
-              </span>
             </Link>
             <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
               {t.footer.description}
@@ -189,7 +183,7 @@ export function Footer({ locale, dictionary }: FooterProps) {
               >
                 <Phone className="h-5 w-5 text-[var(--brand-primary)] shrink-0" />
                 <a
-                  href={`tel:${t.contact.info.phone.value.replace(/\s/g, '')}`}
+                  href={`tel:${t.contact.info.phone.value.replace(/\s/g, "")}`}
                   className="text-sm text-[var(--text-muted)] hover:text-[var(--brand-primary)] transition-colors duration-200"
                 >
                   {t.contact.info.phone.value}

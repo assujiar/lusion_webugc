@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/core/logo";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -60,14 +62,16 @@ export default function AdminLoginPage() {
           {/* Logo */}
           <div className="mb-12">
             <Link href="/" className="inline-flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff4600] to-[#ff9f1c] flex items-center justify-center shadow-lg shadow-[#ff4600]/25">
-                <span className="text-white font-bold text-2xl">UG</span>
-              </div>
-              <div>
-                <span className="font-display font-bold text-2xl text-white">Cargo</span>
-                <span className="block text-sm text-gray-400">Admin Portal</span>
-              </div>
+              <Image
+                src="/logos/ugc/logougcprimerfordarktheme.webp"
+                alt="UGC Logistics"
+                width={180}
+                height={72}
+                className="h-14 w-auto object-contain"
+                priority
+              />
             </Link>
+            <p className="mt-2 text-sm text-gray-400">Admin Portal</p>
           </div>
 
           {/* Title */}
@@ -123,14 +127,9 @@ export default function AdminLoginPage() {
         >
           {/* Mobile logo */}
           <div className="lg:hidden text-center mb-8">
-            <Link href="/" className="inline-flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#ff4600] to-[#ff9f1c] flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold text-xl">UG</span>
-              </div>
-              <div className="text-left">
-                <span className="font-display font-bold text-xl">Cargo</span>
-                <span className="block text-xs text-[var(--text-muted)]">Admin Portal</span>
-              </div>
+            <Link href="/" className="inline-flex flex-col items-center gap-2 mb-6">
+              <Logo variant="primary" size="md" className="h-12" />
+              <span className="text-xs text-[var(--text-muted)]">Admin Portal</span>
             </Link>
           </div>
 

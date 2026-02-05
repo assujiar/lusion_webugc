@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import { LogoIcon } from "@/components/core/logo";
 
 interface NavItem {
   label: string;
@@ -99,9 +100,7 @@ export function AdminShell({ children, user }: AdminShellProps) {
         {/* Logo */}
         <div className="h-16 flex items-center justify-between px-4 border-b border-[var(--border-default)]">
           <Link href="/admin" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-accent)] flex items-center justify-center">
-              <span className="text-white font-bold text-sm">UG</span>
-            </div>
+            <LogoIcon size="md" className="rounded" />
             <span className="font-display font-bold text-lg">Admin</span>
           </Link>
           <button

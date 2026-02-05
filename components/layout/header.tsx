@@ -9,13 +9,14 @@ import {
   useTransform,
   useMotionValueEvent,
 } from "framer-motion";
-import { Menu, X, MessageCircle, FileText, Package, Compass } from "lucide-react";
+import { Menu, X, MessageCircle, FileText, Compass } from "lucide-react";
 import type { Locale, Dictionary } from "@/lib/i18n";
 import { ThemeToggle } from "./theme-toggle";
 import { LanguageSwitch } from "./language-switch";
 import { useUIStore } from "@/lib/stores/ui-store";
 import { useUIPlayfulStore } from "@/lib/stores/ui-playful-store";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/core/logo";
 import { transitions } from "@/lib/motion";
 
 interface HeaderProps {
@@ -143,21 +144,14 @@ export function Header({ locale, dictionary }: HeaderProps) {
         <div className="w-full px-4 sm:px-6">
           <div className="grid grid-cols-[auto_1fr_auto] h-16 items-center gap-4">
             {/* Logo - Left edge */}
-            <Link
-              href={`/${locale}`}
-              className="flex items-center gap-2 font-display text-xl font-bold group shrink-0"
-            >
+            <Link href={`/${locale}`} className="flex items-center shrink-0">
               <motion.div
-                whileHover={!prefersReducedMotion ? { scale: 1.1, rotate: -5 } : undefined}
-                whileTap={!prefersReducedMotion ? { scale: 0.95 } : undefined}
+                whileHover={!prefersReducedMotion ? { scale: 1.05 } : undefined}
+                whileTap={!prefersReducedMotion ? { scale: 0.98 } : undefined}
                 transition={transitions.spring}
               >
-                <Package className="h-7 w-7 text-[var(--brand-primary)]" />
+                <Logo variant="primary" size="sm" className="h-8 sm:h-10" />
               </motion.div>
-              <span className="hidden sm:inline">
-                <span className="text-gradient">UGC</span>
-                <span className="text-[var(--text-secondary)] font-medium"> Cargo</span>
-              </span>
             </Link>
 
             {/* Desktop Navigation - Center */}

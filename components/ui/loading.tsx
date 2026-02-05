@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/core/logo";
 
 interface LoadingSpinnerProps {
   size?: "sm" | "md" | "lg";
@@ -75,20 +76,19 @@ interface FullPageLoadingProps {
 
 export function FullPageLoading({ message }: FullPageLoadingProps) {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--background)]">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--bg)]">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
         className="flex flex-col items-center gap-4"
       >
-        {/* Logo animation */}
+        {/* Logo */}
         <motion.div
-          className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-accent)] flex items-center justify-center"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
         >
-          <span className="text-white font-display font-bold text-2xl">UG</span>
+          <Logo variant="primary" size="lg" className="h-16" />
         </motion.div>
 
         {/* Loading indicator */}
