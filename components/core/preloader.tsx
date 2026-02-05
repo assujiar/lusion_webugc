@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { useTheme } from "next-themes";
 import { useUIPlayfulStore } from "@/lib/stores/ui-playful-store";
 import { useUIStore } from "@/lib/stores/ui-store";
 
@@ -18,12 +20,23 @@ interface PreloaderProps {
 export function Preloader({ onComplete }: PreloaderProps) {
   const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const { showPreloader, hasSeenPreloader, setPreloaderProgress, completePreloader } =
     useUIPlayfulStore();
 
   const { prefersReducedMotion } = useUIStore();
+  const { resolvedTheme } = useTheme();
+
+  // Use requestAnimationFrame to avoid eslint warning
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const isDark = resolvedTheme === "dark";
+  const logoPath = `/logos/ugc/logougcprimerfor${isDark ? "dark" : "light"}theme.webp`;
 
   const handleComplete = useCallback(() => {
     completePreloader();
@@ -94,71 +107,18 @@ export function Preloader({ onComplete }: PreloaderProps) {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
+              className="w-40 sm:w-48 h-auto"
             >
-              <svg
-                viewBox="0 0 120 60"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-28 h-auto sm:w-32"
-              >
-                {/* Package/Box Icon */}
-                <g>
-                  <motion.path
-                    d="M20 20L30 15L40 20L40 35L30 40L20 35Z"
-                    stroke="var(--brand-primary)"
-                    strokeWidth="2"
-                    fill="none"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.8, ease: "easeInOut" }}
-                  />
-                  <motion.path
-                    d="M30 15L30 30L40 35"
-                    stroke="var(--brand-primary)"
-                    strokeWidth="2"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.6, delay: 0.2, ease: "easeInOut" }}
-                  />
-                  <motion.path
-                    d="M20 20L30 25L40 20"
-                    stroke="var(--brand-primary)"
-                    strokeWidth="2"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.4, delay: 0.3, ease: "easeInOut" }}
-                  />
-                  <motion.path
-                    d="M30 25L30 40"
-                    stroke="var(--brand-primary)"
-                    strokeWidth="2"
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.3, delay: 0.4, ease: "easeInOut" }}
-                  />
-                </g>
-
-                {/* UGC Text */}
-                <motion.text
-                  x="50"
-                  y="32"
-                  className="font-display font-bold text-[18px]"
-                  fill="url(#preloader-gradient)"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5, delay: 0.5 }}
-                >
-                  UGC
-                </motion.text>
-
-                {/* Gradient definition */}
-                <defs>
-                  <linearGradient id="preloader-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="var(--brand-primary)" />
-                    <stop offset="100%" stopColor="var(--brand-accent)" />
-                  </linearGradient>
-                </defs>
-              </svg>
+              {mounted && (
+                <Image
+                  src={logoPath}
+                  alt="UGC Logistics"
+                  width={200}
+                  height={80}
+                  className="w-full h-auto object-contain"
+                  priority
+                />
+              )}
             </motion.div>
 
             {/* Progress bar */}

@@ -13,7 +13,7 @@ export function OrganizationJsonLd({ locale }: JsonLdProps) {
     name: "Utama Globalindo Cargo",
     alternateName: "UGC Cargo",
     url: `${baseUrl}/${locale}`,
-    logo: `${baseUrl}/logo.svg`,
+    logo: `${baseUrl}/logos/ugc/logougcprimerforlighttheme.webp`,
     description:
       locale === "id"
         ? "Jasa pengiriman dan logistik terpercaya untuk kebutuhan bisnis dan personal Anda."
@@ -56,7 +56,7 @@ export function LocalBusinessJsonLd({ locale }: JsonLdProps) {
     "@type": "LocalBusiness",
     "@id": `${baseUrl}/${locale}#localbusiness`,
     name: "Utama Globalindo Cargo",
-    image: `${baseUrl}/logo.svg`,
+    image: `${baseUrl}/logos/ugc/logougcprimerforlighttheme.webp`,
     url: `${baseUrl}/${locale}`,
     telephone: "+62-812-3456-7890",
     email: "info@ugcargo.com",
@@ -103,11 +103,7 @@ export function LocalBusinessJsonLd({ locale }: JsonLdProps) {
   );
 }
 
-export function BreadcrumbJsonLd({
-  items,
-}: {
-  items: { name: string; url: string }[];
-}) {
+export function BreadcrumbJsonLd({ items }: { items: { name: string; url: string }[] }) {
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
