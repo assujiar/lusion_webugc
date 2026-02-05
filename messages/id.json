@@ -358,46 +358,61 @@
       "description": "Kantor pusat di Jakarta Selatan (Tebet) dengan fasilitas gudang di area penyangga Jakarta. Terdaftar sebagai anggota IATA, ALFI/ILFA, INFA (GAFEKSI), dan WCA Family of Logistic Networks."
     }
   },
-  "certifications": {
+  "partners": {
     "metadata": {
-      "title": "Sertifikasi & Standar",
-      "description": "Sertifikasi dan standar kualitas yang menjamin layanan logistik terbaik dari Utama Globalindo Cargo."
+      "title": "Aliansi Global & Mitra | UGC Logistics",
+      "description": "Jaringan aliansi global UGC Logistics: IATA, WCA, ALFI/ILFA, INFA, IGLN, JCTRANS, dan Seajet Logistics. Akses lane lebih luas dan counterpart kredibel."
     },
     "hero": {
-      "badge": "Kualitas Terjamin",
-      "title": "Tersertifikasi & Memenuhi Standar Internasional",
-      "subtitle": "Komitmen kami pada kualitas dibuktikan dengan berbagai sertifikasi dari lembaga nasional dan internasional."
+      "badge": "Jaringan Global",
+      "title": "Aliansi Global & Mitra Terpercaya",
+      "subtitle": "Terhubung dengan ekosistem industri dan jaringan logistik internasional untuk memperluas akses lane dan mempercepat koordinasi antar-negara."
     },
     "items": {
-      "iso9001": {
-        "name": "ISO 9001:2015",
-        "issuer": "TUV Rheinland",
-        "description": "Sistem manajemen mutu untuk memastikan konsistensi dan peningkatan berkelanjutan dalam layanan kami."
-      },
-      "iso14001": {
-        "name": "ISO 14001:2015",
-        "issuer": "TUV Rheinland",
-        "description": "Sistem manajemen lingkungan untuk operasi yang ramah lingkungan dan berkelanjutan."
-      },
       "iata": {
-        "name": "IATA Cargo Agent",
-        "issuer": "IATA",
-        "description": "Sertifikasi agen kargo udara resmi dari International Air Transport Association."
+        "name": "IATA",
+        "fullName": "International Air Transport Association",
+        "description": "Agen kargo udara resmi dengan akses ke jaringan maskapai global untuk pengiriman cargo udara yang handal."
       },
-      "aeo": {
-        "name": "AEO (Authorized Economic Operator)",
-        "issuer": "Dirjen Bea Cukai",
-        "description": "Status operator ekonomi terautentikasi untuk kemudahan proses kepabeanan."
+      "wca": {
+        "name": "WCA Family",
+        "fullName": "WCA Family of Logistic Networks",
+        "description": "Jaringan forwarder independen terbesar di dunia dengan 10,000+ member di 190+ negara."
       },
-      "gdp": {
-        "name": "GDP Compliance",
-        "issuer": "BPOM",
-        "description": "Kepatuhan Good Distribution Practice untuk distribusi produk farmasi."
+      "wcaworld": {
+        "name": "WCAworld",
+        "fullName": "WCAworld Network",
+        "description": "Platform kolaborasi global untuk freight forwarder dengan standar kualitas terverifikasi."
+      },
+      "alfi": {
+        "name": "ALFI/ILFA",
+        "fullName": "Asosiasi Logistik dan Forwarder Indonesia",
+        "description": "Asosiasi resmi freight forwarder Indonesia untuk standardisasi dan advokasi industri."
+      },
+      "infa": {
+        "name": "INFA (GAFEKSI)",
+        "fullName": "Indonesian National Freight Forwarders Association",
+        "description": "Gabungan Forwarder dan Ekspedisi Seluruh Indonesia untuk koordinasi industri nasional."
+      },
+      "igln": {
+        "name": "IGLN",
+        "fullName": "IGLN Network",
+        "description": "Independent Global Logistics Network untuk kemitraan strategis lintas benua."
+      },
+      "jctrans": {
+        "name": "JCTRANS",
+        "fullName": "JCTRANS (JC Premium)",
+        "description": "Platform B2B logistik terkemuka di Asia dengan jaringan counterpart terverifikasi."
+      },
+      "seajet": {
+        "name": "Seajet Logistics",
+        "fullName": "Seajet Logistics Partnership",
+        "description": "Kemitraan operasional strategis untuk layanan sea freight dan project cargo."
       }
     },
     "commitment": {
-      "title": "Komitmen Kami",
-      "description": "Sertifikasi bukan sekadar dokumen bagi kami, melainkan bukti nyata komitmen untuk memberikan layanan terbaik. Kami secara rutin menjalani audit dan peningkatan berkelanjutan."
+      "title": "Dampak untuk Bisnis Anda",
+      "description": "Opsi routing lebih luas, counterpart lebih kredibel, dan koordinasi antar pihak lebih cepat—tanpa mengorbankan kontrol biaya, akurasi dokumen, dan kepastian proses. Satu PIC. Satu alur kerja. Satu standar layanan."
     }
   },
   "contact": {

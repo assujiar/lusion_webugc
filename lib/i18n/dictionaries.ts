@@ -21,10 +21,10 @@ interface FAQItem {
   answer: string;
 }
 
-// Certification item type
-interface CertificationItem {
+// Partner item type
+interface PartnerItem {
   name: string;
-  issuer: string;
+  fullName: string;
   description: string;
 }
 
@@ -117,7 +117,7 @@ export interface Dictionary {
     additionalServices?: ServiceData;
     consultation?: ServiceData;
   };
-  globalAlliances?: {
+  globalAlliances: {
     title: string;
     description: string;
     networks: string;
@@ -226,7 +226,7 @@ export interface Dictionary {
       description: string;
     };
   };
-  certifications: {
+  partners: {
     metadata: {
       title: string;
       description: string;
@@ -237,11 +237,14 @@ export interface Dictionary {
       subtitle: string;
     };
     items: {
-      iso9001: CertificationItem;
-      iso14001: CertificationItem;
-      iata: CertificationItem;
-      aeo: CertificationItem;
-      gdp: CertificationItem;
+      iata: PartnerItem;
+      wca: PartnerItem;
+      wcaworld: PartnerItem;
+      alfi: PartnerItem;
+      infa: PartnerItem;
+      igln: PartnerItem;
+      jctrans: PartnerItem;
+      seajet: PartnerItem;
     };
     commitment: {
       title: string;
