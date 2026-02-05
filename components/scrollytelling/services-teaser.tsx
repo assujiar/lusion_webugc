@@ -129,8 +129,8 @@ function ServiceFlipCard({
         <div
           className={cn(
             "absolute inset-0 backface-hidden rounded-2xl overflow-hidden",
-            "shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35),0_12px_24px_-8px_rgba(0,0,0,0.2)]",
-            "dark:shadow-[0_0_40px_rgba(255,70,0,0.3),0_0_80px_rgba(255,70,0,0.15)]"
+            "shadow-[0_20px_40px_-15px_rgba(0,0,0,0.3),0_8px_16px_-8px_rgba(0,0,0,0.15)]",
+            "dark:shadow-[0_0_20px_rgba(255,70,0,0.25),0_0_40px_rgba(255,70,0,0.1)]"
           )}
           style={{ backfaceVisibility: "hidden" }}
         >
@@ -159,27 +159,27 @@ function ServiceFlipCard({
           />
 
           {/* Content container */}
-          <div className="absolute inset-0 p-6 lg:p-8 flex flex-col justify-end">
+          <div className="absolute inset-0 p-4 lg:p-6 flex flex-col justify-end">
             {/* Icon container - fixed position */}
             <motion.div
-              className="relative mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-500 flex-shrink-0"
+              className="relative mb-2 inline-flex h-10 w-10 items-center justify-center rounded-lg transition-all duration-500 flex-shrink-0"
               style={{
                 backgroundColor: "white",
-                boxShadow: "0 4px 14px rgba(0,0,0,0.15), 0 2px 6px rgba(0,0,0,0.1)",
+                boxShadow: "0 4px 12px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08)",
               }}
               animate={{
-                y: isHovered && !isFlipped ? -5 : 0,
+                y: isHovered && !isFlipped ? -4 : 0,
                 scale: isHovered && !isFlipped ? 1.1 : 1,
               }}
               transition={{ duration: 0.3 }}
             >
-              <DynamicIcon name={iconName} className="h-6 w-6 text-[var(--brand-primary)]" />
+              <DynamicIcon name={iconName} className="h-5 w-5 text-[var(--brand-primary)]" />
             </motion.div>
 
             {/* Title - fixed height with line clamp */}
             <motion.h3
-              className="relative mb-2 font-display text-xl font-bold lg:text-2xl text-slate-900 dark:text-white line-clamp-2 min-h-[3.5rem] lg:min-h-[4rem]"
-              animate={{ x: isHovered && !isFlipped ? 5 : 0 }}
+              className="relative mb-1.5 font-display text-lg font-bold lg:text-xl text-slate-900 dark:text-white line-clamp-2 min-h-[2.75rem] lg:min-h-[3rem]"
+              animate={{ x: isHovered && !isFlipped ? 4 : 0 }}
               transition={{ duration: 0.3 }}
             >
               {title}
@@ -187,8 +187,8 @@ function ServiceFlipCard({
 
             {/* Description - fixed height with line clamp */}
             <motion.p
-              className="relative mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2 min-h-[2.5rem]"
-              animate={{ x: isHovered && !isFlipped ? 5 : 0 }}
+              className="relative mb-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2 min-h-[2rem]"
+              animate={{ x: isHovered && !isFlipped ? 4 : 0 }}
               transition={{ duration: 0.3, delay: 0.05 }}
             >
               {description}
@@ -230,10 +230,10 @@ function ServiceFlipCard({
         <div
           className={cn(
             "absolute inset-0 backface-hidden",
-            "rounded-2xl overflow-hidden p-6 lg:p-8",
+            "rounded-2xl overflow-hidden p-4 lg:p-6",
             "bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-sinopia)]",
-            "shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35),0_12px_24px_-8px_rgba(0,0,0,0.2)]",
-            "dark:shadow-[0_0_40px_rgba(255,70,0,0.3),0_0_80px_rgba(255,70,0,0.15)]"
+            "shadow-[0_20px_40px_-15px_rgba(0,0,0,0.3),0_8px_16px_-8px_rgba(0,0,0,0.15)]",
+            "dark:shadow-[0_0_20px_rgba(255,70,0,0.25),0_0_40px_rgba(255,70,0,0.1)]"
           )}
           style={{
             backfaceVisibility: "hidden",
@@ -352,7 +352,7 @@ export function ServicesTeaser({ title, subtitle, services, learnMoreText }: Ser
         </motion.div>
 
         {/* Services - Horizontal scroll on mobile, 3x2 Grid on tablet+ */}
-        <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-3">
+        <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible lg:grid-cols-3 lg:gap-10">
           {services.map((service, index) => (
             <div
               key={index}
