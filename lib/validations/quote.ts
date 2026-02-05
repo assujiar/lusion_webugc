@@ -5,21 +5,16 @@ import { z } from "zod";
  */
 
 // Service types
-export const serviceTypes = [
-  "international",
-  "domestic",
-  "project",
-  "b3",
-  "medical",
-] as const;
+export const serviceTypes = ["international", "domestic", "project", "b3", "medical"] as const;
 
 export type ServiceType = (typeof serviceTypes)[number];
 
-// Step 1: Service Selection
+// Step 1: Service Selection (with sub-services)
 export const step1Schema = z.object({
   serviceType: z.enum(serviceTypes, {
     message: "Please select a service type",
   }),
+  subServices: z.array(z.string()).default([]),
 });
 
 // Step 2: Route Information
@@ -83,6 +78,7 @@ export const step4Schema = z.object({
 export const quoteWizardSchema = z.object({
   // Step 1
   serviceType: step1Schema.shape.serviceType,
+  subServices: step1Schema.shape.subServices,
   // Step 2
   route: step2Schema,
   // Step 3 - cargo data varies by type

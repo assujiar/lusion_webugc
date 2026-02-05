@@ -60,6 +60,7 @@ interface QuoteWizardProps {
 // Combined form schema
 const formSchema = z.object({
   serviceType: step1Schema.shape.serviceType,
+  subServices: z.array(z.string()),
   origin: step2Schema.shape.origin,
   destination: step2Schema.shape.destination,
   estimatedDate: z.string().optional(),
@@ -105,6 +106,7 @@ export function QuoteWizard({ locale, dictionary }: QuoteWizardProps) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       serviceType: undefined,
+      subServices: [],
       origin: "",
       destination: "",
       estimatedDate: "",
@@ -206,6 +208,7 @@ export function QuoteWizard({ locale, dictionary }: QuoteWizardProps) {
           contactEmail: data.contactEmail,
           contactPhone: data.contactPhone,
           serviceInterest: data.serviceType,
+          subServices: data.subServices,
           cargoData: {
             description: data.description,
             weight: data.weight,

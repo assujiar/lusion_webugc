@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Loader2, CheckCircle, AlertCircle } from "lucide-react";
 import { submitContact } from "@/app/[locale]/contact/actions";
+import { getUTMForSubmission } from "@/lib/utm";
 
 const contactSchema = z.object({
   name: z.string().min(1, "required"),
@@ -72,9 +73,13 @@ export function ContactForm({ locale, translations: t }: ContactFormProps) {
     setErrorMessage("");
 
     try {
+      // Get UTM params for tracking
+      const utm = getUTMForSubmission();
+
       const result = await submitContact({
         ...data,
         locale,
+        utm: utm as Record<string, string | undefined>,
       });
 
       if (result.success) {

@@ -31,10 +31,11 @@ function getPreferredLocale(request: NextRequest): Locale {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Skip static files, api routes, and internal Next.js routes
+  // Skip static files, api routes, admin routes, and internal Next.js routes
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
+    pathname.startsWith("/admin") ||
     pathname.startsWith("/static") ||
     pathname.includes(".") // Static files like favicon.ico, robots.txt
   ) {

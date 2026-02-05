@@ -33,18 +33,21 @@ export interface ConsentState {
   canTrack: (category: ConsentCategory) => boolean;
 }
 
+// Default to accept all cookies for analytics, personalization, and UTM tracking
+// This ensures tracking works immediately while still allowing users to opt out
 const defaultPreferences: ConsentPreferences = {
   necessary: true,
-  analytics: false,
-  marketing: false,
-  preferences: false,
+  analytics: true,
+  marketing: true,
+  preferences: true,
 };
 
 export const useConsentStore = create<ConsentState>()(
   persist(
     (set, get) => ({
-      hasConsented: false,
-      consentTimestamp: null,
+      // Default to consented with all cookies accepted
+      hasConsented: true,
+      consentTimestamp: Date.now(),
       preferences: defaultPreferences,
 
       setConsent: (newPreferences) => {
