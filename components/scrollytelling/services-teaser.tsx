@@ -119,17 +119,20 @@ function ServiceFlipCard({
           rotateY: isFlipped ? 180 : 0,
         }}
         transition={{
-          duration: 0.7,
-          ease: [0.33, 1, 0.68, 1],
+          type: "spring",
+          stiffness: 60,
+          damping: 15,
+          mass: 1,
         }}
       >
         {/* Front Face */}
         <div
-          className={cn("absolute inset-0 backface-hidden", "rounded-2xl overflow-hidden")}
-          style={{
-            backfaceVisibility: "hidden",
-            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 12px 24px -8px rgba(0, 0, 0, 0.2)",
-          }}
+          className={cn(
+            "absolute inset-0 backface-hidden rounded-2xl overflow-hidden",
+            "shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35),0_12px_24px_-8px_rgba(0,0,0,0.2)]",
+            "dark:shadow-[0_0_40px_rgba(255,70,0,0.3),0_0_80px_rgba(255,70,0,0.15)]"
+          )}
+          style={{ backfaceVisibility: "hidden" }}
         >
           {/* Background Image */}
           {image && (
@@ -157,9 +160,9 @@ function ServiceFlipCard({
 
           {/* Content container */}
           <div className="absolute inset-0 p-6 lg:p-8 flex flex-col justify-end">
-            {/* Icon container */}
+            {/* Icon container - fixed position */}
             <motion.div
-              className="relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-500"
+              className="relative mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-500 flex-shrink-0"
               style={{
                 backgroundColor: "white",
                 boxShadow: "0 4px 14px rgba(0,0,0,0.15), 0 2px 6px rgba(0,0,0,0.1)",
@@ -173,27 +176,27 @@ function ServiceFlipCard({
               <DynamicIcon name={iconName} className="h-6 w-6 text-[var(--brand-primary)]" />
             </motion.div>
 
-            {/* Title */}
+            {/* Title - fixed height with line clamp */}
             <motion.h3
-              className="relative mb-2 font-display text-xl font-bold lg:text-2xl text-slate-900 dark:text-white"
+              className="relative mb-2 font-display text-xl font-bold lg:text-2xl text-slate-900 dark:text-white line-clamp-2 min-h-[3.5rem] lg:min-h-[4rem]"
               animate={{ x: isHovered && !isFlipped ? 5 : 0 }}
               transition={{ duration: 0.3 }}
             >
               {title}
             </motion.h3>
 
-            {/* Description */}
+            {/* Description - fixed height with line clamp */}
             <motion.p
-              className="relative mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2"
+              className="relative mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2 min-h-[2.5rem]"
               animate={{ x: isHovered && !isFlipped ? 5 : 0 }}
               transition={{ duration: 0.3, delay: 0.05 }}
             >
               {description}
             </motion.p>
 
-            {/* Flip hint and Learn more */}
+            {/* Flip hint and Learn more - always at bottom */}
             <motion.div
-              className="flex items-center justify-between"
+              className="flex items-center justify-between flex-shrink-0"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
@@ -228,12 +231,13 @@ function ServiceFlipCard({
           className={cn(
             "absolute inset-0 backface-hidden",
             "rounded-2xl overflow-hidden p-6 lg:p-8",
-            "bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-sinopia)]"
+            "bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-sinopia)]",
+            "shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35),0_12px_24px_-8px_rgba(0,0,0,0.2)]",
+            "dark:shadow-[0_0_40px_rgba(255,70,0,0.3),0_0_80px_rgba(255,70,0,0.15)]"
           )}
           style={{
             backfaceVisibility: "hidden",
             transform: "rotateY(180deg)",
-            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 12px 24px -8px rgba(0, 0, 0, 0.2)",
           }}
         >
           {/* Back content */}
