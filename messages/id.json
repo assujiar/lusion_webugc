@@ -99,7 +99,7 @@
     "domestic": {
       "title": "Distribusi Domestik",
       "shortDesc": "Konektivitas nusantara yang efisien via udara, laut, dan darat.",
-      "description": "Mendistribusikan produk ke seluruh pelosok Indonesia dengan opsi yang disesuaikan budget dan urgensi Anda. Airfreight untuk pengiriman tercepat antar-pulau, Ocean Freight via FCL/LCL untuk volume besar, dan Land Transport dengan armada truk fleksibel (FTL/LTL).",
+      "description": "Mendistribusikan produk ke seluruh pelosok Indonesia dengan opsi yang disesuaikan budget dan urgensi Anda. Airfreight untuk pengiriman tercepat antar-pulau, Ocean Freight via FCL (Full Container Load) atau LCL (Less than Container Load) untuk efisiensi biaya volume besar, dan Land Transport dengan armada truk fleksibel tersedia dalam skema FTL (Full Truck Load/Charter) untuk eksklusivitas atau LTL (Less than Truck Load) untuk pengiriman parsial yang ekonomis.",
       "features": [
         "Airfreight antar-pulau tercepat",
         "Ocean Freight FCL & LCL",
@@ -111,7 +111,7 @@
     "international": {
       "title": "International Freight Forwarding",
       "shortDesc": "Gerbang Anda menuju pasar global dengan fleksibilitas moda transportasi.",
-      "description": "Layanan ekspor dan impor komprehensif yang menghubungkan Indonesia dengan dunia. Export via kargo udara dan laut (FCL/LCL) untuk memastikan produk Anda sampai ke pembeli mancanegara tepat waktu. Import dengan manajemen pengiriman dari luar negeri melalui jaringan agen global yang handal.",
+      "description": "Layanan ekspor dan impor komprehensif yang menghubungkan Indonesia dengan dunia. Export via kargo Udara dan Laut (FCL/LCL) untuk memastikan produk Anda sampai ke pembeli mancanegara tepat waktu. Import dengan manajemen pengiriman bahan baku atau barang jadi dari luar negeri melalui jaringan agen global yang handal.",
       "features": [
         "Export Air & Sea Freight",
         "Import FCL & LCL",
@@ -123,7 +123,7 @@
     "importDTD": {
       "title": "Import DTD & Customs Clearance",
       "shortDesc": "Navigasi pabean tanpa hambatan dengan solusi end-to-end.",
-      "description": "Hilangkan kekhawatiran birokrasi pabean. Layanan End-to-End Customs Clearance dengan pengurusan dokumen pabean yang presisi (PIB/PEB) untuk meminimalisir risiko red line. Tersedia juga Import Borongan (All-in): solusi praktis satu harga yang mencakup ongkos kirim, pajak, dan perizinan hingga barang tiba di depan pintu Anda.",
+      "description": "Hilangkan kekhawatiran birokrasi pabean. Layanan End-to-End Customs Clearance dengan pengurusan dokumen pabean yang presisi (PIB/PEB) untuk meminimalisir risiko red line. Tersedia juga Import Borongan (All-in): solusi praktis satu harga yang mencakup ongkos kirim, pajak, dan perizinan hingga barang tiba di depan pintu Anda (Door-to-Door).",
       "features": [
         "End-to-End Customs Clearance",
         "Import Borongan (All-in)",
@@ -169,15 +169,16 @@
       ]
     },
     "additionalServices": {
-      "title": "Layanan Tambahan (On-Demand)",
+      "title": "Layanan Tambahan (One Stop Logistics Solution)",
       "shortDesc": "Layanan pendukung sesuai permintaan spesifik Anda.",
       "description": "Sebagai wujud komitmen UGC Logistics menjadi One Stop Logistics Solution, kami menyediakan layanan pendukung yang dapat disesuaikan dengan permintaan spesifik Anda.",
       "features": [
-        "Cargo Insurance",
-        "Undername (Sewa Bendera)",
-        "Packing & Crating",
-        "Consolidation",
-        "Real-time Tracking"
+        "Cargo Insurance - Perlindungan aset menyeluruh terhadap risiko kerusakan atau kehilangan selama transit",
+        "Undername (Sewa Bendera) - Fasilitas legalitas impor/ekspor bagi perusahaan yang belum memiliki izin lengkap",
+        "Packing & Crating - Layanan pengemasan profesional (termasuk fumigated wood) untuk keamanan fisik barang",
+        "Door-to-Door Delivery - Layanan penjemputan dari lokasi asal hingga pengantaran langsung ke penerima akhir",
+        "Consolidation - Penggabungan muatan dari beberapa supplier untuk efisiensi biaya pengiriman",
+        "Real-time Tracking - Visibilitas status pengiriman untuk ketenangan pikiran Anda"
       ]
     }
   },
