@@ -100,7 +100,7 @@ function ServiceFlipCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="relative h-[400px] lg:h-[450px]"
+      className="relative aspect-[4/5]"
       style={{ perspective: 1000 }}
     >
       <motion.div
@@ -122,7 +122,12 @@ function ServiceFlipCard({
       >
         {/* Front Face */}
         <div
-          className={cn("absolute inset-0 backface-hidden", "rounded-2xl overflow-hidden")}
+          className={cn(
+            "absolute inset-0 backface-hidden",
+            "rounded-2xl overflow-hidden",
+            "shadow-2xl shadow-black/20 dark:shadow-black/40",
+            "ring-1 ring-black/5 dark:ring-white/10"
+          )}
           style={{ backfaceVisibility: "hidden" }}
         >
           {/* Background Image */}
@@ -132,14 +137,14 @@ function ServiceFlipCard({
                 src={image}
                 alt={title}
                 fill
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                className="object-cover object-center transition-transform duration-500 group-hover:scale-110"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
             </div>
           )}
 
-          {/* Gradient Overlay - Light theme: light gradient, Dark theme: dark gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-white/40 dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-900/40" />
+          {/* Gradient Overlay - 100% opacity at bottom to 0% at top */}
+          <div className="absolute inset-0 bg-gradient-to-t from-white from-0% via-white/70 via-40% to-transparent to-100% dark:from-slate-900 dark:from-0% dark:via-slate-900/70 dark:via-40% dark:to-transparent dark:to-100%" />
 
           {/* Additional hover overlay */}
           <motion.div
@@ -153,7 +158,7 @@ function ServiceFlipCard({
           <div className="absolute inset-0 p-6 lg:p-8 flex flex-col justify-end">
             {/* Icon container */}
             <motion.div
-              className="relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-500 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm shadow-lg"
+              className="relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-500 bg-white dark:bg-slate-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10"
               animate={{
                 y: isHovered && !isFlipped ? -5 : 0,
                 scale: isHovered && !isFlipped ? 1.1 : 1,
@@ -217,8 +222,9 @@ function ServiceFlipCard({
         <div
           className={cn(
             "absolute inset-0 backface-hidden",
-            "surface-card overflow-hidden p-6 lg:p-8",
-            "bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-sinopia)]"
+            "rounded-2xl overflow-hidden p-6 lg:p-8",
+            "bg-gradient-to-br from-[var(--brand-primary)] to-[var(--brand-sinopia)]",
+            "shadow-2xl shadow-black/30"
           )}
           style={{
             backfaceVisibility: "hidden",
