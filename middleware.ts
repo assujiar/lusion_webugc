@@ -61,6 +61,6 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Match all paths except static files and api
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
+  // Match all paths except static files, api, and admin routes
+  matcher: ["/((?!api|admin|_next/static|_next/image|favicon.ico|.*\\..*).*)"],
 };
