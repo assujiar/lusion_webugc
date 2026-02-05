@@ -36,8 +36,10 @@ const explorationPositions = [
 export function Header({ locale, dictionary }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [navHoverIndex, setNavHoverIndex] = useState<number | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const lastScrollY = useRef(0);
   const t = dictionary;
 
   const { prefersReducedMotion } = useUIStore();
@@ -51,9 +53,26 @@ export function Header({ locale, dictionary }: HeaderProps) {
   const headerBlur = useTransform(scrollY, [0, 100], [12, 20]);
   const glowLineWidth = useTransform(scrollY, [0, 300], ["0%", "100%"]);
 
-  // Track scroll state
+  // Track scroll state and direction for auto-hide
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 50);
+
+    // Auto-hide logic: hide on scroll down, show on scroll up
+    const scrollDelta = latest - lastScrollY.current;
+    const scrollThreshold = 10; // Minimum scroll to trigger hide/show
+
+    if (latest < 100) {
+      // Always show header near top of page
+      setIsHeaderVisible(true);
+    } else if (scrollDelta > scrollThreshold) {
+      // Scrolling down - hide header
+      setIsHeaderVisible(false);
+    } else if (scrollDelta < -scrollThreshold) {
+      // Scrolling up - show header
+      setIsHeaderVisible(true);
+    }
+
+    lastScrollY.current = latest;
   });
 
   const navItems = [
@@ -119,10 +138,38 @@ export function Header({ locale, dictionary }: HeaderProps) {
         )}
       </AnimatePresence>
 
+      {/* Fixed Logo - Always visible */}
+      <motion.div
+        className="fixed top-0 left-0 z-50 h-16 flex items-center px-4 sm:px-6"
+        initial={false}
+        animate={{
+          y: 0,
+        }}
+      >
+        <Link href={`/${locale}`} className="flex items-center shrink-0">
+          <motion.div
+            whileHover={!prefersReducedMotion ? { scale: 1.05 } : undefined}
+            whileTap={!prefersReducedMotion ? { scale: 0.98 } : undefined}
+            transition={transitions.spring}
+          >
+            <Logo variant="primary" size="md" className="h-10 sm:h-12" />
+          </motion.div>
+        </Link>
+      </motion.div>
+
       {/* Header */}
       <motion.header
         ref={headerRef}
         className={cn("navbar", isScrolled && "shadow-md")}
+        initial={false}
+        animate={{
+          y: isHeaderVisible ? 0 : -100,
+        }}
+        transition={{
+          type: "spring",
+          stiffness: 300,
+          damping: 30,
+        }}
         style={
           !prefersReducedMotion
             ? {
@@ -143,16 +190,10 @@ export function Header({ locale, dictionary }: HeaderProps) {
 
         <div className="w-full px-4 sm:px-6">
           <div className="grid grid-cols-[auto_1fr_auto] h-16 items-center gap-4">
-            {/* Logo - Left edge */}
-            <Link href={`/${locale}`} className="flex items-center shrink-0">
-              <motion.div
-                whileHover={!prefersReducedMotion ? { scale: 1.05 } : undefined}
-                whileTap={!prefersReducedMotion ? { scale: 0.98 } : undefined}
-                transition={transitions.spring}
-              >
-                <Logo variant="primary" size="sm" className="h-8 sm:h-10" />
-              </motion.div>
-            </Link>
+            {/* Logo Placeholder - to maintain grid layout (actual logo is fixed positioned above) */}
+            <div className="shrink-0 opacity-0 pointer-events-none">
+              <Logo variant="primary" size="md" className="h-10 sm:h-12" />
+            </div>
 
             {/* Desktop Navigation - Center */}
             <nav className="hidden lg:flex items-center justify-center gap-1">
