@@ -62,7 +62,7 @@ export default async function ServicesPage({ params }: PageProps) {
       {/* Services Grid */}
       <section className="py-20 lg:py-28">
         <div className="container-custom">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => {
               const serviceData = t.services[service.dictionaryKey];
               return (
