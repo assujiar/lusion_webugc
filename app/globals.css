@@ -711,6 +711,50 @@ html.lenis body {
   }
 
   /* --------------------------------------------------------------------------
+     HERO VIDEO SECTION
+     Video background with dark overlay for both themes
+     Overrides default hero-section patterns
+     -------------------------------------------------------------------------- */
+
+  .hero-video-section {
+    background: transparent;
+  }
+
+  .hero-video-section::before {
+    display: none; /* Hide the pattern overlay */
+  }
+
+  .theme-dark .hero-video-section::after,
+  .theme-light .hero-video-section::after {
+    display: none; /* Hide theme-specific overlays */
+  }
+
+  .theme-light .hero-video-section {
+    @apply border-b-0; /* Remove border in light theme */
+  }
+
+  /* Video element responsive styles */
+  .hero-video-section video {
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  /* Reduced motion support - pause video */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video-section video {
+      animation: none;
+    }
+  }
+
+  /* Mobile optimization - reduce video quality impact */
+  @media (max-width: 768px) {
+    .hero-video-section video {
+      /* Slightly reduce quality on mobile for performance */
+      filter: blur(0.5px);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
      PAGE STAGE WRAPPER
      Light: Rounded container with subtle background, creates "floating" effect
      Dark: No wrapper needed, content flows on dark bg

@@ -16,7 +16,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useUIStore, useShouldEnhance } from "@/lib/stores/ui-store";
 import { cn } from "@/lib/utils";
-import { HeroGlobe } from "@/components/hero/HeroGlobe";
+// HeroGlobe removed - replaced with video background
 
 // Register GSAP plugins
 if (typeof window !== "undefined") {
@@ -214,7 +214,7 @@ function AnimatedHeadline({
   );
 }
 
-// Dynamic tagline rotator
+// Dynamic tagline rotator - light text for video background
 function TaglineRotator({ taglines }: { taglines: string[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const { prefersReducedMotion } = useUIStore();
@@ -234,7 +234,7 @@ function TaglineRotator({ taglines }: { taglines: string[] }) {
       {taglines.map((tagline, index) => (
         <motion.span
           key={tagline}
-          className="absolute inset-0 flex items-center justify-center text-sm font-medium text-[var(--brand-primary)]"
+          className="absolute inset-0 flex items-center justify-center text-sm font-medium text-[var(--brand-accent)] drop-shadow-md"
           initial={{ y: "100%", opacity: 0 }}
           animate={{
             y: currentIndex === index ? "0%" : "-100%",
@@ -298,32 +298,36 @@ export function HeroCinematicV2({
   return (
     <section
       ref={containerRef}
-      className="hero-section relative min-h-[100vh] flex items-center overflow-hidden"
+      className="hero-section hero-video-section relative min-h-[100vh] flex items-center overflow-hidden"
     >
       {/* Pointer-following transport icon */}
       <PointerFollowingIcon />
 
-      {/* Clean gradient background */}
+      {/* Video Background */}
       <div className="absolute inset-0 z-0">
-        {/* Base gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--bg)] via-[var(--bg)] to-[var(--surface-muted)]" />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover"
+          poster="/videos/herovideo-poster.jpg"
+        >
+          <source src="/videos/herovideo.webm" type="video/webm" />
+        </video>
 
-        {/* Decorative gradient orbs */}
-        <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-[var(--brand-primary)]/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 -right-20 w-[400px] h-[400px] bg-[var(--brand-accent)]/8 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--brand-primary)]/5 rounded-full blur-3xl" />
+        {/* Dark overlay for text readability - works for both themes */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
+
+        {/* Brand color accent overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[var(--brand-primary)]/10 via-transparent to-[var(--brand-accent)]/10" />
       </div>
 
-      {/* Animated Globe Background */}
-      <HeroGlobe />
-
-      {/* Subtle grid pattern */}
-      <div className="absolute inset-0 z-[1] bg-grid-pattern opacity-[0.02] pointer-events-none" />
-
-      {/* Top and bottom gradients for depth */}
+      {/* Top and bottom gradients for smooth edge blending */}
       <div className="absolute inset-0 z-[2] pointer-events-none">
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[var(--bg)] to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--bg)] to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/40 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/60 to-transparent" />
       </div>
 
       {/* Content */}
@@ -340,7 +344,7 @@ export function HeroCinematicV2({
         }
       >
         <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
+          {/* Badge - enhanced for video background */}
           {badge && (
             <motion.div
               className="mb-6 inline-flex"
@@ -348,7 +352,7 @@ export function HeroCinematicV2({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <span className="chip chip-accent backdrop-blur-sm">
+              <span className="chip chip-accent backdrop-blur-md shadow-lg">
                 {badge.iconName &&
                   (() => {
                     const BadgeIcon = getIcon(badge.iconName);
@@ -371,21 +375,21 @@ export function HeroCinematicV2({
             </motion.div>
           )}
 
-          {/* Headline */}
-          <h1 className="mb-6 font-display text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
+          {/* Headline - white text for video background */}
+          <h1 className="mb-6 font-display text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl drop-shadow-lg">
             {titleHighlight && (
               <span className="block mb-2">
                 <AnimatedHeadline text={titleHighlight} highlighted delay={0.4} />
               </span>
             )}
-            <span className="block text-[var(--text)]">
+            <span className="block text-white">
               <AnimatedHeadline text={title} delay={0.6} />
             </span>
           </h1>
 
-          {/* Subtitle */}
+          {/* Subtitle - light text for video background */}
           <motion.p
-            className="mb-10 max-w-2xl mx-auto text-lg text-[var(--text-secondary)] sm:text-xl lg:text-2xl"
+            className="mb-10 max-w-2xl mx-auto text-lg text-white/90 sm:text-xl lg:text-2xl drop-shadow-md"
             initial={simpleMotion ? {} : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.9 }}
@@ -422,7 +426,7 @@ export function HeroCinematicV2({
                     href={secondaryCta.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-secondary btn-lg w-full sm:w-auto backdrop-blur-sm"
+                    className="btn btn-lg w-full sm:w-auto backdrop-blur-md bg-white/10 text-white border border-white/30 hover:bg-white/20 hover:border-white/50 transition-all"
                   >
                     <MessageCircle className="h-5 w-5" />
                     {secondaryCta.text}
@@ -430,7 +434,7 @@ export function HeroCinematicV2({
                 ) : (
                   <Link
                     href={secondaryCta.href}
-                    className="btn btn-secondary btn-lg w-full sm:w-auto backdrop-blur-sm"
+                    className="btn btn-lg w-full sm:w-auto backdrop-blur-md bg-white/10 text-white border border-white/30 hover:bg-white/20 hover:border-white/50 transition-all"
                   >
                     {secondaryCta.text}
                   </Link>
@@ -439,7 +443,7 @@ export function HeroCinematicV2({
             )}
           </motion.div>
 
-          {/* Scroll indicator */}
+          {/* Scroll indicator - light colors for video background */}
           <motion.div
             className="absolute bottom-8 left-1/2 -translate-x-1/2"
             initial={{ opacity: 0 }}
@@ -451,12 +455,12 @@ export function HeroCinematicV2({
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             >
-              <span className="text-xs text-[var(--text-muted)] uppercase tracking-wider">
+              <span className="text-xs text-white/70 uppercase tracking-wider drop-shadow-sm">
                 Scroll
               </span>
-              <motion.div className="w-6 h-10 rounded-full border-2 border-[var(--text-muted)] flex items-start justify-center p-2">
+              <motion.div className="w-6 h-10 rounded-full border-2 border-white/50 flex items-start justify-center p-2">
                 <motion.div
-                  className="w-1 h-2 bg-[var(--brand-primary)] rounded-full"
+                  className="w-1 h-2 bg-[var(--brand-accent)] rounded-full"
                   animate={{ y: [0, 12, 0], opacity: [1, 0.3, 1] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                 />
