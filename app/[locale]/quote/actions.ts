@@ -12,6 +12,7 @@ interface SubmitQuoteInput {
   contactEmail: string;
   contactPhone?: string;
   serviceInterest: string;
+  subServices?: string[];
   cargoData: Record<string, unknown>;
   routeData: Record<string, unknown>;
   utm?: Record<string, string | undefined>;
@@ -67,10 +68,7 @@ export async function submitQuote(input: SubmitQuoteInput): Promise<SubmitQuoteR
     if (!emailRegex.test(input.contactEmail)) {
       return {
         success: false,
-        error:
-          input.locale === "id"
-            ? "Format email tidak valid."
-            : "Invalid email format.",
+        error: input.locale === "id" ? "Format email tidak valid." : "Invalid email format.",
       };
     }
 
@@ -81,6 +79,7 @@ export async function submitQuote(input: SubmitQuoteInput): Promise<SubmitQuoteR
       contact_email: input.contactEmail.trim().toLowerCase(),
       contact_phone: input.contactPhone?.trim() || undefined,
       service_interest: input.serviceInterest,
+      sub_services: input.subServices || [],
       cargo_data: input.cargoData,
       route_data: input.routeData,
       utm: input.utm || {},

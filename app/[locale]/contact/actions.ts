@@ -13,6 +13,7 @@ interface SubmitContactInput {
   subject: string;
   message: string;
   locale: string;
+  utm?: Record<string, string | undefined>;
 }
 
 interface SubmitContactResult {
@@ -90,7 +91,7 @@ export async function submitContact(input: SubmitContactInput): Promise<SubmitCo
         message: input.message,
       },
       route_data: {},
-      utm: {},
+      utm: input.utm || {},
     };
 
     // Insert into database

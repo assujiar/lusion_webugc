@@ -45,6 +45,7 @@ export interface LeadData {
   contact_email: string;
   contact_phone?: string;
   service_interest: string;
+  sub_services?: string[];
   cargo_data?: Record<string, unknown>;
   route_data?: Record<string, unknown>;
   utm?: {
@@ -68,15 +69,13 @@ export interface Lead extends LeadData {
 /**
  * Insert a new lead into the database
  */
-export async function insertLead(data: LeadData): Promise<{ data: Lead | null; error: Error | null }> {
+export async function insertLead(
+  data: LeadData
+): Promise<{ data: Lead | null; error: Error | null }> {
   try {
     const supabase = createServerClient();
 
-    const { data: lead, error } = await supabase
-      .from("leads")
-      .insert([data])
-      .select()
-      .single();
+    const { data: lead, error } = await supabase.from("leads").insert([data]).select().single();
 
     if (error) {
       console.error("Error inserting lead:", error);
