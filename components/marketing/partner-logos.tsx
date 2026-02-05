@@ -14,42 +14,42 @@ interface PartnerLogosProps {
 const partners = [
   {
     name: "IATA",
-    logo: "/logos/global_alliances/Iata_official_logo.svg",
+    logo: "/logos/partners/iata.svg",
     fullName: "International Air Transport Association",
   },
   {
     name: "WCA Family",
-    logo: "/logos/global_alliances/WCA Family.svg",
+    logo: "/logos/partners/wcafamily.svg",
     fullName: "WCA Family of Logistic Networks",
   },
   {
     name: "WCA World",
-    logo: "/logos/global_alliances/logo_wcaworld.svg",
+    logo: "/logos/partners/wcaworld.svg",
     fullName: "WCAworld",
   },
   {
     name: "ALFI",
-    logo: "/logos/global_alliances/ALFI-Logo.svg",
+    logo: "/logos/partners/alfi.svg",
     fullName: "ALFI/ILFA",
   },
   {
     name: "INFA",
-    logo: "/logos/global_alliances/INFA-Logo.svg",
+    logo: "/logos/partners/gapeksiinfa.svg",
     fullName: "INFA (GAFEKSI)",
   },
   {
     name: "IGLN",
-    logo: "/logos/global_alliances/IGLN-Logo.svg",
+    logo: "/logos/partners/igln.svg",
     fullName: "IGLN Network",
   },
   {
     name: "JCTRANS",
-    logo: "/logos/global_alliances/JC Premium-logo.svg",
+    logo: "/logos/partners/jctrans.svg",
     fullName: "JCTRANS (JC Premium)",
   },
   {
     name: "Seajet",
-    logo: "/logos/global_alliances/SEAJET LOGISTICS.svg",
+    logo: "/logos/partners/seajet.svg",
     fullName: "Seajet Logistics",
   },
 ];
@@ -126,6 +126,7 @@ export function PartnerLogos({ title, description, tagline }: PartnerLogosProps)
                     src={partner.logo}
                     alt={partner.fullName}
                     fill
+                    unoptimized
                     className="object-contain filter drop-shadow-sm transition-transform duration-300 group-hover:scale-110"
                     sizes="(max-width: 640px) 40vw, (max-width: 1024px) 25vw, 20vw"
                   />

@@ -10,14 +10,14 @@ interface PageProps {
 }
 
 const partnerLogos = [
-  { key: "iata", logo: "/logos/global_alliances/Iata_official_logo.svg" },
-  { key: "wca", logo: "/logos/global_alliances/WCA Family.svg" },
-  { key: "wcaworld", logo: "/logos/global_alliances/logo_wcaworld.svg" },
-  { key: "alfi", logo: "/logos/global_alliances/ALFI-Logo.svg" },
-  { key: "infa", logo: "/logos/global_alliances/INFA-Logo.svg" },
-  { key: "igln", logo: "/logos/global_alliances/IGLN-Logo.svg" },
-  { key: "jctrans", logo: "/logos/global_alliances/JC Premium-logo.svg" },
-  { key: "seajet", logo: "/logos/global_alliances/SEAJET LOGISTICS.svg" },
+  { key: "iata", logo: "/logos/partners/iata.svg" },
+  { key: "wca", logo: "/logos/partners/wcafamily.svg" },
+  { key: "wcaworld", logo: "/logos/partners/wcaworld.svg" },
+  { key: "alfi", logo: "/logos/partners/alfi.svg" },
+  { key: "infa", logo: "/logos/partners/gapeksiinfa.svg" },
+  { key: "igln", logo: "/logos/partners/igln.svg" },
+  { key: "jctrans", logo: "/logos/partners/jctrans.svg" },
+  { key: "seajet", logo: "/logos/partners/seajet.svg" },
 ] as const;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -75,6 +75,7 @@ export default async function PartnersPage({ params }: PageProps) {
                         src={logo}
                         alt={partnerData.fullName}
                         fill
+                        unoptimized
                         className="object-contain filter drop-shadow-sm transition-transform duration-300 group-hover:scale-110"
                         sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, 20vw"
                       />
