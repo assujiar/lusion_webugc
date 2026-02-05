@@ -141,6 +141,13 @@ export function ConsentBanner({ locale = "en" }: ConsentBannerProps) {
 
   return (
     <AnimatePresence>
+      {/* Backdrop blur overlay */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 bg-black/40 backdrop-blur-md z-[99]"
+      />
       <motion.div
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 100 }}
         animate={{ opacity: 1, y: 0 }}
