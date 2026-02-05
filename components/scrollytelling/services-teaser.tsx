@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import * as LucideIcons from "lucide-react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { motion, useMotionValue, useTransform, useSpring, useInView } from "framer-motion";
@@ -30,6 +31,7 @@ interface ServiceCardProps {
     value: string;
     label: string;
   };
+  image?: string; // Background image
 }
 
 // 3D Flip Card with tilt effect
@@ -42,6 +44,7 @@ function ServiceFlipCard({
   index = 0,
   features = [],
   stat,
+  image,
 }: ServiceCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -119,96 +122,89 @@ function ServiceFlipCard({
       >
         {/* Front Face */}
         <div
-          className={cn(
-            "absolute inset-0 backface-hidden",
-            "surface-card overflow-hidden p-6 lg:p-8"
-          )}
+          className={cn("absolute inset-0 backface-hidden", "rounded-2xl overflow-hidden")}
           style={{ backfaceVisibility: "hidden" }}
         >
-          {/* Background gradient on hover */}
+          {/* Background Image */}
+          {image && (
+            <div className="absolute inset-0">
+              <Image
+                src={image}
+                alt={title}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+            </div>
+          )}
+
+          {/* Gradient Overlay - Light theme: light gradient, Dark theme: dark gradient */}
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-white/40 dark:from-slate-900 dark:via-slate-900/80 dark:to-slate-900/40" />
+
+          {/* Additional hover overlay */}
           <motion.div
-            className="absolute -inset-6 lg:-inset-8 bg-gradient-to-br from-[var(--brand-primary)]/10 via-transparent to-[var(--brand-accent)]/5"
+            className="absolute inset-0 bg-gradient-to-t from-[var(--brand-primary)]/20 via-transparent to-transparent"
             initial={{ opacity: 0 }}
             animate={{ opacity: isHovered && !isFlipped ? 1 : 0 }}
             transition={{ duration: 0.3 }}
           />
 
-          {/* Glowing orb behind icon */}
-          <motion.div
-            className="absolute -top-4 -left-4 w-24 h-24 bg-[var(--brand-primary)]/20 rounded-full blur-2xl"
-            animate={{
-              scale: isHovered && !isFlipped ? 1.5 : 1,
-              opacity: isHovered && !isFlipped ? 0.6 : 0.3,
-            }}
-            transition={{ duration: 0.5 }}
-          />
-
-          {/* Icon container */}
-          <motion.div
-            className="relative mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-500"
-            style={{
-              background:
-                isHovered && !isFlipped ? "var(--brand-primary)" : "rgba(255, 70, 0, 0.1)",
-              boxShadow:
-                isHovered && !isFlipped
-                  ? "0 8px 30px rgba(255, 70, 0, 0.3)"
-                  : "0 4px 20px rgba(255, 70, 0, 0.1)",
-            }}
-            animate={{
-              y: isHovered && !isFlipped ? -5 : 0,
-            }}
-            transition={{ duration: 0.3 }}
-          >
-            <DynamicIcon
-              name={iconName}
-              className={cn(
-                "h-7 w-7 transition-colors duration-300",
-                isHovered && !isFlipped ? "text-white" : "text-[var(--brand-primary)]"
-              )}
-            />
-          </motion.div>
-
-          {/* Title */}
-          <motion.h3
-            className="relative mb-3 font-display text-xl font-semibold lg:text-2xl"
-            animate={{ x: isHovered && !isFlipped ? 5 : 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            {title}
-          </motion.h3>
-
-          {/* Description */}
-          <motion.p
-            className="relative mb-5 text-sm leading-relaxed text-[var(--text-muted)] lg:text-base line-clamp-3"
-            animate={{ x: isHovered && !isFlipped ? 5 : 0 }}
-            transition={{ duration: 0.3, delay: 0.05 }}
-          >
-            {description}
-          </motion.p>
-
-          {/* Flip hint */}
-          <motion.div
-            className="absolute bottom-6 left-6 right-6 flex items-center justify-between"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
-            <span className="text-xs text-[var(--text-muted)] flex items-center gap-1">
-              <Sparkles className="h-3 w-3" />
-              Tap to reveal
-            </span>
-
-            <Link
-              href={href}
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[var(--brand-primary)]"
+          {/* Content container */}
+          <div className="absolute inset-0 p-6 lg:p-8 flex flex-col justify-end">
+            {/* Icon container */}
+            <motion.div
+              className="relative mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-all duration-500 bg-white/90 dark:bg-slate-800/90 backdrop-blur-sm shadow-lg"
+              animate={{
+                y: isHovered && !isFlipped ? -5 : 0,
+                scale: isHovered && !isFlipped ? 1.1 : 1,
+              }}
+              transition={{ duration: 0.3 }}
             >
-              {learnMoreText}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </motion.div>
+              <DynamicIcon name={iconName} className="h-6 w-6 text-[var(--brand-primary)]" />
+            </motion.div>
 
-          {/* Bottom gradient line */}
+            {/* Title */}
+            <motion.h3
+              className="relative mb-2 font-display text-xl font-bold lg:text-2xl text-slate-900 dark:text-white"
+              animate={{ x: isHovered && !isFlipped ? 5 : 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              {title}
+            </motion.h3>
+
+            {/* Description */}
+            <motion.p
+              className="relative mb-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300 line-clamp-2"
+              animate={{ x: isHovered && !isFlipped ? 5 : 0 }}
+              transition={{ duration: 0.3, delay: 0.05 }}
+            >
+              {description}
+            </motion.p>
+
+            {/* Flip hint and Learn more */}
+            <motion.div
+              className="flex items-center justify-between"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+            >
+              <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                <Sparkles className="h-3 w-3" />
+                Tap to reveal
+              </span>
+
+              <Link
+                href={href}
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-2 text-sm font-medium text-[var(--brand-primary)] hover:underline"
+              >
+                {learnMoreText}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </motion.div>
+          </div>
+
+          {/* Bottom gradient line on hover */}
           <motion.div
             className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[var(--brand-primary)] via-[var(--brand-accent)] to-[var(--brand-primary)]"
             initial={{ scaleX: 0, originX: 0 }}
@@ -297,6 +293,7 @@ interface ServicesTeaserProps {
       value: string;
       label: string;
     };
+    image?: string;
   }>;
   learnMoreText: string;
 }
@@ -339,8 +336,8 @@ export function ServicesTeaser({ title, subtitle, services, learnMoreText }: Ser
           </motion.p>
         </motion.div>
 
-        {/* Services - Horizontal scroll on mobile, Grid on tablet+ */}
-        <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-4">
+        {/* Services - Horizontal scroll on mobile, 3x2 Grid on tablet+ */}
+        <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible lg:grid-cols-3">
           {services.map((service, index) => (
             <div
               key={index}
@@ -354,6 +351,7 @@ export function ServicesTeaser({ title, subtitle, services, learnMoreText }: Ser
                 learnMoreText={learnMoreText}
                 features={service.features}
                 stat={service.stat}
+                image={service.image}
                 index={index}
               />
             </div>

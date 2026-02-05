@@ -23,6 +23,16 @@ const serviceIconNames: Record<string, string> = {
   "project-cargo": "Container",
 };
 
+// Image mapping for services
+const serviceImages: Record<string, string> = {
+  domestic: "/images/services/domestics.webp",
+  international: "/images/services/internationalfreight.webp",
+  "import-dtd": "/images/services/importdtd.webp",
+  charter: "/images/services/blocspace.webp",
+  warehouse: "/images/services/warehousing.webp",
+  "project-cargo": "/images/services/projectcargo.webp",
+};
+
 // Icon names for journey steps
 const journeyIconNames = {
   request: "FileText",
@@ -189,6 +199,7 @@ export default async function HomePage({ params }: PageProps) {
       href: `/${locale}/services/${service.slug}`,
       features: serviceData.features || [],
       stat,
+      image: serviceImages[service.slug],
     };
   });
 
