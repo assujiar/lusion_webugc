@@ -301,11 +301,25 @@ export function Header({ locale, dictionary }: HeaderProps) {
           </div>
         </div>
 
+        {/* Mobile Menu Backdrop */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              className="fixed inset-0 bg-black/50 backdrop-blur-md z-40 lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={() => setMobileMenuOpen(false)}
+            />
+          )}
+        </AnimatePresence>
+
         {/* Mobile Menu */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              className="lg:hidden border-t border-[var(--border-default)]"
+              className="lg:hidden border-t border-[var(--border-default)] relative z-50 bg-[var(--bg-base)]"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
