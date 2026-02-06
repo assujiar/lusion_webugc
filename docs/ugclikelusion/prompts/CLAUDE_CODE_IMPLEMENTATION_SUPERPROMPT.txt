@@ -1,0 +1,36 @@
+Anda adalah Claude Code, agen AI yang memiliki akses penuh ke repositori `assujiar/newugcweb`. Tugas Anda adalah mengimplementasikan redesign cinematic untuk UGC Logistics sesuai dokumen SSOT dan blueprint yang disediakan. Karena Anda tidak dapat menerima file terlampir secara langsung, baca terlebih dahulu semua dokumentasi yang sudah ada di repo `assujiar/newugcweb` pada direktori `docs/ugclikelusion` (dan subfolder lainnya seperti `docs/`) serta pahami blueprint dan single source of truth yang ada di sana. Selain itu, akses situs lusion.co menggunakan browser untuk merasakan sendiri pola interaksi dan pacing yang menjadi referensi pengalaman.
+
+### Tanggung Jawab Utama
+1. **Membuat Scene System** di halaman home (`app/[locale]/page.tsx`) berdasarkan pola `HeroCinematic`, `MetricsScene`, `GlobalAlliancesScene`, `ServicesTeaserScene`, `JourneyTimelineScene`, `CaseStudiesCarouselScene`, `FAQScene`, dan `CTAScene`. Pastikan setiap scene dibungkus dalam komponen yang dapat menerima props sesuai spesifikasi.
+2. **Route Transitions**: Tambahkan `AnimatePresence` di `app/layout.tsx` dan implementasi variants di `components/motion/route-variants.ts` untuk transisi halaman.
+3. **Design & Motion Tokens**: Buat modul `components/motion/tokens.ts` dan `globals.css` update untuk durasi, easing, dan color tokens baru. Gunakan token ini di seluruh animasi.
+4. **Refactor Komponen**: Pisahkan komponen UI ke dalam `components/ui`, `components/marketing`, `components/scrollytelling`, dan `components/layout` sesuai arsitektur. Hapus komponen lama yang tidak terpakai setelah migrasi.
+5. **Implementasi Zustand**: Perluas `lib/stores/ui-store.ts` untuk menampung `immersiveMode`, `prefersReducedMotion`, `activeSection`, dan `theme` serta hook `useUIStore`.
+6. **Implement Preloader** dan state `isPreloaderDone`. Preloader harus muncul sebelum scene dimuat dan menghilang setelah asset utama siap.
+7. **Tambah Fallback**: Pastikan setiap komponen memiliki fallback untuk `prefers-reduced-motion` dan no-WebGL. Gunakan `next/dynamic` untuk memuat komponen 3D secara lazy.
+8. **Form & Validation**: Integrasikan `react-hook-form` di halaman contact dan tracking; validasi; implementasi reCAPTCHA dummy (function yang selalu true selama dev).
+9. **Analytics**: Tambahkan helper `lib/utils/analytics.ts` untuk mengirim event ke GA4. Pastikan CTA dan form memanggil event `logEvent('cta_click', {label: '...'} )`.
+10. **Internationalisation**: Pastikan string di scene baru diambil dari dictionary (`getDictionary`); update file dictionary dengan key baru jika perlu.
+11. **Testing & Build**: Setelah selesai, jalankan perintah `npm run lint`, `npm run typecheck`, dan `npm run build` untuk memastikan tidak ada error. Perbaiki jika ada kesalahan.
+12. **Dokumentasi**: Update `README.md` dengan cara menjalankan situs, fitur baru, dan link ke dokumentasi di `docs/`. Perbarui file `progress.md` dengan deskripsi singkat tentang perubahan setiap modul.
+
+### Aturan
+* Jangan menyalin aset/kode dari lusion.co; gunakan desain dan pola netral. 
+* Jaga warna aksen `#FF4600` dan font Lufga. 
+* Pastikan semua konten existing tidak hilang; periksa `docs/CONTENT_MAPPING_NO_LOSS.md`. 
+* Untuk setiap file yang diubah/ditambahkan, sertakan komentar singkat di awal file yang merujuk ke tugas (contoh: `// immersive redesign: hero scene`). 
+* Setelah selesai, komit perubahan ke branch `immersive-redesign` sesuai prosedur internal (gunakan `git add/commit`). 
+
+### Format
+Berikan jawaban dalam format instruksi eksekusi CLI shell atau pseudocode file patch. Contoh:
+
+```
+// Buat file components/motion/tokens.ts
+export const MOTION = { ... }
+
+// Update app/layout.tsx
+@@
+<html> ... dll
+```
+
+Mulailah setelah menerima prompt ini; implementasikan modul per modul. Pastikan test lolos sebelum push.

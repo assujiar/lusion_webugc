@@ -1,0 +1,71 @@
+File ini berisi kumpulan superprompt yang akan digunakan oleh Claude Code untuk melakukan injeksi konten lama ke dalam layout baru secara otomatis. Setiap prompt diarahkan ke langkah tertentu dan harus dijalankan sesuai urutan.
+
+---
+## Prompt 1 – Mapping Konten Home
+
+**Tujuan:** Menyalin seluruh konten halaman home dari repo lama ke komponen scene baru tanpa kehilangan informasi.
+
+**Instruksi:**
+1. Buka file `app/[locale]/page.tsx` lama dan identifikasi variabel/metode yang menyusun konten home (hero, metrics, alliances, servicesTeaser, journeyTimeline, caseStudies, faq, cta). 
+2. Untuk setiap blok data (mis. array metrics, array steps journey), salin data ke modul baru (`lib/data/metrics.ts`, `lib/data/journey.ts`); perbarui import di scene.
+3. Pastikan teks, angka, dan link dari kedua bahasa masuk ke dictionary; jika key belum ada, tambahkan di file dictionary. Jangan ubah substansi copy kecuali penghalusan minor (hapus duplikasi kata atau perbaiki alur kalimat).
+4. Pastikan CTA section menampilkan tombol "Get Quote" dan "Track Shipment" dengan label yang sama dan link ke halaman contact/track. 
+
+Keluaran: patch yang menambahkan file data baru, menyesuaikan scene, dan memperbarui dictionary.
+
+---
+## Prompt 2 – Mapping Konten Services & Detail
+
+**Tujuan:** Memindahkan semua konten dari halaman `services` index dan detail ke layout baru dengan grid animasi dan detail modular.
+
+**Instruksi:**
+1. Buka file `app/[locale]/services/page.tsx` lama dan `services/[slug]/page.tsx`. Ekstrak data layanan (title, summary, features, slug). Simpan ke `lib/data/services.ts` atau perbarui jika sudah ada. 
+2. Untuk setiap layanan, pastikan properti `description` dan `features` tidak hilang. Simpan features dalam array string.
+3. Refactor component `ServiceCard` di `components/marketing/service-card.tsx` menjadi versi baru di `components/ui/Card` + animasi sesuai tokens. Pastikan field `href` sesuai slug.
+4. Buat layout page detail baru (`services/[slug]/page.tsx`) dengan mini hero, section overview, list features, CTA. Gunakan data dari modul dan dictionary.
+5. Tambahkan structured data schema `Service` di metadata setiap page detail.
+
+Keluaran: patch berisi modul data, komponen card, layout detail, dictionary update.
+
+---
+## Prompt 3 – Mapping Konten About dan Timeline
+
+**Tujuan:** Menyusun ulang konten About (perjalanan perusahaan, values) ke scene timeline baru.
+
+**Instruksi:**
+1. Buka `app/[locale]/about/page.tsx` lama. Salin konten sejarah (tahun 1995, milestone, nilai Integrity, Reliability, Solutions, Partnership). 
+2. Buat modul data `lib/data/company-history.ts` berisi array objek { year, title, description, image? } dan modul `lib/data/values.ts` berisi values.
+3. Buat scene baru `CompanyJourneyScene` yang menerima data history dan menampilkan timeline dengan animasi reveal. Pastikan fallback vertical stack di mobile.
+4. Buat `ValuesScene` menampilkan empat kartu nilai dengan icon; animasi reveal sederhana. Pastikan copy tetap.
+5. Buat CTA di akhir about yang mengarah ke contact.
+
+Keluaran: patch menambahkan modul data, scene timeline, scene values, update page about.
+
+---
+## Prompt 4 – Mapping Konten Contact & Track
+
+**Tujuan:** Integrasi form contact dan track ke halaman baru dengan validasi dan state management.
+
+**Instruksi:**
+1. Buka file contact & track lama (`app/[locale]/contact/page.tsx` dan `track/page.tsx`); salin field form, placeholders, labels. 
+2. Buat component `QuoteForm` di `components/forms/quote-form.tsx` menggunakan React Hook Form. Field: nama, email, whatsapp, company, service type (dropdown), shipment details. Tambahkan validasi dan pesan error.
+3. Buat component `TrackForm` di `components/forms/track-form.tsx` untuk field nomor resi dan pesan info; validasi minimal length. Integrasikan dummy API (resolve `Promise` setelah 1 s).
+4. Update halaman contact & track baru untuk menyertakan hero mini, form, dan contact info section. Pastikan heading & copy terambil dari dictionary.
+
+Keluaran: patch menambahkan forms, update pages, update dictionary.
+
+---
+## Prompt 5 – Konten Baru (Blog/News)
+
+**Tujuan:** Menambahkan dukungan blog/berita meskipun belum ada konten.
+
+**Instruksi:**
+1. Buat route baru `app/[locale]/blog/page.tsx` yang menampilkan daftar artikel (fetch dari dummy list). Buat layout blog list dengan `Card` component. 
+2. Buat template `app/[locale]/blog/[slug]/page.tsx` untuk menampilkan konten artikel statis; gunakan file MDX atau JSON dummy. 
+3. Pastikan metadata SEO (title, description) dan structured data `Article` ditambahkan. 
+
+Keluaran: patch menambahkan route blog list & detail, dummy article, update menu navigation.
+
+---
+
+Ikuti urutan prompt di atas. Pastikan setiap patch dijalankan di branch `immersive-redesign` dan dites. Jangan merusak konten existing dan selalu cek tabel mapping.
